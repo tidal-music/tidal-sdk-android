@@ -30,7 +30,7 @@ android {
     }
 
     lint {
-        // Disable due to Kotlin metadata version incompatibility with Kotlin 2.2.21
+        // Lint's Compose checks can lag behind the Kotlin metadata version (seen on 2.2.21, kept for 2.4.21)
         disable.add("FlowOperatorInvokedInComposition")
     }
 }
