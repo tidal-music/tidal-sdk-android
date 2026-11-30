@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.78] - 2026-11-30
+
+### Changed
+- Builds against tidalapi 0.6.0, where `TrackManifestsResourceObject.type` and `VideoManifestsResourceObject.type` are enums instead of strings.
+
 ## [0.0.77] - 2026-11-17
 
 ### Added

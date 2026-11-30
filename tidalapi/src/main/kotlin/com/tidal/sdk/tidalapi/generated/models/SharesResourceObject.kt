@@ -41,7 +41,9 @@ data class SharesResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: SharesResourceObject.Type = SharesResourceObject.Type.shares,
     @SerialName(value = "attributes") val attributes: SharesAttributes? = null,
     @SerialName(value = "relationships") val relationships: SharesRelationships? = null,
 ) : IncludedInner {

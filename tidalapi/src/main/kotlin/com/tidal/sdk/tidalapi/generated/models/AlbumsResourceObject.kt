@@ -41,7 +41,9 @@ data class AlbumsResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: AlbumsResourceObject.Type = AlbumsResourceObject.Type.albums,
     @SerialName(value = "attributes") val attributes: AlbumsAttributes? = null,
     @SerialName(value = "relationships") val relationships: AlbumsRelationships? = null,
 ) : IncludedInner {

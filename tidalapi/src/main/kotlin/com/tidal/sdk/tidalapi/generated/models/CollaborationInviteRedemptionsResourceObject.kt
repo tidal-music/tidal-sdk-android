@@ -40,7 +40,10 @@ data class CollaborationInviteRedemptionsResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: CollaborationInviteRedemptionsResourceObject.Type =
+        CollaborationInviteRedemptionsResourceObject.Type.collaborationInviteRedemptions,
     @SerialName(value = "attributes")
     val attributes: CollaborationInviteRedemptionsAttributes? = null,
 ) : IncludedInner {

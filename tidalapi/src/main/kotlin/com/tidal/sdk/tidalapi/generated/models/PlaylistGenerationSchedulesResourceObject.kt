@@ -41,7 +41,10 @@ data class PlaylistGenerationSchedulesResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: PlaylistGenerationSchedulesResourceObject.Type =
+        PlaylistGenerationSchedulesResourceObject.Type.playlistGenerationSchedules,
     @SerialName(value = "attributes") val attributes: PlaylistGenerationSchedulesAttributes? = null,
     @SerialName(value = "relationships")
     val relationships: PlaylistGenerationSchedulesRelationships? = null,

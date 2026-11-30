@@ -41,7 +41,9 @@ data class InstallationsResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: InstallationsResourceObject.Type = InstallationsResourceObject.Type.installations,
     @SerialName(value = "attributes") val attributes: InstallationsAttributes? = null,
     @SerialName(value = "relationships") val relationships: InstallationsRelationships? = null,
 ) : IncludedInner {

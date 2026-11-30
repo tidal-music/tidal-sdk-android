@@ -41,7 +41,10 @@ data class UserCollectionVideosResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: UserCollectionVideosResourceObject.Type =
+        UserCollectionVideosResourceObject.Type.userCollectionVideos,
     @SerialName(value = "attributes") val attributes: UserCollectionVideosAttributes? = null,
     @SerialName(value = "relationships")
     val relationships: UserCollectionVideosRelationships? = null,

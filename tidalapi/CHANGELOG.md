@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-11-30
+### Changed
+- **Breaking:** Each `*ResourceObject.type` is now its `Type` enum, defaulting to the resource's own type (for example `AlbumsResourceObject.Type.albums`), instead of a `String`. Decoded objects now carry the correct `type`; before, it was always `""`. Drop `type = "..."` from constructor calls
+
 ## [0.5.0] - 2026-11-30
 ### Added
 - Artist attributes `ownerAgeRestricted` and `ownerAgeRestriction` (`MINOR` or `NO_BIRTHDAY`) from `GET /v2/artists/{id}`

@@ -40,7 +40,10 @@ data class UserDataExportRequestsResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: UserDataExportRequestsResourceObject.Type =
+        UserDataExportRequestsResourceObject.Type.userDataExportRequests,
     @SerialName(value = "attributes") val attributes: UserDataExportRequestsAttributes? = null,
 ) : IncludedInner {
 

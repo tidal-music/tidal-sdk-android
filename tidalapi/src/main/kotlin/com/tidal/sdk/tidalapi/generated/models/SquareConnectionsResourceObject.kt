@@ -41,7 +41,10 @@ data class SquareConnectionsResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: SquareConnectionsResourceObject.Type =
+        SquareConnectionsResourceObject.Type.squareConnections,
     @SerialName(value = "attributes") val attributes: SquareConnectionsAttributes? = null,
     @SerialName(value = "relationships") val relationships: SquareConnectionsRelationships? = null,
 ) : IncludedInner {

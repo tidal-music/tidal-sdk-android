@@ -41,7 +41,9 @@ data class UsersResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: UsersResourceObject.Type = UsersResourceObject.Type.users,
     @SerialName(value = "attributes") val attributes: UsersAttributes? = null,
     @SerialName(value = "relationships") val relationships: UsersRelationships? = null,
 ) : IncludedInner {

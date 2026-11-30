@@ -41,7 +41,10 @@ data class UserCollectionAlbumsResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: UserCollectionAlbumsResourceObject.Type =
+        UserCollectionAlbumsResourceObject.Type.userCollectionAlbums,
     @SerialName(value = "attributes") val attributes: UserCollectionAlbumsAttributes? = null,
     @SerialName(value = "relationships")
     val relationships: UserCollectionAlbumsRelationships? = null,

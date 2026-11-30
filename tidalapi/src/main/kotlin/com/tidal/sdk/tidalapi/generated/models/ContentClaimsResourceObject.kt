@@ -41,7 +41,9 @@ data class ContentClaimsResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: ContentClaimsResourceObject.Type = ContentClaimsResourceObject.Type.contentClaims,
     @SerialName(value = "attributes") val attributes: ContentClaimsAttributes? = null,
     @SerialName(value = "relationships") val relationships: ContentClaimsRelationships? = null,
 ) : IncludedInner {

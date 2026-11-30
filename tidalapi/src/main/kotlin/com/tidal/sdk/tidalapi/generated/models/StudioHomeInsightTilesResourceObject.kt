@@ -41,7 +41,10 @@ data class StudioHomeInsightTilesResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: StudioHomeInsightTilesResourceObject.Type =
+        StudioHomeInsightTilesResourceObject.Type.studioHomeInsightTiles,
     @SerialName(value = "attributes") val attributes: StudioHomeInsightTilesAttributes? = null,
     @SerialName(value = "relationships")
     val relationships: StudioHomeInsightTilesRelationships? = null,

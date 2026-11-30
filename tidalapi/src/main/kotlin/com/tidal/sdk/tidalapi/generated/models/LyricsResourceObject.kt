@@ -41,7 +41,9 @@ data class LyricsResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: LyricsResourceObject.Type = LyricsResourceObject.Type.lyrics,
     @SerialName(value = "attributes") val attributes: LyricsAttributes? = null,
     @SerialName(value = "relationships") val relationships: LyricsRelationships? = null,
 ) : IncludedInner {

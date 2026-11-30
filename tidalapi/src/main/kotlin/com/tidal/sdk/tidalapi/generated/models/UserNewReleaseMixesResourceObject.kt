@@ -41,7 +41,10 @@ data class UserNewReleaseMixesResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: UserNewReleaseMixesResourceObject.Type =
+        UserNewReleaseMixesResourceObject.Type.userNewReleaseMixes,
     @SerialName(value = "attributes") val attributes: kotlinx.serialization.json.JsonObject? = null,
     @SerialName(value = "relationships") val relationships: UserNewReleaseMixesRelationships? = null,
 ) : IncludedInner {

@@ -36,8 +36,7 @@ internal class TrackManifestsStub : TrackManifests {
                 uri = "data:application/dash+xml;base64,${ApiConstants.MANIFEST}",
                 drmData = null,
             )
-        val resource =
-            TrackManifestsResourceObject(id = id, type = "trackManifests", attributes = attributes)
+        val resource = TrackManifestsResourceObject(id = id, attributes = attributes)
         val document =
             TrackManifestsSingleResourceDataDocument(data = resource, links = Links(self = ""))
         return Response.success(document)

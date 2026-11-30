@@ -41,7 +41,10 @@ data class CollaborationInvitesResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: CollaborationInvitesResourceObject.Type =
+        CollaborationInvitesResourceObject.Type.collaborationInvites,
     @SerialName(value = "attributes") val attributes: CollaborationInvitesAttributes? = null,
     @SerialName(value = "relationships")
     val relationships: CollaborationInvitesRelationships? = null,

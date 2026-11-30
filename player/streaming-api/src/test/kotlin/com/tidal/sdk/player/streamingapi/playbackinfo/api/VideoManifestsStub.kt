@@ -34,8 +34,7 @@ internal class VideoManifestsStub : VideoManifests {
                 drmData = null,
                 previewReason = null,
             )
-        val resource =
-            VideoManifestsResourceObject(id = id, type = "videoManifests", attributes = attributes)
+        val resource = VideoManifestsResourceObject(id = id, attributes = attributes)
         val document =
             VideoManifestsSingleResourceDataDocument(data = resource, links = Links(self = ""))
         return Response.success(document)

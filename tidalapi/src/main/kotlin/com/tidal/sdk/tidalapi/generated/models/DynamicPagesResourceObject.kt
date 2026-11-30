@@ -41,7 +41,9 @@ data class DynamicPagesResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: DynamicPagesResourceObject.Type = DynamicPagesResourceObject.Type.dynamicPages,
     @SerialName(value = "attributes") val attributes: DynamicPagesAttributes? = null,
     @SerialName(value = "relationships") val relationships: DynamicPagesRelationships? = null,
 ) : IncludedInner {

@@ -41,7 +41,10 @@ data class UserSubscriptionPriceChangesResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: UserSubscriptionPriceChangesResourceObject.Type =
+        UserSubscriptionPriceChangesResourceObject.Type.userSubscriptionPriceChanges,
     @SerialName(value = "attributes")
     val attributes: UserSubscriptionPriceChangesAttributes? = null,
     @SerialName(value = "relationships")

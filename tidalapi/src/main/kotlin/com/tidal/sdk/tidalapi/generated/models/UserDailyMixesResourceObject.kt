@@ -41,7 +41,9 @@ data class UserDailyMixesResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: UserDailyMixesResourceObject.Type = UserDailyMixesResourceObject.Type.userDailyMixes,
     @SerialName(value = "attributes") val attributes: kotlinx.serialization.json.JsonObject? = null,
     @SerialName(value = "relationships") val relationships: UserDailyMixesRelationships? = null,
 ) : IncludedInner {

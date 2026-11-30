@@ -41,7 +41,9 @@ data class DownloadsResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: DownloadsResourceObject.Type = DownloadsResourceObject.Type.downloads,
     @SerialName(value = "attributes") val attributes: DownloadsAttributes? = null,
     @SerialName(value = "relationships") val relationships: DownloadsRelationships? = null,
 ) : IncludedInner {
