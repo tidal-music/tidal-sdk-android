@@ -40,7 +40,10 @@ data class ChangeEventStreamsResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: ChangeEventStreamsResourceObject.Type =
+        ChangeEventStreamsResourceObject.Type.changeEventStreams,
     @SerialName(value = "attributes") val attributes: ChangeEventStreamsAttributes? = null,
 ) : IncludedInner {
 

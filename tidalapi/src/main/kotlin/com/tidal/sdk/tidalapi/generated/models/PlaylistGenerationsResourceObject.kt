@@ -41,7 +41,10 @@ data class PlaylistGenerationsResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: PlaylistGenerationsResourceObject.Type =
+        PlaylistGenerationsResourceObject.Type.playlistGenerations,
     @SerialName(value = "attributes") val attributes: PlaylistGenerationsAttributes? = null,
     @SerialName(value = "relationships") val relationships: PlaylistGenerationsRelationships? = null,
 ) : IncludedInner {

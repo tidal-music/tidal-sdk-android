@@ -41,7 +41,9 @@ data class VideosResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: VideosResourceObject.Type = VideosResourceObject.Type.videos,
     @SerialName(value = "attributes") val attributes: VideosAttributes? = null,
     @SerialName(value = "relationships") val relationships: VideosRelationships? = null,
 ) : IncludedInner {

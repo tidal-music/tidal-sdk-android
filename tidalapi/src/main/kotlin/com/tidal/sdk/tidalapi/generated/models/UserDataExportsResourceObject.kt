@@ -41,7 +41,10 @@ data class UserDataExportsResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: UserDataExportsResourceObject.Type =
+        UserDataExportsResourceObject.Type.userDataExports,
     @SerialName(value = "attributes") val attributes: UserDataExportsAttributes? = null,
     @SerialName(value = "relationships") val relationships: UserDataExportsRelationships? = null,
 ) : IncludedInner {

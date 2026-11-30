@@ -41,7 +41,10 @@ data class ProviderProductInfosResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: ProviderProductInfosResourceObject.Type =
+        ProviderProductInfosResourceObject.Type.providerProductInfos,
     @SerialName(value = "attributes") val attributes: ProviderProductInfosAttributes? = null,
     @SerialName(value = "relationships")
     val relationships: ProviderProductInfosRelationships? = null,

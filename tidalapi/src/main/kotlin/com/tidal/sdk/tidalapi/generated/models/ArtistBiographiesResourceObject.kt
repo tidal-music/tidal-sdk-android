@@ -41,7 +41,10 @@ data class ArtistBiographiesResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: ArtistBiographiesResourceObject.Type =
+        ArtistBiographiesResourceObject.Type.artistBiographies,
     @SerialName(value = "attributes") val attributes: ArtistBiographiesAttributes? = null,
     @SerialName(value = "relationships") val relationships: ArtistBiographiesRelationships? = null,
 ) : IncludedInner {

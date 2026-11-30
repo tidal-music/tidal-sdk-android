@@ -41,7 +41,10 @@ data class ClientCertificatesResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: ClientCertificatesResourceObject.Type =
+        ClientCertificatesResourceObject.Type.clientCertificates,
     @SerialName(value = "attributes") val attributes: ClientCertificatesAttributes? = null,
     @SerialName(value = "relationships") val relationships: ClientCertificatesRelationships? = null,
 ) : IncludedInner {

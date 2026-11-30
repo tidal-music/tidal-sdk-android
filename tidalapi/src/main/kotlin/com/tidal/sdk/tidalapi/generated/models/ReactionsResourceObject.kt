@@ -41,7 +41,9 @@ data class ReactionsResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: ReactionsResourceObject.Type = ReactionsResourceObject.Type.reactions,
     @SerialName(value = "attributes") val attributes: ReactionsAttributes? = null,
     @SerialName(value = "relationships") val relationships: ReactionsRelationships? = null,
 ) : IncludedInner {

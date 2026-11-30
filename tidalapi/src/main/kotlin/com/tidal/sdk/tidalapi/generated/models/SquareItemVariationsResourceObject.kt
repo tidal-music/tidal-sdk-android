@@ -41,7 +41,10 @@ data class SquareItemVariationsResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: SquareItemVariationsResourceObject.Type =
+        SquareItemVariationsResourceObject.Type.squareItemVariations,
     @SerialName(value = "attributes") val attributes: SquareItemVariationsAttributes? = null,
     @SerialName(value = "relationships")
     val relationships: SquareItemVariationsRelationships? = null,

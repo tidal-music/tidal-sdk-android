@@ -41,7 +41,10 @@ data class SearchSuggestionsResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: SearchSuggestionsResourceObject.Type =
+        SearchSuggestionsResourceObject.Type.searchSuggestions,
     @SerialName(value = "attributes") val attributes: SearchSuggestionsAttributes? = null,
     @SerialName(value = "relationships") val relationships: SearchSuggestionsRelationships? = null,
 ) : IncludedInner {

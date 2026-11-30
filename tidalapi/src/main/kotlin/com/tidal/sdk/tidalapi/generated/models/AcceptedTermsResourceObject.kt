@@ -41,7 +41,9 @@ data class AcceptedTermsResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: AcceptedTermsResourceObject.Type = AcceptedTermsResourceObject.Type.acceptedTerms,
     @SerialName(value = "attributes") val attributes: AcceptedTermsAttributes? = null,
     @SerialName(value = "relationships") val relationships: AcceptedTermsRelationships? = null,
 ) : IncludedInner {

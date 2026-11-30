@@ -40,7 +40,10 @@ data class StudioHomeEventTilesResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: StudioHomeEventTilesResourceObject.Type =
+        StudioHomeEventTilesResourceObject.Type.studioHomeEventTiles,
     @SerialName(value = "attributes") val attributes: StudioHomeEventTilesAttributes? = null,
 ) : IncludedInner {
 

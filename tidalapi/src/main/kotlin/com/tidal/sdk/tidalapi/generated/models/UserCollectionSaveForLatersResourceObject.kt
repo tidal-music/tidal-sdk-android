@@ -41,7 +41,10 @@ data class UserCollectionSaveForLatersResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: UserCollectionSaveForLatersResourceObject.Type =
+        UserCollectionSaveForLatersResourceObject.Type.userCollectionSaveForLaters,
     @SerialName(value = "attributes") val attributes: UserCollectionSaveForLatersAttributes? = null,
     @SerialName(value = "relationships")
     val relationships: UserCollectionSaveForLatersRelationships? = null,

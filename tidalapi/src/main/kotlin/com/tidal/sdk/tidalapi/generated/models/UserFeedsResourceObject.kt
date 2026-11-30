@@ -40,7 +40,9 @@ data class UserFeedsResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: UserFeedsResourceObject.Type = UserFeedsResourceObject.Type.userFeeds,
     @SerialName(value = "attributes") val attributes: UserFeedsAttributes? = null,
 ) : IncludedInner {
 

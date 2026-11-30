@@ -41,7 +41,9 @@ data class PurchasesResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: PurchasesResourceObject.Type = PurchasesResourceObject.Type.purchases,
     @SerialName(value = "attributes") val attributes: PurchasesAttributes? = null,
     @SerialName(value = "relationships") val relationships: PurchasesRelationships? = null,
 ) : IncludedInner {

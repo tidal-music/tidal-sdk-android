@@ -40,7 +40,9 @@ data class ScopesResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: kotlin.String = "",
+    @Transient
+    @SerialName(value = "type")
+    val type: ScopesResourceObject.Type = ScopesResourceObject.Type.scopes,
     @SerialName(value = "attributes") val attributes: ScopesAttributes? = null,
 ) : IncludedInner {
 
