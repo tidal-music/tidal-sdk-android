@@ -40,7 +40,7 @@ data class UsageRulesResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: UsageRulesResourceObject.Type = "",
+    @Transient @SerialName(value = "type") val type: kotlin.String = "",
     @SerialName(value = "attributes") val attributes: UsageRulesAttributes? = null,
 ) : IncludedInner {
 

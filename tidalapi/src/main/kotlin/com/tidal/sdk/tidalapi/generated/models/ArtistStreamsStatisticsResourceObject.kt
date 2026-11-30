@@ -41,9 +41,7 @@ data class ArtistStreamsStatisticsResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient
-    @SerialName(value = "type")
-    val type: ArtistStreamsStatisticsResourceObject.Type = "",
+    @Transient @SerialName(value = "type") val type: kotlin.String = "",
     @SerialName(value = "attributes") val attributes: ArtistStreamsStatisticsAttributes? = null,
     @SerialName(value = "relationships")
     val relationships: ArtistStreamsStatisticsRelationships? = null,
