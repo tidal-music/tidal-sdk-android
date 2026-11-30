@@ -41,7 +41,7 @@ data class FolderItemsResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: FolderItemsResourceObject.Type = "",
+    @Transient @SerialName(value = "type") val type: kotlin.String = "",
     @SerialName(value = "attributes") val attributes: FolderItemsAttributes? = null,
     @SerialName(value = "relationships") val relationships: FolderItemsRelationships? = null,
 ) : IncludedInner {

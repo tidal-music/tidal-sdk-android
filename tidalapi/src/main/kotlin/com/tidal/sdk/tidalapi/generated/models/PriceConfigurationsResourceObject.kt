@@ -40,7 +40,7 @@ data class PriceConfigurationsResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: PriceConfigurationsResourceObject.Type = "",
+    @Transient @SerialName(value = "type") val type: kotlin.String = "",
     @SerialName(value = "attributes") val attributes: PriceConfigurationsAttributes? = null,
 ) : IncludedInner {
 

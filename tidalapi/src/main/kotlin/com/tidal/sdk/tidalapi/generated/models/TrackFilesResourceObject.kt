@@ -40,7 +40,7 @@ data class TrackFilesResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: TrackFilesResourceObject.Type = "",
+    @Transient @SerialName(value = "type") val type: kotlin.String = "",
     @SerialName(value = "attributes") val attributes: TrackFilesAttributes? = null,
 ) : IncludedInner {
 

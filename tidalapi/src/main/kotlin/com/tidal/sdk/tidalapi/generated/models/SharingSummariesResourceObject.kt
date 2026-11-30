@@ -41,7 +41,7 @@ data class SharingSummariesResourceObject(
     @SerialName(value = "id") val id: kotlin.String,
 
     /* Resource type */
-    @Transient @SerialName(value = "type") val type: SharingSummariesResourceObject.Type = "",
+    @Transient @SerialName(value = "type") val type: kotlin.String = "",
     @SerialName(value = "attributes") val attributes: SharingSummariesAttributes? = null,
     @SerialName(value = "relationships") val relationships: SharingSummariesRelationships? = null,
 ) : IncludedInner {
