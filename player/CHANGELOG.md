@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+- Pin guava to 33.7.2-android, overriding the 33.3.1-android that media3 1.5.0 pulls in, to fix CVE-2026-102554.
+
 ## [0.0.78] - 2026-11-30
 
 ### Changed
