@@ -24,6 +24,11 @@ dependencies {
     api(project(":player:streaming-api"))
     implementation(project(":player:streaming-privileges"))
     implementation(libs.gson)
+    constraints {
+        implementation(libs.guava) {
+            because("media3 1.5.0 pulls in guava 33.3.1-android, affected by CVE-2026-102554")
+        }
+    }
     implementation(libs.kotlin.reflect)
     implementation(libs.kotlinxCoroutinesCore)
     implementation(libs.okhttp.loggingInterceptor)
