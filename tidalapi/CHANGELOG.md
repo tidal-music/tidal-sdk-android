@@ -7,9 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.4.4] - 2026-11-28
+## [0.5.0] - 2026-11-30
+### Added
+- Artist attributes `ownerAgeRestricted` and `ownerAgeRestriction` (`MINOR` or `NO_BIRTHDAY`) from `GET /v2/artists/{id}`
+
 ### Changed
 - Updated generated code using api spec version 1.10.277
+- **Breaking:** Generated resource relationships now use `*RelationshipObject` types instead of `*RelationshipDataDocument`; update relationship constructors and test fixtures
+
+### Removed
+- **Breaking:** Folder sharing relationships and the `folders` target for share creation
+- **Breaking:** `PATCH /resourceGrantInvitations/{id}` and its generated request and response models
 
 ## [0.4.3] - 2026-11-24
 ### Changed
