@@ -9,7 +9,7 @@ core-ktx = "1.12.0"
 dagger = "2.56.2"
 dokka = "1.9.20"
 junit5 = "5.10.2"
-kotlin = "2.2.21"
+kotlin = "2.4.21"
 kotlin-logging = "6.0.3"
 mockito = "5.8.0"
 mockito-kotlin = "5.2.1"
@@ -75,7 +75,7 @@ room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 
 # Serialization
 kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version = "0.7.1" }
-kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version = "1.6.3" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version = "1.12.0" }
 kotlinx-serialization-retrofit-converter = { module = "com.jakewharton.retrofit:retrofit2-kotlinx-serialization-converter", version = "1.0.0" }
 kotlinx-serialization-xml = { module = "io.github.pdvrieze.xmlutil:serialization", version = "0.86.2" }
 
@@ -124,7 +124,7 @@ compose = [
 
 [plugins]
 android-junit5 = { id = "de.mannodermaus.android-junit5", version = "1.10.0.0" }
-google-devtools-ksp = { id = "com.google.devtools.ksp", version = "2.2.21-2.0.4" }
+google-devtools-ksp = { id = "com.google.devtools.ksp", version = "2.3.14" }
 gradle-maven-publish = { id = "com.vanniktech.maven.publish", version = "0.28.0" }
 kotlin-dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
 kotlin-kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin" }
