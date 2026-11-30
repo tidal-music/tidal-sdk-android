@@ -76,7 +76,6 @@ room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 # Serialization
 kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version = "0.7.1" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version = "1.6.3" }
-guava = { module = "com.google.guava:guava", version = "33.7.2-android" }
 kotlinx-serialization-retrofit-converter = { module = "com.jakewharton.retrofit:retrofit2-kotlinx-serialization-converter", version = "1.0.0" }
 kotlinx-serialization-xml = { module = "io.github.pdvrieze.xmlutil:serialization", version = "0.86.2" }
 
@@ -111,6 +110,8 @@ tidal-exoPlayer-core = { module = "androidx.media3:media3-exoplayer", version.re
 tidal-exoPlayer-dash = { module = "androidx.media3:media3-exoplayer-dash", version.ref = "androidx-media3" }
 tidal-exoPlayer-hls = { module = "androidx.media3:media3-exoplayer-hls", version.ref = "androidx-media3" }
 tidal-exoPlayer-extension-okhttp = { module = "androidx.media3:media3-datasource-okhttp", version.ref = "androidx-media3" }
+# media3 pulls in guava; pinned in player:playback-engine for CVE-2026-102554
+guava = { module = "com.google.guava:guava", version = "33.7.2-android" }
 
 # Security
 androidx-security-crypto = { module = "androidx.security:security-crypto", version = "1.0.0" }
