@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.79] - 2026-11-30
+
+### Changed
+- Built with Kotlin 2.4.21 and kotlinx-serialization 1.12.0. The Kotlin 2.4 serialization plugin no longer generates the synthetic `write$Self` and `typeParametersSerializers()` members on tidalapi models, so this player is released against the tidalapi built the same way.
+
 ## [0.0.78] - 2026-11-30
 
 ### Changed
