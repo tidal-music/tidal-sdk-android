@@ -16,7 +16,8 @@ usage() {
     echo "  -h, --help                 Show this help message"
     echo "  -l, --local-file <path>    Use a local OpenAPI JSON file instead of downloading"
     echo "  -u, --url <url>            Use a specific URL to download the OpenAPI JSON file"
-    echo "  -b, --bump                 Bump the module version and update changelog after generation"
+    echo "  -b, --bump                 Bump the module version and update changelog after generation."
+    echo "                             Bumps the minor version when the spec has breaking changes, else the patch version"
     echo ""
     echo "If no options are provided, the script will use the URL specified in generate-api-config.json"
     exit 1
@@ -70,15 +71,20 @@ get_api_version() {
     fi
 }
 
-# Function to bump patch version
-bump_patch_version() {
+# Function to bump the minor or patch version
+bump_version() {
     local current_version=$1
+    local level=$2
     # Validate and capture parts
     if [[ $current_version =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
-        printf '%d.%d.%d\n' \
-            "$((10#${BASH_REMATCH[1]}))" \
-            "$((10#${BASH_REMATCH[2]}))" \
-            "$((10#${BASH_REMATCH[3]} + 1))"
+        local major=$((10#${BASH_REMATCH[1]}))
+        local minor=$((10#${BASH_REMATCH[2]}))
+        local patch=$((10#${BASH_REMATCH[3]}))
+        if [ "$level" = "minor" ]; then
+            printf '%d.%d.0\n' "$major" "$((minor + 1))"
+        else
+            printf '%d.%d.%d\n' "$major" "$minor" "$((patch + 1))"
+        fi
     else
         printf 'Error: Invalid version format: %s\n' "$current_version" >&2
         return 1
@@ -107,6 +113,7 @@ update_version_in_gradle_properties() {
 update_changelog() {
     local new_version="$1"
     local api_version="$2"
+    local breaking="$3"
     local changelog_file="../CHANGELOG.md"
     local current_date=$(date +"%Y-%m-%d")
 
@@ -116,13 +123,14 @@ update_changelog() {
     local temp_file=$(mktemp)
     
     # Read the current changelog and insert new entry after [Unreleased]
-    awk -v new_version="$new_version" -v api_version="$api_version" -v current_date="$current_date" '
+    awk -v new_version="$new_version" -v api_version="$api_version" -v current_date="$current_date" -v breaking="$breaking" '
     !done && /^## \[Unreleased]$/ {
         print
         print ""
         printf "## [%s] - %s\n", new_version, current_date
         print "### Changed"
         printf "- Updated generated code using api spec version %s\n", api_version
+        if (breaking == "true") print "- **Breaking:** The api spec has breaking changes; see the API change analysis in the pull request"
         done=1
         next
     }
@@ -156,6 +164,13 @@ if [ ! -f "requirements.txt" ]; then
     echo "requests>=2.31.0" > requirements.txt
 fi
 pip install -r requirements.txt
+
+# Keep the current spec so the version bump can check the new one for breaking changes
+OLD_SPEC_FILE=""
+if [ "$BUMP_VERSION" = "true" ] && [ -f "tidal-api.json" ]; then
+    OLD_SPEC_FILE=$(mktemp)
+    cp tidal-api.json "$OLD_SPEC_FILE"
+fi
 
 echo "Running API generation script..."
 
@@ -206,15 +221,32 @@ if [ "$BUMP_VERSION" = "true" ]; then
     [[ -n "$CURRENT_VERSION" ]] || die "Could not read current version from gradle.properties"
     echo "Current module version: $CURRENT_VERSION"
     
-    # Bump patch version
-    NEW_VERSION=$(bump_patch_version "$CURRENT_VERSION")
+    # Bump the minor version for breaking spec changes, else the patch version
+    BREAKING="false"
+    if [ -n "$OLD_SPEC_FILE" ]; then
+        set +e
+        python3 analyze-api-changes.py --old-spec "$OLD_SPEC_FILE" --new-spec tidal-api.json --exit-code > /dev/null
+        ANALYSIS_STATUS=$?
+        set -e
+        case $ANALYSIS_STATUS in
+            0) ;;
+            3) BREAKING="true" ;;
+            *) die "API change analysis failed" ;;
+        esac
+    fi
+    if [ "$BREAKING" = "true" ]; then
+        echo "Breaking API changes detected, bumping the minor version"
+        NEW_VERSION=$(bump_version "$CURRENT_VERSION" minor)
+    else
+        NEW_VERSION=$(bump_version "$CURRENT_VERSION" patch)
+    fi
     echo "New module version: $NEW_VERSION"
     
     # Update gradle.properties
     update_version_in_gradle_properties "$NEW_VERSION"
     
     # Update CHANGELOG.md
-    update_changelog "$NEW_VERSION" "$API_VERSION"
+    update_changelog "$NEW_VERSION" "$API_VERSION" "$BREAKING"
     
     echo "Version bump completed successfully!"
 fi
