@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.7.1] - 2026-11-30
+## [0.7.1] - 2026-12-01
 ### Changed
 - Built with Kotlin 2.4.21 and kotlinx-serialization 1.12.0. The serialization plugin no longer generates the synthetic `write$Self` and `typeParametersSerializers()` members on models.
 
