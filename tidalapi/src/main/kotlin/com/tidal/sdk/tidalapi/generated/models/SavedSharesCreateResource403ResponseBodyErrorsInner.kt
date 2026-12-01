@@ -32,16 +32,21 @@ import kotlinx.serialization.encoding.Encoder
  * @param detail
  */
 @Serializable
-data class UserCollectionAlbumsItemsReadMultiDataRelationship403ResponseBodyErrorsInner(
-    @SerialName(value = "code")
-    val code: UserCollectionAlbumsItemsReadMultiDataRelationship403ResponseBodyErrorsInner.Code,
+data class SavedSharesCreateResource403ResponseBodyErrorsInner(
+    @SerialName(value = "code") val code: SavedSharesCreateResource403ResponseBodyErrorsInner.Code,
     @SerialName(value = "status") val status: kotlin.String,
     @SerialName(value = "detail") val detail: kotlin.String? = null,
 ) {
 
-    /** Values: UNAUTHORIZED,unknown_default_open_api */
+    /**
+     * Values: SHARE_PASSWORD_INVALID,SHARE_PASSWORD_REQUIRED,UNAUTHORIZED,unknown_default_open_api
+     */
     @Serializable(with = CodeSerializer::class)
     enum class Code(val value: kotlin.String) {
+        @SerialName(value = "SHARE_PASSWORD_INVALID")
+        SHARE_PASSWORD_INVALID("SHARE_PASSWORD_INVALID"),
+        @SerialName(value = "SHARE_PASSWORD_REQUIRED")
+        SHARE_PASSWORD_REQUIRED("SHARE_PASSWORD_REQUIRED"),
         @SerialName(value = "UNAUTHORIZED") UNAUTHORIZED("UNAUTHORIZED"),
         @SerialName(value = "unknown_default_open_api")
         unknown_default_open_api("unknown_default_open_api"),

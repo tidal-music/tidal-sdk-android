@@ -40,11 +40,12 @@ data class AtomicOperations403ResponseBodyErrorsInner(
     @SerialName(value = "meta") val meta: MissingTermsMeta? = null,
 ) {
 
-    /** Values: REQUIRED_TERMS_NOT_ACCEPTED,unknown_default_open_api */
+    /** Values: REQUIRED_TERMS_NOT_ACCEPTED,UNAUTHORIZED,unknown_default_open_api */
     @Serializable(with = CodeSerializer::class)
     enum class Code(val value: kotlin.String) {
         @SerialName(value = "REQUIRED_TERMS_NOT_ACCEPTED")
         REQUIRED_TERMS_NOT_ACCEPTED("REQUIRED_TERMS_NOT_ACCEPTED"),
+        @SerialName(value = "UNAUTHORIZED") UNAUTHORIZED("UNAUTHORIZED"),
         @SerialName(value = "unknown_default_open_api")
         unknown_default_open_api("unknown_default_open_api"),
     }

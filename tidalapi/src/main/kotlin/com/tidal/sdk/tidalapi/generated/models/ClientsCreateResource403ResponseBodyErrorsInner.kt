@@ -30,19 +30,23 @@ import kotlinx.serialization.encoding.Encoder
  * @param code
  * @param status
  * @param detail
+ * @param meta
  */
 @Serializable
-data class PlaylistGenerationSchedulesCreateResource403ResponseBodyErrorsInner(
-    @SerialName(value = "code")
-    val code: PlaylistGenerationSchedulesCreateResource403ResponseBodyErrorsInner.Code,
+data class ClientsCreateResource403ResponseBodyErrorsInner(
+    @SerialName(value = "code") val code: ClientsCreateResource403ResponseBodyErrorsInner.Code,
     @SerialName(value = "status") val status: kotlin.String,
     @SerialName(value = "detail") val detail: kotlin.String? = null,
+    @SerialName(value = "meta") val meta: MissingTermsMeta? = null,
 ) {
 
-    /** Values: QUOTA_EXCEEDED,unknown_default_open_api */
+    /** Values: QUOTA_EXCEEDED,REQUIRED_TERMS_NOT_ACCEPTED,UNAUTHORIZED,unknown_default_open_api */
     @Serializable(with = CodeSerializer::class)
     enum class Code(val value: kotlin.String) {
         @SerialName(value = "QUOTA_EXCEEDED") QUOTA_EXCEEDED("QUOTA_EXCEEDED"),
+        @SerialName(value = "REQUIRED_TERMS_NOT_ACCEPTED")
+        REQUIRED_TERMS_NOT_ACCEPTED("REQUIRED_TERMS_NOT_ACCEPTED"),
+        @SerialName(value = "UNAUTHORIZED") UNAUTHORIZED("UNAUTHORIZED"),
         @SerialName(value = "unknown_default_open_api")
         unknown_default_open_api("unknown_default_open_api"),
     }

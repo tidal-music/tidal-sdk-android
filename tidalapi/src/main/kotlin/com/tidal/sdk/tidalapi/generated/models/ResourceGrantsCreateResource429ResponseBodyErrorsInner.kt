@@ -39,11 +39,12 @@ data class ResourceGrantsCreateResource429ResponseBodyErrorsInner(
     @SerialName(value = "detail") val detail: kotlin.String? = null,
 ) {
 
-    /** Values: SHARE_PASSWORD_ATTEMPTS_EXCEEDED,unknown_default_open_api */
+    /** Values: SHARE_PASSWORD_ATTEMPTS_EXCEEDED,TOO_MANY_REQUESTS,unknown_default_open_api */
     @Serializable(with = CodeSerializer::class)
     enum class Code(val value: kotlin.String) {
         @SerialName(value = "SHARE_PASSWORD_ATTEMPTS_EXCEEDED")
         SHARE_PASSWORD_ATTEMPTS_EXCEEDED("SHARE_PASSWORD_ATTEMPTS_EXCEEDED"),
+        @SerialName(value = "TOO_MANY_REQUESTS") TOO_MANY_REQUESTS("TOO_MANY_REQUESTS"),
         @SerialName(value = "unknown_default_open_api")
         unknown_default_open_api("unknown_default_open_api"),
     }

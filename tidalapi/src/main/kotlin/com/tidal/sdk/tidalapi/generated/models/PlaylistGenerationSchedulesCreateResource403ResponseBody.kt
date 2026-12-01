@@ -27,5 +27,5 @@ import kotlinx.serialization.Serializable
 data class PlaylistGenerationSchedulesCreateResource403ResponseBody(
     @SerialName(value = "errors")
     val errors:
-        kotlin.collections.List<PlaylistGenerationSchedulesCreateResource403ResponseBodyErrorsInner>
+        kotlin.collections.List<CollaborationInvitesCreateResource403ResponseBodyErrorsInner>
 ) {}

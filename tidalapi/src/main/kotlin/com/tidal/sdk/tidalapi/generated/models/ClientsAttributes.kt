@@ -51,12 +51,16 @@ data class ClientsAttributes(
     @SerialName(value = "scopes") val scopes: kotlin.collections.Set<kotlin.String>? = null,
 ) {
 
-    /** Values: THIRD_PARTY,THIRD_PARTY_PROD,PARTNER,INTERNAL,unknown_default_open_api */
+    /**
+     * Values:
+     * THIRD_PARTY,THIRD_PARTY_PROD,PARTNER,PARTNER_TIDAL_CONNECT,INTERNAL,unknown_default_open_api
+     */
     @Serializable(with = AccessTierSerializer::class)
     enum class AccessTier(val value: kotlin.String) {
         @SerialName(value = "THIRD_PARTY") THIRD_PARTY("THIRD_PARTY"),
         @SerialName(value = "THIRD_PARTY_PROD") THIRD_PARTY_PROD("THIRD_PARTY_PROD"),
         @SerialName(value = "PARTNER") PARTNER("PARTNER"),
+        @SerialName(value = "PARTNER_TIDAL_CONNECT") PARTNER_TIDAL_CONNECT("PARTNER_TIDAL_CONNECT"),
         @SerialName(value = "INTERNAL") INTERNAL("INTERNAL"),
         @SerialName(value = "unknown_default_open_api")
         unknown_default_open_api("unknown_default_open_api"),

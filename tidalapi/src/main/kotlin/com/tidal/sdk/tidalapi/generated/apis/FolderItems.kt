@@ -37,14 +37,22 @@ interface FolderItems {
      * are supported. To search every folder in your tree instead, use query,
      * subject.albums:published or both with parent.owners.id&#x3D;me alone. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param filterParentId Folder id (e.g. &#x60;e3226624-355b-48f8-aa93-db42532caa66&#x60;). Also
      *   accepts &#x60;me&#x60;. (optional)
@@ -102,16 +110,25 @@ interface FolderItems {
     /**
      * DELETE folderItems/{id} Delete single folderItem. Deletes existing folderItem. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 409: Request already in progress for this idempotency key
-     * - 415: Unsupported request media type or encoding
-     * - 422: Idempotency key reused for a different request
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `GENERIC_REQUEST_ERROR`: Request not allowed `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 409: `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in progress for this idempotency key
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `ACCESS_OPERATION_RETRY`: The operation could not finish; retry the request
+     *   `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Folder item id
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
@@ -140,14 +157,22 @@ interface FolderItems {
     /**
      * GET folderItems/{id} Get single folderItem. Retrieves single folderItem by id. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Folder item id
      * @param include Include related resources. Available relationships: breadcrumb, owners,
@@ -175,14 +200,22 @@ interface FolderItems {
      * (\&quot;to-many\&quot;). The folders from the root to this item&#39;s parent; only for the
      * tree&#39;s owner, empty otherwise. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Folder item id
      * @param include Include related resources. Available relationships: breadcrumb (optional)
@@ -208,14 +241,22 @@ interface FolderItems {
      * GET folderItems/{id}/relationships/owners Get owners relationship (\&quot;to-many\&quot;).
      * Retrieves owners relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Folder item id
      * @param include Include related resources. Available relationships: owners (optional)
@@ -237,14 +278,22 @@ interface FolderItems {
      * GET folderItems/{id}/relationships/parent Get parent relationship (\&quot;to-one\&quot;).
      * Retrieves parent relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Folder item id
      * @param include Include related resources. Available relationships: parent (optional)
@@ -271,16 +320,26 @@ interface FolderItems {
      * need OWNER on the item or COLLABORATOR on the folder holding it; only its creator moves it
      * into another user&#39;s tree. Returns the new parent linkage. Responses:
      * - 200: Successful response
-     * - 400: A folder cannot be placed inside itself or one of its descendants
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 409: Request already in progress for this idempotency key
-     * - 415: Unsupported request media type or encoding
-     * - 422: Idempotency key reused for a different request
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `FOLDER_CYCLE_NOT_ALLOWED`: A folder cannot be placed inside itself or one of its
+     *   descendants `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array
+     *   length `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `GENERIC_REQUEST_ERROR`: Request not allowed `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 409: `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in progress for this idempotency key
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `ACCESS_OPERATION_RETRY`: The operation could not finish; retry the request
+     *   `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Folder item id
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
@@ -305,14 +364,22 @@ interface FolderItems {
      * GET folderItems/{id}/relationships/sharingSummary Get sharingSummary relationship
      * (\&quot;to-one\&quot;). Retrieves sharingSummary relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Folder item id
      * @param include Include related resources. Available relationships: sharingSummary (optional)
@@ -335,14 +402,22 @@ interface FolderItems {
      * GET folderItems/{id}/relationships/subject Get subject relationship (\&quot;to-one\&quot;).
      * Retrieves subject relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Folder item id
      * @param include Include related resources. Available relationships: subject (optional)
@@ -365,16 +440,27 @@ interface FolderItems {
      * POST folderItems Create single folderItem. Places a folder or album in a folder. Deprecated:
      * create albums and folders with their &#x60;location&#x60; relationship. Responses:
      * - 201: Successful response
-     * - 400: A folder cannot be placed inside itself or one of its descendants
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 409: Request already in progress for this idempotency key
-     * - 415: Unsupported request media type or encoding
-     * - 422: Idempotency key reused for a different request
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `FOLDER_CYCLE_NOT_ALLOWED`: A folder cannot be placed inside itself or one of its
+     *   descendants `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array
+     *   length `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `GENERIC_REQUEST_ERROR`: Request not allowed `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 409: `CONFLICT`: Resource conflict `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in
+     *   progress for this idempotency key
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `ACCESS_OPERATION_RETRY`: The operation could not finish; retry the request
+     *   `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
      *   caller repeats a key with the same method, path, query and payload, the original response

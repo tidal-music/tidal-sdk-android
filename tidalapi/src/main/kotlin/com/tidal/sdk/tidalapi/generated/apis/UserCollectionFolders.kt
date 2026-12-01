@@ -31,14 +31,22 @@ interface UserCollectionFolders {
      * GET userCollectionFolders Get multiple userCollectionFolders. Retrieves multiple
      * userCollectionFolders by available filters, or without if applicable. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param filterId Folder Id (e.g.
      *   &#x60;CBMHXUOuJZgroV2kWpeVLL1I7xdgvF6ocDEGCXov8SZq3WVhrOcOq5pjnGawKX&#x60;)
@@ -64,16 +72,24 @@ interface UserCollectionFolders {
      * DELETE userCollectionFolders/{id} Delete single userCollectionFolder. Deletes existing
      * userCollectionFolder. Responses:
      * - 200: Successful response
-     * - 400: Folder must be empty and owned by you
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 409: Request already in progress for this idempotency key
-     * - 415: Unsupported request media type or encoding
-     * - 422: Idempotency key reused for a different request
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `FOLDER_NOT_EMPTY`: Folder must be empty and owned by you `GENERIC_REQUEST_ERROR`:
+     *   Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length `INVALID_CURSOR`: Invalid
+     *   cursor `INVALID_ENUM_VALUE`: Invalid enum value `INVALID_OBJECT_SIZE`: Invalid object size
+     *   `INVALID_REQUEST_BODY`: Invalid request body `INVALID_RESOURCE_ID`: Invalid resource ID
+     *   `INVALID_STRING_LENGTH`: Invalid string length `INVALID_VALUE_TYPE`: Invalid value type
+     *   `MISSING_REQUIRED_PARAMETER`: Missing required parameter `VALUE_EMPTY`: Value is empty
+     *   `VALUE_IS_ABSENT`: Value is absent `VALUE_REGEX_MISMATCH`: Value does not match the
+     *   required format `VALUE_TOO_HIGH`: Value too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 409: `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in progress for this idempotency key
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Folder Id
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
@@ -99,14 +115,22 @@ interface UserCollectionFolders {
      * GET userCollectionFolders/{id} Get single userCollectionFolder. Retrieves single
      * userCollectionFolder by id. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Folder Id
      * @param include Include related resources. Available relationships: items, owners,
@@ -131,16 +155,24 @@ interface UserCollectionFolders {
      * PATCH userCollectionFolders/{id} Update single userCollectionFolder. Updates existing
      * userCollectionFolder. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 409: Request already in progress for this idempotency key
-     * - 415: Unsupported request media type or encoding
-     * - 422: Idempotency key reused for a different request
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 409: `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in progress for this idempotency key
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Folder Id
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
@@ -162,16 +194,24 @@ interface UserCollectionFolders {
      * DELETE userCollectionFolders/{id}/relationships/items Delete from items relationship
      * (\&quot;to-many\&quot;). Deletes item(s) from items relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 409: Request already in progress for this idempotency key
-     * - 415: Unsupported request media type or encoding
-     * - 422: Idempotency key reused for a different request
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 409: `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in progress for this idempotency key
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Folder Id
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
@@ -209,14 +249,22 @@ interface UserCollectionFolders {
      * GET userCollectionFolders/{id}/relationships/items Get items relationship
      * (\&quot;to-many\&quot;). Retrieves items relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Folder Id
      * @param include Include related resources. Available relationships: items (optional)
@@ -243,16 +291,24 @@ interface UserCollectionFolders {
      * POST userCollectionFolders/{id}/relationships/items Add to items relationship
      * (\&quot;to-many\&quot;). Adds item(s) to items relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 409: Request already in progress for this idempotency key
-     * - 415: Unsupported request media type or encoding
-     * - 422: Idempotency key reused for a different request
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 409: `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in progress for this idempotency key
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Folder Id
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
@@ -275,14 +331,22 @@ interface UserCollectionFolders {
      * GET userCollectionFolders/{id}/relationships/owners Get owners relationship
      * (\&quot;to-many\&quot;). Retrieves owners relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Folder Id
      * @param include Include related resources. Available relationships: owners (optional)
@@ -302,14 +366,22 @@ interface UserCollectionFolders {
      * GET userCollectionFolders/{id}/relationships/userCollection Get userCollection relationship
      * (\&quot;to-one\&quot;). Retrieves userCollection relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Folder Id
      * @param include Include related resources. Available relationships: userCollection (optional)
@@ -330,16 +402,24 @@ interface UserCollectionFolders {
      * POST userCollectionFolders Create single userCollectionFolder. Creates a new
      * userCollectionFolder. Responses:
      * - 201: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 409: Request already in progress for this idempotency key
-     * - 415: Unsupported request media type or encoding
-     * - 422: Idempotency key reused for a different request
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 409: `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in progress for this idempotency key
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
      *   caller repeats a key with the same method, path, query and payload, the original response

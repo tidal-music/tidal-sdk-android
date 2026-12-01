@@ -32,19 +32,16 @@ import kotlinx.serialization.encoding.Encoder
  * @param detail
  */
 @Serializable
-data class PlaylistGenerationsCreateResource409ResponseBodyErrorsInner(
-    @SerialName(value = "code")
-    val code: PlaylistGenerationsCreateResource409ResponseBodyErrorsInner.Code,
+data class AtomicOperations500ResponseBodyErrorsInner(
+    @SerialName(value = "code") val code: AtomicOperations500ResponseBodyErrorsInner.Code,
     @SerialName(value = "status") val status: kotlin.String,
     @SerialName(value = "detail") val detail: kotlin.String? = null,
 ) {
 
-    /** Values: CONFLICT,IDEMPOTENT_REQUEST_IN_PROGRESS,unknown_default_open_api */
+    /** Values: INTERNAL_SERVER_ERROR,unknown_default_open_api */
     @Serializable(with = CodeSerializer::class)
     enum class Code(val value: kotlin.String) {
-        @SerialName(value = "CONFLICT") CONFLICT("CONFLICT"),
-        @SerialName(value = "IDEMPOTENT_REQUEST_IN_PROGRESS")
-        IDEMPOTENT_REQUEST_IN_PROGRESS("IDEMPOTENT_REQUEST_IN_PROGRESS"),
+        @SerialName(value = "INTERNAL_SERVER_ERROR") INTERNAL_SERVER_ERROR("INTERNAL_SERVER_ERROR"),
         @SerialName(value = "unknown_default_open_api")
         unknown_default_open_api("unknown_default_open_api"),
     }

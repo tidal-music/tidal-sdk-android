@@ -40,10 +40,12 @@ data class ResourceGrantsCreateResource403ResponseBodyErrorsInner(
 ) {
 
     /**
-     * Values: SHARE_PASSWORD_INVALID,SHARE_PASSWORD_REQUIRED,UNAUTHORIZED,unknown_default_open_api
+     * Values:
+     * GENERIC_REQUEST_ERROR,SHARE_PASSWORD_INVALID,SHARE_PASSWORD_REQUIRED,UNAUTHORIZED,unknown_default_open_api
      */
     @Serializable(with = CodeSerializer::class)
     enum class Code(val value: kotlin.String) {
+        @SerialName(value = "GENERIC_REQUEST_ERROR") GENERIC_REQUEST_ERROR("GENERIC_REQUEST_ERROR"),
         @SerialName(value = "SHARE_PASSWORD_INVALID")
         SHARE_PASSWORD_INVALID("SHARE_PASSWORD_INVALID"),
         @SerialName(value = "SHARE_PASSWORD_REQUIRED")

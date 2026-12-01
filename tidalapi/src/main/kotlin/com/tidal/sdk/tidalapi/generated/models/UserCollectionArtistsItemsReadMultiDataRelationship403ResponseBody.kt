@@ -26,8 +26,5 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class UserCollectionArtistsItemsReadMultiDataRelationship403ResponseBody(
     @SerialName(value = "errors")
-    val errors:
-        kotlin.collections.List<
-            UserCollectionAlbumsItemsReadMultiDataRelationship403ResponseBodyErrorsInner
-        >
+    val errors: kotlin.collections.List<Default403ResponseBodyErrorsInner>
 ) {}

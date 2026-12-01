@@ -1,5 +1,5 @@
 # TIDAL API Surface Snapshot
-# Spec version: 1.10.277 | Endpoints: 468 | Models: 1709
+# Spec version: 1.10.281 | Endpoints: 468 | Models: 1793
 
 ## Endpoints
 
@@ -1048,7 +1048,7 @@ POST /savedShares
   returns: SavedShares_Create_Single_Resource_Data_Document
 
 GET /scopes
-  params: filter[requiredAccessTier]?: array[enum[THIRD_PARTY, THIRD_PARTY_PROD, PARTNER, INTERNAL]], filter[requiredAccessTier][satisfiedBy]?: enum[THIRD_PARTY, THIRD_PARTY_PROD, PARTNER, INTERNAL]
+  params: filter[requiredAccessTier]?: array[enum[THIRD_PARTY, THIRD_PARTY_PROD, PARTNER, PARTNER_TIDAL_CONNECT, INTERNAL]], filter[requiredAccessTier][satisfiedBy]?: enum[THIRD_PARTY, THIRD_PARTY_PROD, PARTNER, PARTNER_TIDAL_CONNECT, INTERNAL]
   returns: Scopes_Multi_Resource_Data_Document
 
 DELETE /searchHistoryEntries/{id}
@@ -1894,6 +1894,9 @@ AcceptedTermsCreateOperation_Payload_Data_Relationships_Terms_Data
   id: string (required)
   type: enum[terms] (required)
 
+AcceptedTermsCreateResource409ResponseBody
+  errors: array[object] (required)
+
 AcceptedTerms_Attributes
   createdAt: string(date-time) (required)
 
@@ -1964,6 +1967,12 @@ AlbumsArtistsRelationshipUpdateOperation_Payload_Data
   id: string (required)
   type: enum[artists] (required)
 
+AlbumsArtistsUpdateMultiDataRelationship400ResponseBody
+  errors: array[object] (required)
+
+AlbumsArtistsUpdateMultiDataRelationship403ResponseBody
+  errors: array[object] (required)
+
 AlbumsCoverArtRelationshipUpdateOperation_Payload
   data: array[AlbumsCoverArtRelationshipUpdateOperation_Payload_Data] (required)
   meta: object (optional)
@@ -1971,6 +1980,12 @@ AlbumsCoverArtRelationshipUpdateOperation_Payload
 AlbumsCoverArtRelationshipUpdateOperation_Payload_Data
   id: string (required)
   type: enum[artworks] (required)
+
+AlbumsCoverArtUpdateMultiDataRelationship400ResponseBody
+  errors: array[object] (required)
+
+AlbumsCoverArtUpdateMultiDataRelationship403ResponseBody
+  errors: array[object] (required)
 
 AlbumsCreateOperation_Payload
   data: AlbumsCreateOperation_Payload_Data (required)
@@ -2015,6 +2030,18 @@ AlbumsCreateOperation_Payload_Data_Relationships_Location_Data
   id: string (required)
   type: enum[folders] (required)
 
+AlbumsCreateResource400ResponseBody
+  errors: array[object] (required)
+
+AlbumsCreateResource403ResponseBody
+  errors: array[object] (required)
+
+AlbumsDeleteResource400ResponseBody
+  errors: array[object] (required)
+
+AlbumsDeleteResource403ResponseBody
+  errors: array[object] (required)
+
 AlbumsItemsRelationshipUpdateOperation_Payload
   data: array[AlbumsItemsRelationshipUpdateOperation_Payload_Data] (required)
   meta: object (required)
@@ -2025,6 +2052,12 @@ AlbumsItemsRelationshipUpdateOperation_Payload_Data
 
 AlbumsItemsRelationshipUpdateOperation_Payload_Meta
   positionIndex: integer(int32) (required)
+
+AlbumsItemsUpdateMultiDataRelationship400ResponseBody
+  errors: array[object] (required)
+
+AlbumsItemsUpdateMultiDataRelationship403ResponseBody
+  errors: array[object] (required)
 
 AlbumsUpdateOperation_Payload
   data: AlbumsUpdateOperation_Payload_Data (required)
@@ -2056,6 +2089,15 @@ AlbumsUpdateOperation_Payload_Data_Relationships_Genres
 AlbumsUpdateOperation_Payload_Data_Relationships_Genres_Data
   id: string (required)
   type: enum[genres] (required)
+
+AlbumsUpdateResource400ResponseBody
+  errors: array[object] (required)
+
+AlbumsUpdateResource403ResponseBody
+  errors: array[object] (required)
+
+AlbumsUpdateResource503ResponseBody
+  errors: array[object] (required)
 
 Albums_AlbumStatistics_Single_Relationship_Data_Document
   allOf: Albums_AlbumStatistics_Single_Relationship_Object, Top_Level_Included
@@ -2658,6 +2700,9 @@ ArtistsCreateOperation_Payload_Data_Attributes
 ArtistsCreateOperation_Payload_Meta
   dryRun: boolean (optional)
 
+ArtistsCreateResource409ResponseBody
+  errors: array[object] (required)
+
 ArtistsFollowingRelationshipAddOperation_Payload
   data: array[ArtistsFollowingRelationshipAddOperation_Payload_Data] (required)
 
@@ -2708,6 +2753,12 @@ ArtistsUpdateOperation_Payload_Data_Attributes
 
 ArtistsUpdateOperation_Payload_Meta
   dryRun: boolean (optional)
+
+ArtistsUpdateResource400ResponseBody
+  errors: array[object] (required)
+
+ArtistsUpdateResource409ResponseBody
+  errors: array[object] (required)
 
 Artists_Albums_Multi_Relationship_Data_Document
   allOf: Artists_Albums_Multi_Relationship_Object, Top_Level_Included
@@ -3124,6 +3175,18 @@ ClientCertificatesCreateOperation_Payload_Data_Relationships_Client_Data
   id: string (required)
   type: enum[clients] (required)
 
+ClientCertificatesCreateResource403ResponseBody
+  errors: array[object] (required)
+
+ClientCertificatesCreateResource409ResponseBody
+  errors: array[object] (required)
+
+ClientCertificatesOwnersReadMultiDataRelationship403ResponseBody
+  errors: array[object] (required)
+
+ClientCertificatesReadById403ResponseBody
+  errors: array[object] (required)
+
 ClientCertificates_Attributes
   certificateStatus: enum[NOT_ISSUED, ACTIVE, EXPIRED, REVOKED] (required)
   createdAt: string(date-time) (required)
@@ -3169,6 +3232,18 @@ ClientsCreateOperation_Payload_Data_Attributes
   name: string (required)
   description: string (optional)
 
+ClientsCreateResource403ResponseBody
+  errors: array[object] (required)
+
+ClientsDeleteResource403ResponseBody
+  errors: array[object] (required)
+
+ClientsReadByFilter403ResponseBody
+  errors: array[object] (required)
+
+ClientsReadById403ResponseBody
+  errors: array[object] (required)
+
 ClientsUpdateOperation_Payload
   data: ClientsUpdateOperation_Payload_Data (required)
 
@@ -3184,8 +3259,11 @@ ClientsUpdateOperation_Payload_Data_Attributes
   redirectUris: array[string] (optional)
   scopes: array[string] (optional)
 
+ClientsUpdateResource403ResponseBody
+  errors: array[object] (required)
+
 Clients_Attributes
-  accessTier: enum[THIRD_PARTY, THIRD_PARTY_PROD, PARTNER, INTERNAL] (required)
+  accessTier: enum[THIRD_PARTY, THIRD_PARTY_PROD, PARTNER, PARTNER_TIDAL_CONNECT, INTERNAL] (required)
   clientPreset: enum[STANDARD_THIRD_PARTY, TIDAL_CONNECT_CD, TIDAL_CONNECT_HIRES, TIDAL_CONNECT_CD_WITH_ATMOS, TIDAL_CONNECT_HIRES_WITH_ATMOS] (required)
   name: string (required)
   clientSecret: string (optional)
@@ -3253,6 +3331,9 @@ CollaborationInviteRedemptionsCreateOperation_Payload_Data_Relationships_Invite_
   id: string (required)
   type: enum[collaborationInvites] (required)
 
+CollaborationInviteRedemptionsCreateResource503ResponseBody
+  errors: array[object] (required)
+
 CollaborationInviteRedemptions_Attributes
   redeemedAt: string(date-time) (required)
 
@@ -3281,6 +3362,18 @@ CollaborationInvitesCreateOperation_Payload_Data_Relationships_Subject
 CollaborationInvitesCreateOperation_Payload_Data_Relationships_Subject_Data
   id: string (required)
   type: enum[playlists] (required)
+
+CollaborationInvitesCreateResource400ResponseBody
+  errors: array[object] (required)
+
+CollaborationInvitesCreateResource403ResponseBody
+  errors: array[object] (required)
+
+CollaborationInvitesCreateResource503ResponseBody
+  errors: array[object] (required)
+
+CollaborationInvitesDeleteResource503ResponseBody
+  errors: array[object] (required)
 
 CollaborationInvites_Attributes
   code: string (required)
@@ -3493,6 +3586,9 @@ ContentClaimsCreateOperation_Payload_Data_Relationships_ClaimingArtist_Data
   id: string (required)
   type: enum[artists] (required)
 
+ContentClaimsCreateResource409ResponseBody
+  errors: array[object] (required)
+
 ContentClaims_Attributes
   assertion: enum[CLAIM, DISCLAIM] (required)
   createdAt: string(date-time) (required)
@@ -3590,6 +3686,9 @@ Credits_Single_Resource_Data_Document
   included: Included (optional)
 
 Default400ResponseBody
+  errors: array[object] (required)
+
+Default403ResponseBody
   errors: array[object] (required)
 
 Default404ResponseBody
@@ -3692,7 +3791,7 @@ DspSharingLinks_Subject_Single_Relationship_Object
 
 DynamicModules_Attributes
   headerActions: array[enum[SPOTLIGHT_INFO, UNKNOWN]] (required)
-  previewLayout: enum[GRID, LIST, SHORTCUT, UNKNOWN] (required)
+  previewLayout: enum[GRID, LIST, SHORTCUT, TAB, UNKNOWN] (required)
   subtitle: string (optional)
   title: string (optional)
   viewAllLayout: enum[GRID, LIST, UNKNOWN] (optional)
@@ -3861,6 +3960,21 @@ FolderItemsCreateOperation_Payload_Data_Relationships_Subject_Data
 FolderItemsCreateResource400ResponseBody
   errors: array[object] (required)
 
+FolderItemsCreateResource403ResponseBody
+  errors: array[object] (required)
+
+FolderItemsCreateResource409ResponseBody
+  errors: array[object] (required)
+
+FolderItemsCreateResource503ResponseBody
+  errors: array[object] (required)
+
+FolderItemsDeleteResource403ResponseBody
+  errors: array[object] (required)
+
+FolderItemsDeleteResource503ResponseBody
+  errors: array[object] (required)
+
 FolderItemsParentRelationshipUpdateOperation_Payload
   data: FolderItemsParentRelationshipUpdateOperation_Payload_Data (required)
 
@@ -3869,6 +3983,12 @@ FolderItemsParentRelationshipUpdateOperation_Payload_Data
   type: enum[folders] (required)
 
 FolderItemsParentUpdateSingleDataRelationship400ResponseBody
+  errors: array[object] (required)
+
+FolderItemsParentUpdateSingleDataRelationship403ResponseBody
+  errors: array[object] (required)
+
+FolderItemsParentUpdateSingleDataRelationship503ResponseBody
   errors: array[object] (required)
 
 FolderItems_Attributes
@@ -3977,7 +4097,22 @@ FoldersCreateOperation_Payload_Data_Relationships_Parent
 FoldersCreateResource400ResponseBody
   errors: array[object] (required)
 
+FoldersCreateResource403ResponseBody
+  errors: array[object] (required)
+
+FoldersCreateResource503ResponseBody
+  errors: array[object] (required)
+
 FoldersDeleteResource400ResponseBody
+  errors: array[object] (required)
+
+FoldersDeleteResource403ResponseBody
+  errors: array[object] (required)
+
+FoldersDeleteResource409ResponseBody
+  errors: array[object] (required)
+
+FoldersDeleteResource503ResponseBody
   errors: array[object] (required)
 
 FoldersLocationIdentifier
@@ -4000,6 +4135,12 @@ FoldersUpdateOperation_Payload_Data_Attributes
   name: string (required)
 
 FoldersUpdateResource400ResponseBody
+  errors: array[object] (required)
+
+FoldersUpdateResource403ResponseBody
+  errors: array[object] (required)
+
+FoldersUpdateResource503ResponseBody
   errors: array[object] (required)
 
 Folders_Attributes
@@ -4252,6 +4393,9 @@ LyricsCreateOperation_Payload_Data_Relationships_Track_Data
 
 LyricsCreateOperation_Payload_Meta
   generate: boolean (optional)
+
+LyricsCreateResource409ResponseBody
+  errors: array[object] (required)
 
 LyricsProvider
   oneOf: TidalLyricsProvider, ThirdPartyLyricsProvider
@@ -4763,6 +4907,9 @@ PlaylistGenerationSchedulesCreateOperation_Payload_Data_Relationships_Playlist_D
 PlaylistGenerationSchedulesCreateResource403ResponseBody
   errors: array[object] (required)
 
+PlaylistGenerationSchedulesCreateResource409ResponseBody
+  errors: array[object] (required)
+
 PlaylistGenerationSchedulesUpdateOperation_Payload
   data: PlaylistGenerationSchedulesUpdateOperation_Payload_Data (required)
 
@@ -4774,6 +4921,9 @@ PlaylistGenerationSchedulesUpdateOperation_Payload_Data
 PlaylistGenerationSchedulesUpdateOperation_Payload_Data_Attributes
   timeZone: string (optional)
   weekday: enum[MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY] (optional)
+
+PlaylistGenerationSchedulesUpdateResource409ResponseBody
+  errors: array[object] (required)
 
 PlaylistGenerationSchedules_Attributes
   configurationVersion: integer(int32) (required)
@@ -5240,6 +5390,12 @@ PriceConfigurationsCreateOperation_Payload_Subjects
   id: string (required)
   type: enum[tracks, albums] (required)
 
+PriceConfigurationsCreateResource400ResponseBody
+  errors: array[object] (required)
+
+PriceConfigurationsCreateResource403ResponseBody
+  errors: array[object] (required)
+
 PriceConfigurations_Attributes
   currency: enum[USD] (required)
   price: string (required)
@@ -5523,6 +5679,18 @@ ResourceGrantInvitationsCreateOperation_Payload_Data_Relationships_Subject_Data
   id: string (required)
   type: enum[albums, tracks, folders, playlists] (required)
 
+ResourceGrantInvitationsCreateResource400ResponseBody
+  errors: array[object] (required)
+
+ResourceGrantInvitationsCreateResource403ResponseBody
+  errors: array[object] (required)
+
+ResourceGrantInvitationsCreateResource503ResponseBody
+  errors: array[object] (required)
+
+ResourceGrantInvitationsDeleteResource503ResponseBody
+  errors: array[object] (required)
+
 ResourceGrantInvitations_Attributes
   code: string (required)
   createdAt: string(date-time) (required)
@@ -5609,10 +5777,22 @@ ResourceGrantsCreateOperation_Payload_Data_Relationships
 ResourceGrantsCreateOperation_Payload_Meta
   password: string(password) (optional)
 
+ResourceGrantsCreateResource400ResponseBody
+  errors: array[object] (required)
+
 ResourceGrantsCreateResource403ResponseBody
   errors: array[object] (required)
 
+ResourceGrantsCreateResource409ResponseBody
+  errors: array[object] (required)
+
 ResourceGrantsCreateResource429ResponseBody
+  errors: array[object] (required)
+
+ResourceGrantsCreateResource503ResponseBody
+  errors: array[object] (required)
+
+ResourceGrantsDeleteResource503ResponseBody
   errors: array[object] (required)
 
 ResourceGrantsGrantee
@@ -5646,6 +5826,12 @@ ResourceGrantsUpdateOperation_Payload_Data
 
 ResourceGrantsUpdateOperation_Payload_Data_Attributes
   role: enum[VIEWER, COLLABORATOR] (required)
+
+ResourceGrantsUpdateResource400ResponseBody
+  errors: array[object] (required)
+
+ResourceGrantsUpdateResource503ResponseBody
+  errors: array[object] (required)
 
 ResourceGrants_Attributes
   role: enum[VIEWER, COLLABORATOR, OWNER] (required)
@@ -5749,6 +5935,9 @@ SavedSharesCreateResource403ResponseBody
 SavedSharesCreateResource429ResponseBody
   errors: array[object] (required)
 
+SavedSharesCreateResource503ResponseBody
+  errors: array[object] (required)
+
 SavedShares_Attributes
   createdAt: string(date-time) (required)
 
@@ -5764,7 +5953,7 @@ SavedShares_Resource_Object
 Scopes_Attributes
   description: string (required)
   name: string (required)
-  requiredAccessTier: enum[THIRD_PARTY, THIRD_PARTY_PROD, PARTNER, INTERNAL] (required)
+  requiredAccessTier: enum[THIRD_PARTY, THIRD_PARTY_PROD, PARTNER, PARTNER_TIDAL_CONNECT, INTERNAL] (required)
   consentText: string (optional)
 
 Scopes_Multi_Resource_Data_Document
@@ -5957,6 +6146,18 @@ SharesCreateOperation_Payload_Data_Relationships_SharedResources_Data
   id: string (required)
   type: enum[tracks, albums, playlists] (required)
 
+SharesCreateResource400ResponseBody
+  errors: array[object] (required)
+
+SharesCreateResource403ResponseBody
+  errors: array[object] (required)
+
+SharesCreateResource503ResponseBody
+  errors: array[object] (required)
+
+SharesDeleteResource503ResponseBody
+  errors: array[object] (required)
+
 SharesUpdateOperation_Payload
   data: SharesUpdateOperation_Payload_Data (required)
 
@@ -5967,6 +6168,9 @@ SharesUpdateOperation_Payload_Data
 
 SharesUpdateOperation_Payload_Data_Attributes
   password: string(password) | enum[None] (optional)
+
+SharesUpdateResource503ResponseBody
+  errors: array[object] (required)
 
 Shares_Attributes
   accessModes: array[enum[BEARER, VOUCHER]] (required)
@@ -6081,6 +6285,9 @@ SquareConnectionsCreateOperation_Payload_Data
 SquareConnectionsCreateOperation_Payload_Meta
   platform: enum[WEB, ANDROID, IOS] (required)
   redirectUrl: string (optional)
+
+SquareConnectionsCreateResource403ResponseBody
+  errors: array[object] (required)
 
 SquareConnectionsReadById403ResponseBody
   errors: array[object] (required)
@@ -6794,6 +7001,9 @@ SubscriptionPriceChangeDecisionsCreateOperation_Payload_Data_Relationships_Price
   id: string (required)
   type: enum[userSubscriptionPriceChanges] (required)
 
+SubscriptionPriceChangeDecisionsCreateResource409ResponseBody
+  errors: array[object] (required)
+
 SubscriptionPriceChangeDecisionsUpdateOperation_Payload
   data: SubscriptionPriceChangeDecisionsUpdateOperation_Payload_Data (required)
 
@@ -6804,6 +7014,9 @@ SubscriptionPriceChangeDecisionsUpdateOperation_Payload_Data
 
 SubscriptionPriceChangeDecisionsUpdateOperation_Payload_Data_Attributes
   status: enum[ACCEPTED, REJECTED] (required)
+
+SubscriptionPriceChangeDecisionsUpdateResource409ResponseBody
+  errors: array[object] (required)
 
 SubscriptionPriceChangeDecisions_Attributes
   status: enum[ACCEPTED, REJECTED] (required)
@@ -6987,6 +7200,12 @@ TrackSourceFilesCreateOperation_Payload_Data_Relationships_Track_Data
   id: string (required)
   type: enum[tracks] (required)
 
+TrackSourceFilesCreateResource400ResponseBody
+  errors: array[object] (required)
+
+TrackSourceFilesCreateResource403ResponseBody
+  errors: array[object] (required)
+
 TrackSourceFiles_Attributes
   downloadLink: Link_Object (optional)
   md5Hash: string (optional)
@@ -7069,6 +7288,12 @@ TracksAlbumsRelationshipUpdateOperation_Payload_Data
   id: string (required)
   type: enum[albums] (required)
 
+TracksAlbumsUpdateMultiDataRelationship400ResponseBody
+  errors: array[object] (required)
+
+TracksAlbumsUpdateMultiDataRelationship403ResponseBody
+  errors: array[object] (required)
+
 TracksArtistsRelationshipUpdateOperation_Payload
   data: array[TracksArtistsRelationshipUpdateOperation_Payload_Data] (required)
   meta: object (optional)
@@ -7076,6 +7301,12 @@ TracksArtistsRelationshipUpdateOperation_Payload
 TracksArtistsRelationshipUpdateOperation_Payload_Data
   id: string (required)
   type: enum[artists] (required)
+
+TracksArtistsUpdateMultiDataRelationship400ResponseBody
+  errors: array[object] (required)
+
+TracksArtistsUpdateMultiDataRelationship403ResponseBody
+  errors: array[object] (required)
 
 TracksCreateOperation_Payload
   data: TracksCreateOperation_Payload_Data (required)
@@ -7115,6 +7346,18 @@ TracksCreateOperation_Payload_Data_Relationships_Genres
 TracksCreateOperation_Payload_Data_Relationships_Genres_Data
   id: string (required)
   type: enum[genres] (required)
+
+TracksCreateResource400ResponseBody
+  errors: array[object] (required)
+
+TracksCreateResource403ResponseBody
+  errors: array[object] (required)
+
+TracksDeleteResource400ResponseBody
+  errors: array[object] (required)
+
+TracksDeleteResource403ResponseBody
+  errors: array[object] (required)
 
 TracksMetadataStatus_Attributes
   status: enum[PENDING, PROCESSING, ERROR, OK] (required)
@@ -7157,6 +7400,12 @@ TracksUpdateOperation_Payload_Data_Relationships_Genres
 TracksUpdateOperation_Payload_Data_Relationships_Genres_Data
   id: string (required)
   type: enum[genres] (required)
+
+TracksUpdateResource400ResponseBody
+  errors: array[object] (required)
+
+TracksUpdateResource403ResponseBody
+  errors: array[object] (required)
 
 Tracks_Albums_Multi_Relationship_Data_Document
   allOf: Tracks_Albums_Multi_Relationship_Object, Top_Level_Included
@@ -7401,6 +7650,9 @@ UsageRulesCreateOperation_Payload_Data_Relationships_Subject
 UsageRulesCreateOperation_Payload_Subject
   id: string (required)
   type: enum[tracks, albums, videos] (required)
+
+UsageRulesCreateResource400ResponseBody
+  errors: array[object] (required)
 
 UsageRulesCreateResource403ResponseBody
   errors: array[object] (required)

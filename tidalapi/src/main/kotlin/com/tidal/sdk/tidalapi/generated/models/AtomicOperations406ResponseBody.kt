@@ -26,5 +26,5 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class AtomicOperations406ResponseBody(
     @SerialName(value = "errors")
-    val errors: kotlin.collections.List<AtomicOperations400ResponseBodyErrorsInner>
+    val errors: kotlin.collections.List<AtomicOperations406ResponseBodyErrorsInner>
 ) {}
