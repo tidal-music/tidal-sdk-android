@@ -7,9 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.6.1] - 2026-12-01
+## [0.7.0] - 2026-12-01
+### Added
+- `PARTNER_TIDAL_CONNECT` access tier for clients and scopes, and the `TAB` preview layout for dynamic modules
+- Typed error response bodies for more endpoints, such as `Default403ResponseBody` and the per-endpoint `400`, `403`, `409` and `503` bodies
+
 ### Changed
 - Updated generated code using api spec version 1.10.281
+- **Breaking:** New enum values in `ClientsAttributes.AccessTier`, `ScopesAttributes.RequiredAccessTier` and `DynamicModulesAttributes.PreviewLayout` break exhaustive `when` expressions; add the new branches or an `else`
+- **Breaking:** The `errors` element type of several `*ResponseBody` classes changed to new endpoint-specific `*ErrorsInner` models
+- **Breaking:** `AtomicOperations400ResponseBodyErrorsInner` has a new required `code`
+
+### Removed
+- **Breaking:** `UsageRulesCreateResource403ResponseBodyErrorsInner`, `PlaylistGenerationsCreateResource409ResponseBodyErrorsInner`, `PlaylistGenerationSchedulesCreateResource403ResponseBodyErrorsInner` and `UserCollectionAlbumsItemsReadMultiDataRelationship403ResponseBodyErrorsInner`
 
 ## [0.6.0] - 2026-11-30
 ### Changed
