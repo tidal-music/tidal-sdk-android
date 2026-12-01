@@ -39,11 +39,30 @@ data class UserDataExportsCreateResource400ResponseBodyErrorsInner(
     @SerialName(value = "detail") val detail: kotlin.String? = null,
 ) {
 
-    /** Values: DATA_TYPES_NOT_AVAILABLE,unknown_default_open_api */
+    /**
+     * Values:
+     * DATA_TYPES_NOT_AVAILABLE,GENERIC_REQUEST_ERROR,INVALID_ARRAY_LENGTH,INVALID_CURSOR,INVALID_ENUM_VALUE,INVALID_OBJECT_SIZE,INVALID_REQUEST_BODY,INVALID_RESOURCE_ID,INVALID_STRING_LENGTH,INVALID_VALUE_TYPE,MISSING_REQUIRED_PARAMETER,VALUE_EMPTY,VALUE_IS_ABSENT,VALUE_REGEX_MISMATCH,VALUE_TOO_HIGH,VALUE_TOO_LOW,unknown_default_open_api
+     */
     @Serializable(with = CodeSerializer::class)
     enum class Code(val value: kotlin.String) {
         @SerialName(value = "DATA_TYPES_NOT_AVAILABLE")
         DATA_TYPES_NOT_AVAILABLE("DATA_TYPES_NOT_AVAILABLE"),
+        @SerialName(value = "GENERIC_REQUEST_ERROR") GENERIC_REQUEST_ERROR("GENERIC_REQUEST_ERROR"),
+        @SerialName(value = "INVALID_ARRAY_LENGTH") INVALID_ARRAY_LENGTH("INVALID_ARRAY_LENGTH"),
+        @SerialName(value = "INVALID_CURSOR") INVALID_CURSOR("INVALID_CURSOR"),
+        @SerialName(value = "INVALID_ENUM_VALUE") INVALID_ENUM_VALUE("INVALID_ENUM_VALUE"),
+        @SerialName(value = "INVALID_OBJECT_SIZE") INVALID_OBJECT_SIZE("INVALID_OBJECT_SIZE"),
+        @SerialName(value = "INVALID_REQUEST_BODY") INVALID_REQUEST_BODY("INVALID_REQUEST_BODY"),
+        @SerialName(value = "INVALID_RESOURCE_ID") INVALID_RESOURCE_ID("INVALID_RESOURCE_ID"),
+        @SerialName(value = "INVALID_STRING_LENGTH") INVALID_STRING_LENGTH("INVALID_STRING_LENGTH"),
+        @SerialName(value = "INVALID_VALUE_TYPE") INVALID_VALUE_TYPE("INVALID_VALUE_TYPE"),
+        @SerialName(value = "MISSING_REQUIRED_PARAMETER")
+        MISSING_REQUIRED_PARAMETER("MISSING_REQUIRED_PARAMETER"),
+        @SerialName(value = "VALUE_EMPTY") VALUE_EMPTY("VALUE_EMPTY"),
+        @SerialName(value = "VALUE_IS_ABSENT") VALUE_IS_ABSENT("VALUE_IS_ABSENT"),
+        @SerialName(value = "VALUE_REGEX_MISMATCH") VALUE_REGEX_MISMATCH("VALUE_REGEX_MISMATCH"),
+        @SerialName(value = "VALUE_TOO_HIGH") VALUE_TOO_HIGH("VALUE_TOO_HIGH"),
+        @SerialName(value = "VALUE_TOO_LOW") VALUE_TOO_LOW("VALUE_TOO_LOW"),
         @SerialName(value = "unknown_default_open_api")
         unknown_default_open_api("unknown_default_open_api"),
     }

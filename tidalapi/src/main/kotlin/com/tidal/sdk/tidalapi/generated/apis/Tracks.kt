@@ -70,14 +70,22 @@ interface Tracks {
      * GET tracks Get multiple tracks. Retrieves multiple tracks by available filters, or without if
      * applicable. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param countryCode ISO 3166-1 alpha-2 country code (optional)
      * @param filterId List of track IDs (e.g. &#x60;75413016&#x60;) (optional)
@@ -122,16 +130,25 @@ interface Tracks {
     /**
      * DELETE tracks/{id} Delete single track. Deletes existing track. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 409: Request already in progress for this idempotency key
-     * - 415: Unsupported request media type or encoding
-     * - 422: Idempotency key reused for a different request
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `QUOTA_EXCEEDED`: Quota exceeded `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`:
+     *   Value is absent `VALUE_REGEX_MISMATCH`: Value does not match the required format
+     *   `VALUE_TOO_HIGH`: Value too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `GENERIC_REQUEST_ERROR`: Request not allowed `QUOTA_EXCEEDED`: Quota exceeded
+     *   `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 409: `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in progress for this idempotency key
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Track id
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
@@ -173,14 +190,22 @@ interface Tracks {
     /**
      * GET tracks/{id} Get single track. Retrieves single track by id. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Track id
      * @param countryCode ISO 3166-1 alpha-2 country code (optional)
@@ -211,16 +236,29 @@ interface Tracks {
      * PATCH tracks/{id} Update single track. Updates existing track. A COLLABORATOR on the track
      * may update it; changing accessType or isrc needs OWNER. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 409: Request already in progress for this idempotency key
-     * - 415: Unsupported request media type or encoding
-     * - 422: Idempotency key reused for a different request
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `ISRC_NOT_ASSIGNABLE`: This ISRC cannot be
+     *   claimed. `MISSING_REQUIRED_PARAMETER`: Missing required parameter
+     *   `PAID_USAGE_NOT_ALLOWED_FOR_AI`: Paid usage is not allowed for AI content `QUOTA_EXCEEDED`:
+     *   Quota exceeded `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `GENERIC_REQUEST_ERROR`: Request not allowed `NOT_ACCEPTABLE`: The access type is
+     *   incompatible with the track's moderation status `PAID_USAGE_NOT_ALLOWED_FOR_AI`: Paid usage
+     *   is not allowed for AI content `QUOTA_EXCEEDED`: Quota exceeded `UNAUTHORIZED`: Access
+     *   forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 409: `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in progress for this idempotency key
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Track id
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
@@ -242,14 +280,22 @@ interface Tracks {
      * GET tracks/{id}/relationships/albums Get albums relationship (\&quot;to-many\&quot;).
      * Retrieves albums relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Track id
      * @param countryCode ISO 3166-1 alpha-2 country code (optional)
@@ -280,16 +326,25 @@ interface Tracks {
      * the track and the album. The album must be in the same user&#39;s folders as the track (409
      * otherwise). Returns an acknowledgement. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 409: Request already in progress for this idempotency key
-     * - 415: Unsupported request media type or encoding
-     * - 422: Idempotency key reused for a different request
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `QUOTA_EXCEEDED`: Quota exceeded `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`:
+     *   Value is absent `VALUE_REGEX_MISMATCH`: Value does not match the required format
+     *   `VALUE_TOO_HIGH`: Value too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `GENERIC_REQUEST_ERROR`: Request not allowed `QUOTA_EXCEEDED`: Quota exceeded
+     *   `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 409: `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in progress for this idempotency key
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Track id
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
@@ -314,14 +369,22 @@ interface Tracks {
      * GET tracks/{id}/relationships/artists Get artists relationship (\&quot;to-many\&quot;).
      * Retrieves artists relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Track id
      * @param countryCode ISO 3166-1 alpha-2 country code (optional)
@@ -352,16 +415,25 @@ interface Tracks {
      * of users who have owner or collaborator access to the track or its album. Owners and
      * collaborators can change its artists. Returns an acknowledgement. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 409: Request already in progress for this idempotency key
-     * - 415: Unsupported request media type or encoding
-     * - 422: Idempotency key reused for a different request
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `QUOTA_EXCEEDED`: Quota exceeded `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`:
+     *   Value is absent `VALUE_REGEX_MISMATCH`: Value does not match the required format
+     *   `VALUE_TOO_HIGH`: Value too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `GENERIC_REQUEST_ERROR`: Request not allowed `QUOTA_EXCEEDED`: Quota exceeded
+     *   `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 409: `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in progress for this idempotency key
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Track id
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
@@ -386,14 +458,22 @@ interface Tracks {
      * GET tracks/{id}/relationships/credits Get credits relationship (\&quot;to-many\&quot;).
      * Retrieves credits relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Track id
      * @param include Include related resources. Available relationships: credits (optional)
@@ -419,14 +499,22 @@ interface Tracks {
      * GET tracks/{id}/relationships/download Get download relationship (\&quot;to-one\&quot;).
      * Retrieves download relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Track id
      * @param include Include related resources. Available relationships: download (optional)
@@ -445,14 +533,22 @@ interface Tracks {
      * GET tracks/{id}/relationships/genres Get genres relationship (\&quot;to-many\&quot;).
      * Retrieves genres relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Track id
      * @param countryCode ISO 3166-1 alpha-2 country code (optional)
@@ -476,14 +572,22 @@ interface Tracks {
      * GET tracks/{id}/relationships/lyrics Get lyrics relationship (\&quot;to-many\&quot;).
      * Retrieves lyrics relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Track id
      * @param include Include related resources. Available relationships: lyrics (optional)
@@ -509,14 +613,22 @@ interface Tracks {
      * GET tracks/{id}/relationships/metadataStatus Get metadataStatus relationship
      * (\&quot;to-one\&quot;). Retrieves metadataStatus relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Track id
      * @param include Include related resources. Available relationships: metadataStatus (optional)
@@ -535,14 +647,22 @@ interface Tracks {
      * GET tracks/{id}/relationships/owners Get owners relationship (\&quot;to-many\&quot;).
      * Retrieves owners relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Track id
      * @param include Include related resources. Available relationships: owners (optional)
@@ -564,14 +684,22 @@ interface Tracks {
      * GET tracks/{id}/relationships/priceConfig Get priceConfig relationship
      * (\&quot;to-one\&quot;). Retrieves priceConfig relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Track id
      * @param countryCode ISO 3166-1 alpha-2 country code (optional)
@@ -592,14 +720,22 @@ interface Tracks {
      * GET tracks/{id}/relationships/providers Get providers relationship (\&quot;to-many\&quot;).
      * Retrieves providers relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Track id
      * @param countryCode ISO 3166-1 alpha-2 country code (optional)
@@ -623,14 +759,22 @@ interface Tracks {
      * GET tracks/{id}/relationships/radio Get radio relationship (\&quot;to-many\&quot;). Retrieves
      * radio relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Track id
      * @param include Include related resources. Available relationships: radio (optional)
@@ -656,14 +800,22 @@ interface Tracks {
      * GET tracks/{id}/relationships/replacement Get replacement relationship
      * (\&quot;to-one\&quot;). Retrieves replacement relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Track id
      * @param countryCode ISO 3166-1 alpha-2 country code (optional)
@@ -689,14 +841,22 @@ interface Tracks {
      * track&#39;s share links, active and expired, newest first. Deprecated: use
      * &#x60;resourceGrantInvitations&#x60; instead. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Track id
      * @param include Include related resources. Available relationships: shares (optional)
@@ -723,14 +883,22 @@ interface Tracks {
      * GET tracks/{id}/relationships/similarTracks Get similarTracks relationship
      * (\&quot;to-many\&quot;). Retrieves similarTracks relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Track id
      * @param countryCode ISO 3166-1 alpha-2 country code (optional)
@@ -758,14 +926,22 @@ interface Tracks {
      * GET tracks/{id}/relationships/sourceFile Get sourceFile relationship (\&quot;to-one\&quot;).
      * Retrieves sourceFile relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Track id
      * @param include Include related resources. Available relationships: sourceFile (optional)
@@ -784,14 +960,22 @@ interface Tracks {
      * GET tracks/{id}/relationships/suggestedTracks Get suggestedTracks relationship
      * (\&quot;to-many\&quot;). Retrieves suggestedTracks relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Track id
      * @param countryCode ISO 3166-1 alpha-2 country code (optional)
@@ -819,14 +1003,22 @@ interface Tracks {
      * GET tracks/{id}/relationships/trackStatistics Get trackStatistics relationship
      * (\&quot;to-one\&quot;). Retrieves trackStatistics relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Track id
      * @param include Include related resources. Available relationships: trackStatistics (optional)
@@ -845,14 +1037,22 @@ interface Tracks {
      * GET tracks/{id}/relationships/usageRules Get usageRules relationship (\&quot;to-one\&quot;).
      * Retrieves usageRules relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Track id
      * @param countryCode ISO 3166-1 alpha-2 country code (optional)
@@ -872,16 +1072,25 @@ interface Tracks {
     /**
      * POST tracks Create single track. Creates a new track. Responses:
      * - 201: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 409: Request already in progress for this idempotency key
-     * - 415: Unsupported request media type or encoding
-     * - 422: Idempotency key reused for a different request
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `QUOTA_EXCEEDED`: Quota exceeded `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`:
+     *   Value is absent `VALUE_REGEX_MISMATCH`: Value does not match the required format
+     *   `VALUE_TOO_HIGH`: Value too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `GENERIC_REQUEST_ERROR`: Request not allowed `QUOTA_EXCEEDED`: Quota exceeded
+     *   `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 409: `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in progress for this idempotency key
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
      *   caller repeats a key with the same method, path, query and payload, the original response

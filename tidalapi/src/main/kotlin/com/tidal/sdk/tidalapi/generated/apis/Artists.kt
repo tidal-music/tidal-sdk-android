@@ -57,14 +57,22 @@ interface Artists {
      * GET artists Get multiple artists. Retrieves multiple artists by available filters, or without
      * if applicable. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param countryCode ISO 3166-1 alpha-2 country code (optional)
      * @param filterHandle Artist handle (e.g. &#x60;jayz&#x60;) (optional)
@@ -118,14 +126,22 @@ interface Artists {
     /**
      * GET artists/{id} Get single artist. Retrieves single artist by id. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Artist id
      * @param countryCode ISO 3166-1 alpha-2 country code (optional)
@@ -153,16 +169,26 @@ interface Artists {
      * PATCH artists/{id} Update single artist. When both profile colours are available, they must
      * have at least 3:1 contrast. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 409: Request already in progress for this idempotency key
-     * - 415: Unsupported request media type or encoding
-     * - 422: Idempotency key reused for a different request
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `PROFILE_COLOR_CONTRAST_TOO_LOW`: Foreground and background colours must have at
+     *   least 3:1 contrast `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 409: `CONFLICT`: Resource conflict `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in
+     *   progress for this idempotency key
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Artist id
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
@@ -182,14 +208,22 @@ interface Artists {
      * GET artists/{id}/relationships/albums Get albums relationship (\&quot;to-many\&quot;).
      * Retrieves albums relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Artist id
      * @param countryCode ISO 3166-1 alpha-2 country code (optional)
@@ -215,14 +249,22 @@ interface Artists {
      * GET artists/{id}/relationships/bannerArt Get bannerArt relationship (\&quot;to-many\&quot;).
      * Reads the selected header banner artwork. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Artist id
      * @param countryCode ISO 3166-1 alpha-2 country code (optional)
@@ -247,16 +289,24 @@ interface Artists {
      * Previous artwork no longer selected by profileArt, bannerArt or logoArt is soft-deleted
      * unless system-managed. Returns an acknowledgement. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 409: Request already in progress for this idempotency key
-     * - 415: Unsupported request media type or encoding
-     * - 422: Idempotency key reused for a different request
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 409: `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in progress for this idempotency key
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Artist id
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
@@ -279,14 +329,22 @@ interface Artists {
      * GET artists/{id}/relationships/biography Get biography relationship (\&quot;to-one\&quot;).
      * Retrieves biography relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Artist id
      * @param countryCode ISO 3166-1 alpha-2 country code (optional)
@@ -305,14 +363,22 @@ interface Artists {
      * GET artists/{id}/relationships/claimStatus Get claimStatus relationship
      * (\&quot;to-one\&quot;). Retrieves claimStatus relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Artist id
      * @param include Include related resources. Available relationships: claimStatus (optional)
@@ -329,14 +395,22 @@ interface Artists {
      * GET artists/{id}/relationships/followers Get followers relationship (\&quot;to-many\&quot;).
      * Retrieves followers relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Artist id
      * @param include Include related resources. Available relationships: followers (optional)
@@ -362,16 +436,24 @@ interface Artists {
      * DELETE artists/{id}/relationships/following Delete from following relationship
      * (\&quot;to-many\&quot;). Deletes item(s) from following relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 409: Request already in progress for this idempotency key
-     * - 415: Unsupported request media type or encoding
-     * - 422: Idempotency key reused for a different request
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 409: `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in progress for this idempotency key
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Artist id
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
@@ -394,14 +476,22 @@ interface Artists {
      * GET artists/{id}/relationships/following Get following relationship (\&quot;to-many\&quot;).
      * Retrieves following relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Artist id
      * @param include Include related resources. Available relationships: following (optional)
@@ -427,16 +517,24 @@ interface Artists {
      * POST artists/{id}/relationships/following Add to following relationship
      * (\&quot;to-many\&quot;). Adds item(s) to following relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 409: Request already in progress for this idempotency key
-     * - 415: Unsupported request media type or encoding
-     * - 422: Idempotency key reused for a different request
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 409: `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in progress for this idempotency key
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Artist id
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
@@ -459,14 +557,22 @@ interface Artists {
      * GET artists/{id}/relationships/logoArt Get logoArt relationship (\&quot;to-many\&quot;).
      * Reads the selected logo artwork. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Artist id
      * @param countryCode ISO 3166-1 alpha-2 country code (optional)
@@ -491,16 +597,24 @@ interface Artists {
      * selected by profileArt, bannerArt or logoArt is soft-deleted unless system-managed. Returns
      * an acknowledgement. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 409: Request already in progress for this idempotency key
-     * - 415: Unsupported request media type or encoding
-     * - 422: Idempotency key reused for a different request
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 409: `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in progress for this idempotency key
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Artist id
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
@@ -523,14 +637,22 @@ interface Artists {
      * GET artists/{id}/relationships/owners Get owners relationship (\&quot;to-many\&quot;).
      * Retrieves owners relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Artist id
      * @param include Include related resources. Available relationships: owners (optional)
@@ -550,14 +672,22 @@ interface Artists {
      * GET artists/{id}/relationships/profileArt Get profileArt relationship
      * (\&quot;to-many\&quot;). Reads the artist&#39;s avatar artwork. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Artist id
      * @param countryCode ISO 3166-1 alpha-2 country code (optional)
@@ -583,16 +713,24 @@ interface Artists {
      * profileArt, bannerArt or logoArt is soft-deleted unless system-managed. Returns an
      * acknowledgement. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 409: Request already in progress for this idempotency key
-     * - 415: Unsupported request media type or encoding
-     * - 422: Idempotency key reused for a different request
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 409: `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in progress for this idempotency key
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Artist id
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
@@ -615,14 +753,22 @@ interface Artists {
      * GET artists/{id}/relationships/radio Get radio relationship (\&quot;to-many\&quot;).
      * Retrieves radio relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Artist id
      * @param countryCode ISO 3166-1 alpha-2 country code (optional)
@@ -648,14 +794,22 @@ interface Artists {
      * GET artists/{id}/relationships/roles Get roles relationship (\&quot;to-many\&quot;).
      * Retrieves roles relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Artist id
      * @param include Include related resources. Available relationships: roles (optional)
@@ -675,14 +829,22 @@ interface Artists {
      * GET artists/{id}/relationships/similarArtists Get similarArtists relationship
      * (\&quot;to-many\&quot;). Retrieves similarArtists relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Artist id
      * @param countryCode ISO 3166-1 alpha-2 country code (optional)
@@ -708,14 +870,22 @@ interface Artists {
      * GET artists/{id}/relationships/trackProviders Get trackProviders relationship
      * (\&quot;to-many\&quot;). Retrieves trackProviders relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Artist id
      * @param include Include related resources. Available relationships: trackProviders (optional)
@@ -742,14 +912,22 @@ interface Artists {
      * GET artists/{id}/relationships/tracks Get tracks relationship (\&quot;to-many\&quot;).
      * Retrieves tracks relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Artist id
      * @param collapseBy Collapse by options for getting artist tracks. Available options:
@@ -779,14 +957,22 @@ interface Artists {
      * GET artists/{id}/relationships/videos Get videos relationship (\&quot;to-many\&quot;).
      * Retrieves videos relationship. Responses:
      * - 200: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 415: Unsupported request media type or encoding
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Artist id
      * @param countryCode ISO 3166-1 alpha-2 country code (optional)
@@ -812,16 +998,25 @@ interface Artists {
      * POST artists Create single artist. Creates a new artist. Responses:
      * - 200: Successful dry run
      * - 201: Successful response
-     * - 400: Invalid request
-     * - 404: Resource not found
-     * - 405: HTTP method not allowed
-     * - 406: No acceptable response media type
-     * - 409: Request already in progress for this idempotency key
-     * - 415: Unsupported request media type or encoding
-     * - 422: Idempotency key reused for a different request
-     * - 429: Rate limit exceeded
-     * - 500: Internal server error
-     * - 503: Service temporarily unavailable
+     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
+     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
+     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
+     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
+     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
+     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
+     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
+     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 403: `UNAUTHORIZED`: Access forbidden
+     * - 404: `NOT_FOUND`: Resource not found
+     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
+     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
+     * - 409: `CONFLICT`: Resource conflict `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in
+     *   progress for this idempotency key
+     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
+     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
+     * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
+     * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
+     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
      *   caller repeats a key with the same method, path, query and payload, the original response

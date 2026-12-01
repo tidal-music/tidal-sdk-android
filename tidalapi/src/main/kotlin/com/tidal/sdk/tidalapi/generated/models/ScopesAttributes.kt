@@ -55,13 +55,15 @@ data class ScopesAttributes(
      * Client access tier required to request this scope. A client whose access tier is at least
      * this value can include the scope when initiating an OAuth flow.
      *
-     * Values: THIRD_PARTY,THIRD_PARTY_PROD,PARTNER,INTERNAL,unknown_default_open_api
+     * Values:
+     * THIRD_PARTY,THIRD_PARTY_PROD,PARTNER,PARTNER_TIDAL_CONNECT,INTERNAL,unknown_default_open_api
      */
     @Serializable(with = RequiredAccessTierSerializer::class)
     enum class RequiredAccessTier(val value: kotlin.String) {
         @SerialName(value = "THIRD_PARTY") THIRD_PARTY("THIRD_PARTY"),
         @SerialName(value = "THIRD_PARTY_PROD") THIRD_PARTY_PROD("THIRD_PARTY_PROD"),
         @SerialName(value = "PARTNER") PARTNER("PARTNER"),
+        @SerialName(value = "PARTNER_TIDAL_CONNECT") PARTNER_TIDAL_CONNECT("PARTNER_TIDAL_CONNECT"),
         @SerialName(value = "INTERNAL") INTERNAL("INTERNAL"),
         @SerialName(value = "unknown_default_open_api")
         unknown_default_open_api("unknown_default_open_api"),

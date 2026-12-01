@@ -38,10 +38,11 @@ data class TrackFilesReadById404ResponseBodyErrorsInner(
     @SerialName(value = "detail") val detail: kotlin.String? = null,
 ) {
 
-    /** Values: CONTENT_NOT_FOUND,unknown_default_open_api */
+    /** Values: CONTENT_NOT_FOUND,NOT_FOUND,unknown_default_open_api */
     @Serializable(with = CodeSerializer::class)
     enum class Code(val value: kotlin.String) {
         @SerialName(value = "CONTENT_NOT_FOUND") CONTENT_NOT_FOUND("CONTENT_NOT_FOUND"),
+        @SerialName(value = "NOT_FOUND") NOT_FOUND("NOT_FOUND"),
         @SerialName(value = "unknown_default_open_api")
         unknown_default_open_api("unknown_default_open_api"),
     }

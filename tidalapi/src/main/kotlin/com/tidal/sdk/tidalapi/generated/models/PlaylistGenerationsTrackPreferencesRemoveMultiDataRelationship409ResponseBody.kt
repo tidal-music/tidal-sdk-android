@@ -26,5 +26,5 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class PlaylistGenerationsTrackPreferencesRemoveMultiDataRelationship409ResponseBody(
     @SerialName(value = "errors")
-    val errors: kotlin.collections.List<PlaylistGenerationsCreateResource409ResponseBodyErrorsInner>
+    val errors: kotlin.collections.List<AcceptedTermsCreateResource409ResponseBodyErrorsInner>
 ) {}

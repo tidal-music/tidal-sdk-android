@@ -40,7 +40,7 @@ data class TrackFilesReadById403ResponseBodyErrorsInner(
 
     /**
      * Values:
-     * CLIENT_NOT_ENTITLED,CONCURRENT_PLAYBACK,GEO_RESTRICTED,PREREQUISITE_MISSING,PURCHASE_REQUIRED,unknown_default_open_api
+     * CLIENT_NOT_ENTITLED,CONCURRENT_PLAYBACK,GEO_RESTRICTED,PREREQUISITE_MISSING,PURCHASE_REQUIRED,UNAUTHORIZED,unknown_default_open_api
      */
     @Serializable(with = CodeSerializer::class)
     enum class Code(val value: kotlin.String) {
@@ -49,6 +49,7 @@ data class TrackFilesReadById403ResponseBodyErrorsInner(
         @SerialName(value = "GEO_RESTRICTED") GEO_RESTRICTED("GEO_RESTRICTED"),
         @SerialName(value = "PREREQUISITE_MISSING") PREREQUISITE_MISSING("PREREQUISITE_MISSING"),
         @SerialName(value = "PURCHASE_REQUIRED") PURCHASE_REQUIRED("PURCHASE_REQUIRED"),
+        @SerialName(value = "UNAUTHORIZED") UNAUTHORIZED("UNAUTHORIZED"),
         @SerialName(value = "unknown_default_open_api")
         unknown_default_open_api("unknown_default_open_api"),
     }

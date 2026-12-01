@@ -26,5 +26,5 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class UsageRulesCreateResource403ResponseBody(
     @SerialName(value = "errors")
-    val errors: kotlin.collections.List<UsageRulesCreateResource403ResponseBodyErrorsInner>
+    val errors: kotlin.collections.List<PriceConfigurationsCreateResource403ResponseBodyErrorsInner>
 ) {}

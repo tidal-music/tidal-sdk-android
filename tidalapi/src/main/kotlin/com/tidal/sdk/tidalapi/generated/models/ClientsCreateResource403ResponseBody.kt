@@ -22,14 +22,9 @@ package com.tidal.sdk.tidalapi.generated.models
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-/**
- * @param code
- * @param detail
- * @param status
- */
+/** @param errors */
 @Serializable
-data class UsageRulesCreateResource403ResponseBodyErrorsInner(
-    @SerialName(value = "code") val code: kotlin.String? = null,
-    @SerialName(value = "detail") val detail: kotlin.String? = null,
-    @SerialName(value = "status") val status: kotlin.String? = null,
+data class ClientsCreateResource403ResponseBody(
+    @SerialName(value = "errors")
+    val errors: kotlin.collections.List<ClientsCreateResource403ResponseBodyErrorsInner>
 ) {}

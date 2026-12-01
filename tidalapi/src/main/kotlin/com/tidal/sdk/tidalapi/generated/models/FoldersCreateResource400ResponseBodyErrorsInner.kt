@@ -38,12 +38,31 @@ data class FoldersCreateResource400ResponseBodyErrorsInner(
     @SerialName(value = "detail") val detail: kotlin.String? = null,
 ) {
 
-    /** Values: LOCATION_AND_PARENT,ROOT_FOLDER_NOT_MODIFIABLE,unknown_default_open_api */
+    /**
+     * Values:
+     * GENERIC_REQUEST_ERROR,INVALID_ARRAY_LENGTH,INVALID_CURSOR,INVALID_ENUM_VALUE,INVALID_OBJECT_SIZE,INVALID_REQUEST_BODY,INVALID_RESOURCE_ID,INVALID_STRING_LENGTH,INVALID_VALUE_TYPE,LOCATION_AND_PARENT,MISSING_REQUIRED_PARAMETER,ROOT_FOLDER_NOT_MODIFIABLE,VALUE_EMPTY,VALUE_IS_ABSENT,VALUE_REGEX_MISMATCH,VALUE_TOO_HIGH,VALUE_TOO_LOW,unknown_default_open_api
+     */
     @Serializable(with = CodeSerializer::class)
     enum class Code(val value: kotlin.String) {
+        @SerialName(value = "GENERIC_REQUEST_ERROR") GENERIC_REQUEST_ERROR("GENERIC_REQUEST_ERROR"),
+        @SerialName(value = "INVALID_ARRAY_LENGTH") INVALID_ARRAY_LENGTH("INVALID_ARRAY_LENGTH"),
+        @SerialName(value = "INVALID_CURSOR") INVALID_CURSOR("INVALID_CURSOR"),
+        @SerialName(value = "INVALID_ENUM_VALUE") INVALID_ENUM_VALUE("INVALID_ENUM_VALUE"),
+        @SerialName(value = "INVALID_OBJECT_SIZE") INVALID_OBJECT_SIZE("INVALID_OBJECT_SIZE"),
+        @SerialName(value = "INVALID_REQUEST_BODY") INVALID_REQUEST_BODY("INVALID_REQUEST_BODY"),
+        @SerialName(value = "INVALID_RESOURCE_ID") INVALID_RESOURCE_ID("INVALID_RESOURCE_ID"),
+        @SerialName(value = "INVALID_STRING_LENGTH") INVALID_STRING_LENGTH("INVALID_STRING_LENGTH"),
+        @SerialName(value = "INVALID_VALUE_TYPE") INVALID_VALUE_TYPE("INVALID_VALUE_TYPE"),
         @SerialName(value = "LOCATION_AND_PARENT") LOCATION_AND_PARENT("LOCATION_AND_PARENT"),
+        @SerialName(value = "MISSING_REQUIRED_PARAMETER")
+        MISSING_REQUIRED_PARAMETER("MISSING_REQUIRED_PARAMETER"),
         @SerialName(value = "ROOT_FOLDER_NOT_MODIFIABLE")
         ROOT_FOLDER_NOT_MODIFIABLE("ROOT_FOLDER_NOT_MODIFIABLE"),
+        @SerialName(value = "VALUE_EMPTY") VALUE_EMPTY("VALUE_EMPTY"),
+        @SerialName(value = "VALUE_IS_ABSENT") VALUE_IS_ABSENT("VALUE_IS_ABSENT"),
+        @SerialName(value = "VALUE_REGEX_MISMATCH") VALUE_REGEX_MISMATCH("VALUE_REGEX_MISMATCH"),
+        @SerialName(value = "VALUE_TOO_HIGH") VALUE_TOO_HIGH("VALUE_TOO_HIGH"),
+        @SerialName(value = "VALUE_TOO_LOW") VALUE_TOO_LOW("VALUE_TOO_LOW"),
         @SerialName(value = "unknown_default_open_api")
         unknown_default_open_api("unknown_default_open_api"),
     }

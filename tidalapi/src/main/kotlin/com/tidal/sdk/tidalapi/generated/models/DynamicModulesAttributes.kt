@@ -30,23 +30,16 @@ import kotlinx.serialization.encoding.Encoder
  * @param headerActions Actions available in the module header. SPOTLIGHT_INFO opens information
  *   about TIDAL Spotlight. Clients choose the presentation and ignore unsupported actions,
  *   including UNKNOWN.
- * @param previewLayout Presentation family for items in a dynamic module preview. The API selects
- *   the semantic presentation intent while clients own platform-specific geometry. A layout does
- *   not prescribe scroll direction, row or column count, dimensions, spacing, breakpoints, or
- *   visible item count; clients preserve the server-provided item order. GRID means artwork-forward
- *   tiles or cards. LIST means detail-forward row cells, which clients may arrange in one or more
- *   columns. SHORTCUT means compact quick-access items, which clients may arrange as a responsive
- *   grid or rail. UNKNOWN is the forward-compatible default; clients should skip the module or use
- *   a safe default.
+ * @param previewLayout Presentation intent for the items in a dynamic module preview; clients own
+ *   the concrete rendering. GRID means artwork-forward tiles or cards, LIST detail-forward rows,
+ *   SHORTCUT compact quick-access items, TAB one tab per item presenting the selected item, and
+ *   UNKNOWN an unsupported layout: skip the module or use a safe default.
  * @param subtitle Subtitle of the module
  * @param title Title of the module
- * @param viewAllLayout Presentation family for items on a dynamic module's view-all screen. The API
- *   selects the semantic presentation intent while clients own platform-specific geometry. A layout
- *   does not prescribe scroll direction, row or column count, dimensions, spacing, or breakpoints;
- *   clients preserve the server-provided item order. When viewAllLayout is omitted, the module has
- *   no view-all screen. GRID means artwork-forward tiles or cards. LIST means detail-forward row
- *   cells, which clients may arrange in one or more columns or as a table. UNKNOWN is the
- *   forward-compatible default; clients should skip the module or use a safe default.
+ * @param viewAllLayout Presentation intent for the items on a dynamic module's view-all screen,
+ *   omitted when the module has none; clients own the concrete rendering. GRID means
+ *   artwork-forward tiles or cards, LIST detail-forward rows, and UNKNOWN an unsupported layout:
+ *   skip the module or use a safe default.
  */
 @Serializable
 data class DynamicModulesAttributes(
@@ -55,7 +48,7 @@ data class DynamicModulesAttributes(
     @SerialName(value = "headerActions")
     val headerActions: kotlin.collections.List<DynamicModulesAttributes.HeaderActions>,
 
-    /* Presentation family for items in a dynamic module preview. The API selects the semantic presentation intent while clients own platform-specific geometry. A layout does not prescribe scroll direction, row or column count, dimensions, spacing, breakpoints, or visible item count; clients preserve the server-provided item order. GRID means artwork-forward tiles or cards. LIST means detail-forward row cells, which clients may arrange in one or more columns. SHORTCUT means compact quick-access items, which clients may arrange as a responsive grid or rail. UNKNOWN is the forward-compatible default; clients should skip the module or use a safe default. */
+    /* Presentation intent for the items in a dynamic module preview; clients own the concrete rendering. GRID means artwork-forward tiles or cards, LIST detail-forward rows, SHORTCUT compact quick-access items, TAB one tab per item presenting the selected item, and UNKNOWN an unsupported layout: skip the module or use a safe default. */
     @SerialName(value = "previewLayout") val previewLayout: DynamicModulesAttributes.PreviewLayout,
 
     /* Subtitle of the module */
@@ -64,7 +57,7 @@ data class DynamicModulesAttributes(
     /* Title of the module */
     @SerialName(value = "title") val title: kotlin.String? = null,
 
-    /* Presentation family for items on a dynamic module's view-all screen. The API selects the semantic presentation intent while clients own platform-specific geometry. A layout does not prescribe scroll direction, row or column count, dimensions, spacing, or breakpoints; clients preserve the server-provided item order. When viewAllLayout is omitted, the module has no view-all screen. GRID means artwork-forward tiles or cards. LIST means detail-forward row cells, which clients may arrange in one or more columns or as a table. UNKNOWN is the forward-compatible default; clients should skip the module or use a safe default. */
+    /* Presentation intent for the items on a dynamic module's view-all screen, omitted when the module has none; clients own the concrete rendering. GRID means artwork-forward tiles or cards, LIST detail-forward rows, and UNKNOWN an unsupported layout: skip the module or use a safe default. */
     @SerialName(value = "viewAllLayout")
     val viewAllLayout: DynamicModulesAttributes.ViewAllLayout? = null,
 ) {
@@ -98,22 +91,19 @@ data class DynamicModulesAttributes(
     }
 
     /**
-     * Presentation family for items in a dynamic module preview. The API selects the semantic
-     * presentation intent while clients own platform-specific geometry. A layout does not prescribe
-     * scroll direction, row or column count, dimensions, spacing, breakpoints, or visible item
-     * count; clients preserve the server-provided item order. GRID means artwork-forward tiles or
-     * cards. LIST means detail-forward row cells, which clients may arrange in one or more columns.
-     * SHORTCUT means compact quick-access items, which clients may arrange as a responsive grid or
-     * rail. UNKNOWN is the forward-compatible default; clients should skip the module or use a safe
-     * default.
+     * Presentation intent for the items in a dynamic module preview; clients own the concrete
+     * rendering. GRID means artwork-forward tiles or cards, LIST detail-forward rows, SHORTCUT
+     * compact quick-access items, TAB one tab per item presenting the selected item, and UNKNOWN an
+     * unsupported layout: skip the module or use a safe default.
      *
-     * Values: GRID,LIST,SHORTCUT,UNKNOWN,unknown_default_open_api
+     * Values: GRID,LIST,SHORTCUT,TAB,UNKNOWN,unknown_default_open_api
      */
     @Serializable(with = PreviewLayoutSerializer::class)
     enum class PreviewLayout(val value: kotlin.String) {
         @SerialName(value = "GRID") GRID("GRID"),
         @SerialName(value = "LIST") LIST("LIST"),
         @SerialName(value = "SHORTCUT") SHORTCUT("SHORTCUT"),
+        @SerialName(value = "TAB") TAB("TAB"),
         @SerialName(value = "UNKNOWN") UNKNOWN("UNKNOWN"),
         @SerialName(value = "unknown_default_open_api")
         unknown_default_open_api("unknown_default_open_api"),
@@ -134,13 +124,10 @@ data class DynamicModulesAttributes(
     }
 
     /**
-     * Presentation family for items on a dynamic module's view-all screen. The API selects the
-     * semantic presentation intent while clients own platform-specific geometry. A layout does not
-     * prescribe scroll direction, row or column count, dimensions, spacing, or breakpoints; clients
-     * preserve the server-provided item order. When viewAllLayout is omitted, the module has no
-     * view-all screen. GRID means artwork-forward tiles or cards. LIST means detail-forward row
-     * cells, which clients may arrange in one or more columns or as a table. UNKNOWN is the
-     * forward-compatible default; clients should skip the module or use a safe default.
+     * Presentation intent for the items on a dynamic module's view-all screen, omitted when the
+     * module has none; clients own the concrete rendering. GRID means artwork-forward tiles or
+     * cards, LIST detail-forward rows, and UNKNOWN an unsupported layout: skip the module or use a
+     * safe default.
      *
      * Values: GRID,LIST,UNKNOWN,unknown_default_open_api
      */
