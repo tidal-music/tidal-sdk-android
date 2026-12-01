@@ -280,6 +280,11 @@ def main():
     )
     parser.add_argument("--old-spec", required=True, help="Path to old OpenAPI JSON spec")
     parser.add_argument("--new-spec", required=True, help="Path to new OpenAPI JSON spec")
+    parser.add_argument(
+        "--exit-code",
+        action="store_true",
+        help="Exit with status 3 when there are breaking changes",
+    )
     args = parser.parse_args()
 
     with open(args.old_spec, "r") as f:
@@ -329,6 +334,8 @@ def main():
             + "\n".join(breaking_items),
             file=sys.stderr,
         )
+        if args.exit_code:
+            sys.exit(3)
 
 
 if __name__ == "__main__":
