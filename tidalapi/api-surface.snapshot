@@ -1,5 +1,5 @@
 # TIDAL API Surface Snapshot
-# Spec version: 1.10.281 | Endpoints: 468 | Models: 1793
+# Spec version: 2026.12.02.5 | Endpoints: 468 | Models: 1794
 
 ## Endpoints
 
@@ -2115,7 +2115,6 @@ Albums_Artists_Multi_Relationship_Object
 
 Albums_Attributes
   albumType: enum[ALBUM, EP, SINGLE] (required)
-  barcodeId: string (required)
   duration: string (required)
   explicit: boolean (required)
   mediaTags: array[string] (required)
@@ -2126,6 +2125,7 @@ Albums_Attributes
   accessType: enum[PUBLIC, UNLISTED, PRIVATE] (optional)
   ai: boolean (optional)
   availability: array[enum[STREAM, DJ, STEM]] (optional)
+  barcodeId: string (optional)
   copyright: Copyright (optional)
   createdAt: string(date-time) (optional)
   externalLinks: array[External_Link] (optional)
@@ -2786,7 +2786,6 @@ Artists_Attributes
   handle: string (optional)
   numberOfFollowers: integer(int32) (optional)
   numberOfFollowing: integer(int32) (optional)
-  ownerAgeRestricted: boolean (optional)
   ownerAgeRestriction: enum[MINOR, NO_BIRTHDAY] (optional)
   ownerType: enum[LABEL, USER, MIXED] (optional)
   spotlighted: boolean (optional)
@@ -3791,7 +3790,7 @@ DspSharingLinks_Subject_Single_Relationship_Object
 
 DynamicModules_Attributes
   headerActions: array[enum[SPOTLIGHT_INFO, UNKNOWN]] (required)
-  previewLayout: enum[GRID, LIST, SHORTCUT, TAB, UNKNOWN] (required)
+  previewLayout: enum[GRID, LIST, COMPACT, TABS, UNKNOWN] (required)
   subtitle: string (optional)
   title: string (optional)
   viewAllLayout: enum[GRID, LIST, UNKNOWN] (optional)
@@ -6912,6 +6911,7 @@ StudioHomeInsightTiles_Single_Resource_Data_Document
   included: Included (optional)
 
 StudioHomeMerchTiles_Attributes
+  hasRequiredMerchScopes: boolean (required)
   requiredTerms: array[enum[DEVELOPER, UPLOAD_MARKETPLACE, MERCH_GUIDELINES, TIDAL_CONNECT_DEVELOPER]] (required)
 
 StudioHomeMerchTiles_Items_Multi_Relationship_Data_Document
@@ -7432,7 +7432,6 @@ Tracks_Artists_Multi_Relationship_Object
 Tracks_Attributes
   duration: string (required)
   explicit: boolean (required)
-  isrc: string (required)
   key: enum[UNKNOWN, C, CSharp, D, Eb, E, F, FSharp, G, Ab, A, Bb, B] (required)
   keyScale: enum[UNKNOWN, MAJOR, MINOR, AEOLIAN, BLUES, DORIAN, HARMONIC_MINOR, LOCRIAN, LYDIAN, MIXOLYDIAN, PENTATONIC_MAJOR, PHRYGIAN, MELODIC_MINOR, PENTATONIC_MINOR] (required)
   mediaTags: array[string] (required)
@@ -7445,6 +7444,7 @@ Tracks_Attributes
   copyright: Copyright (optional)
   createdAt: string(date-time) (optional)
   externalLinks: array[External_Link] (optional)
+  isrc: string (optional)
   spotlighted: boolean (optional)
   toneTags: array[string] (optional)
   version: string (optional)
@@ -8428,7 +8428,7 @@ UserDiscoveryMixes_Single_Resource_Data_Document
   included: Included (optional)
 
 UserFeedItemActivityDetails
-  oneOf: UserFeedItemAlbumFavouritedDetails, UserFeedItemAlbumReleasedDetails, UserFeedItemAlbumSharedDetails, UserFeedItemArtistFollowedDetails, UserFeedItemCommentRepliedDetails, UserFeedItemCopyrightFlaggedDetails, UserFeedItemHistoryMixReadyDetails, UserFeedItemPlaylistUpdatedDetails, UserFeedItemTrackFavouritedDetails, UserFeedItemTrackPlaylistedDetails, UserFeedItemTrackPlayMilestoneDetails, UserFeedItemTrackSourceFileCommentedDetails
+  oneOf: UserFeedItemAlbumFavouritedDetails, UserFeedItemAlbumReleasedDetails, UserFeedItemAlbumSharedDetails, UserFeedItemArtistFollowedDetails, UserFeedItemCommentRepliedDetails, UserFeedItemCopyrightFlaggedDetails, UserFeedItemFolderJoinedDetails, UserFeedItemHistoryMixReadyDetails, UserFeedItemPlaylistUpdatedDetails, UserFeedItemTrackFavouritedDetails, UserFeedItemTrackPlaylistedDetails, UserFeedItemTrackPlayMilestoneDetails, UserFeedItemTrackSourceFileCommentedDetails
 
 UserFeedItemAlbumFavouritedDetails
   activityType: enum[ALBUM_FAVOURITED] (required)
@@ -8449,6 +8449,9 @@ UserFeedItemCommentRepliedDetails
 UserFeedItemCopyrightFlaggedDetails
   activityType: enum[COPYRIGHT_FLAGGED] (required)
   matchCount: integer(int32) (optional)
+
+UserFeedItemFolderJoinedDetails
+  activityType: enum[FOLDER_JOINED] (required)
 
 UserFeedItemHistoryMixReadyDetails
   activityType: enum[HISTORY_MIX_READY] (required)

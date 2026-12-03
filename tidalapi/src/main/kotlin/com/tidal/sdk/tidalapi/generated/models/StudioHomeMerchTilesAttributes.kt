@@ -27,15 +27,20 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 /**
+ * @param hasRequiredMerchScopes Whether the seller's Square connection grants every scope needed to
+ *   manage merch.
  * @param requiredTerms Terms types the seller must accept before managing merch; empty when none
  *   are missing.
  */
 @Serializable
 data class StudioHomeMerchTilesAttributes(
 
+    /* Whether the seller's Square connection grants every scope needed to manage merch. */
+    @SerialName(value = "hasRequiredMerchScopes") val hasRequiredMerchScopes: kotlin.Boolean,
+
     /* Terms types the seller must accept before managing merch; empty when none are missing. */
     @SerialName(value = "requiredTerms")
-    val requiredTerms: kotlin.collections.List<StudioHomeMerchTilesAttributes.RequiredTerms>
+    val requiredTerms: kotlin.collections.List<StudioHomeMerchTilesAttributes.RequiredTerms>,
 ) {
 
     /**

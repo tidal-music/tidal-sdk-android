@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-03
+### Changed
+- Updated generated code using api spec version 2026.12.02.5
+- **Breaking:** The api spec has breaking changes; see the API change analysis in the pull request
+
 ## [0.7.0] - 2026-12-01
 ### Added
 - `PARTNER_TIDAL_CONNECT` access tier for clients and scopes, and the `TAB` preview layout for dynamic modules

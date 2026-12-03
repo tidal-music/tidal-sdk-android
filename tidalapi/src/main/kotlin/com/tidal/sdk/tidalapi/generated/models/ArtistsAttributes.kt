@@ -37,7 +37,6 @@ import kotlinx.serialization.encoding.Encoder
  * @param handle Artist handle
  * @param numberOfFollowers Number of users in the followers relationship
  * @param numberOfFollowing Number of artists in the following relationship
- * @param ownerAgeRestricted
  * @param ownerAgeRestriction
  * @param ownerType Ownership type of the artist profile. LABEL: label-managed profile, USER:
  *   user-created profile, MIXED: claimed profile with both label and user content. May be null
@@ -78,7 +77,6 @@ data class ArtistsAttributes(
 
     /* Number of artists in the following relationship */
     @SerialName(value = "numberOfFollowing") val numberOfFollowing: kotlin.Int? = null,
-    @SerialName(value = "ownerAgeRestricted") val ownerAgeRestricted: kotlin.Boolean? = null,
     @SerialName(value = "ownerAgeRestriction")
     val ownerAgeRestriction: ArtistsAttributes.OwnerAgeRestriction? = null,
 

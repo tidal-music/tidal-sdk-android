@@ -23,8 +23,8 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 /**
- * Target resource types: `albums`, `artistStreamsStatistics`, `artists`, `dynamicPages`,
- * `playlists`, `squareItems`, `studioHomeEventTiles`, `studioHomeInsightTiles`,
+ * Target resource types: `albums`, `artistStreamsStatistics`, `artists`, `dynamicModules`,
+ * `dynamicPages`, `playlists`, `squareItems`, `studioHomeEventTiles`, `studioHomeInsightTiles`,
  * `studioHomeMerchTiles`, `studioHomeMusicTiles`, `tracks`, `videos`.
  *
  * @param links

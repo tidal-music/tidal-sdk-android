@@ -28,7 +28,6 @@ import kotlinx.serialization.encoding.Encoder
 
 /**
  * @param albumType Album type
- * @param barcodeId
  * @param duration Duration (ISO 8601)
  * @param explicit Explicit content
  * @param mediaTags
@@ -40,6 +39,7 @@ import kotlinx.serialization.encoding.Encoder
  * @param ai Whether the album is AI-generated
  * @param availability Available usage for this album. Deprecated: use 'usageRules' instead. This
  *   field will be removed in a future version.
+ * @param barcodeId
  * @param copyright
  * @param createdAt Datetime of album creation (ISO 8601)
  * @param externalLinks Album links external to TIDAL API
@@ -55,7 +55,6 @@ data class AlbumsAttributes(
 
     /* Album type */
     @SerialName(value = "albumType") val albumType: AlbumsAttributes.AlbumType,
-    @SerialName(value = "barcodeId") val barcodeId: kotlin.String?,
 
     /* Duration (ISO 8601) */
     @SerialName(value = "duration") val duration: kotlin.String,
@@ -86,6 +85,7 @@ data class AlbumsAttributes(
     @SerialName(value = "availability")
     @Deprecated(message = "This property is deprecated.")
     val availability: kotlin.collections.List<AlbumsAttributes.Availability>? = null,
+    @SerialName(value = "barcodeId") val barcodeId: kotlin.String? = null,
     @SerialName(value = "copyright") val copyright: Copyright? = null,
 
     /* Datetime of album creation (ISO 8601) */

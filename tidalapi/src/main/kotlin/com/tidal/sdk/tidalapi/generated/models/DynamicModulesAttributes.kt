@@ -32,8 +32,8 @@ import kotlinx.serialization.encoding.Encoder
  *   including UNKNOWN.
  * @param previewLayout Presentation intent for the items in a dynamic module preview; clients own
  *   the concrete rendering. GRID means artwork-forward tiles or cards, LIST detail-forward rows,
- *   SHORTCUT compact quick-access items, TAB one tab per item presenting the selected item, and
- *   UNKNOWN an unsupported layout: skip the module or use a safe default.
+ *   COMPACT small, dense items, TABS one tab per item presenting the selected item, and UNKNOWN an
+ *   unsupported layout: skip the module or use a safe default.
  * @param subtitle Subtitle of the module
  * @param title Title of the module
  * @param viewAllLayout Presentation intent for the items on a dynamic module's view-all screen,
@@ -48,7 +48,7 @@ data class DynamicModulesAttributes(
     @SerialName(value = "headerActions")
     val headerActions: kotlin.collections.List<DynamicModulesAttributes.HeaderActions>,
 
-    /* Presentation intent for the items in a dynamic module preview; clients own the concrete rendering. GRID means artwork-forward tiles or cards, LIST detail-forward rows, SHORTCUT compact quick-access items, TAB one tab per item presenting the selected item, and UNKNOWN an unsupported layout: skip the module or use a safe default. */
+    /* Presentation intent for the items in a dynamic module preview; clients own the concrete rendering. GRID means artwork-forward tiles or cards, LIST detail-forward rows, COMPACT small, dense items, TABS one tab per item presenting the selected item, and UNKNOWN an unsupported layout: skip the module or use a safe default. */
     @SerialName(value = "previewLayout") val previewLayout: DynamicModulesAttributes.PreviewLayout,
 
     /* Subtitle of the module */
@@ -92,18 +92,18 @@ data class DynamicModulesAttributes(
 
     /**
      * Presentation intent for the items in a dynamic module preview; clients own the concrete
-     * rendering. GRID means artwork-forward tiles or cards, LIST detail-forward rows, SHORTCUT
-     * compact quick-access items, TAB one tab per item presenting the selected item, and UNKNOWN an
+     * rendering. GRID means artwork-forward tiles or cards, LIST detail-forward rows, COMPACT
+     * small, dense items, TABS one tab per item presenting the selected item, and UNKNOWN an
      * unsupported layout: skip the module or use a safe default.
      *
-     * Values: GRID,LIST,SHORTCUT,TAB,UNKNOWN,unknown_default_open_api
+     * Values: GRID,LIST,COMPACT,TABS,UNKNOWN,unknown_default_open_api
      */
     @Serializable(with = PreviewLayoutSerializer::class)
     enum class PreviewLayout(val value: kotlin.String) {
         @SerialName(value = "GRID") GRID("GRID"),
         @SerialName(value = "LIST") LIST("LIST"),
-        @SerialName(value = "SHORTCUT") SHORTCUT("SHORTCUT"),
-        @SerialName(value = "TAB") TAB("TAB"),
+        @SerialName(value = "COMPACT") COMPACT("COMPACT"),
+        @SerialName(value = "TABS") TABS("TABS"),
         @SerialName(value = "UNKNOWN") UNKNOWN("UNKNOWN"),
         @SerialName(value = "unknown_default_open_api")
         unknown_default_open_api("unknown_default_open_api"),
