@@ -57,6 +57,7 @@ object UserFeedItemActivityDetailsSerializer :
             "ARTIST_FOLLOWED" -> UserFeedItemArtistFollowedDetails.serializer()
             "COMMENT_REPLIED" -> UserFeedItemCommentRepliedDetails.serializer()
             "COPYRIGHT_FLAGGED" -> UserFeedItemCopyrightFlaggedDetails.serializer()
+            "FOLDER_JOINED" -> UserFeedItemFolderJoinedDetails.serializer()
             "HISTORY_MIX_READY" -> UserFeedItemHistoryMixReadyDetails.serializer()
             "PLAYLIST_UPDATED" -> UserFeedItemPlaylistUpdatedDetails.serializer()
             "TRACK_FAVOURITED" -> UserFeedItemTrackFavouritedDetails.serializer()

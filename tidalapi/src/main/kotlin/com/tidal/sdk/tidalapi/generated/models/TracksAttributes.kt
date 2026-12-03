@@ -29,7 +29,6 @@ import kotlinx.serialization.encoding.Encoder
 /**
  * @param duration Duration (ISO 8601)
  * @param explicit Explicit content
- * @param isrc International Standard Recording Code (ISRC)
  * @param key Key
  * @param keyScale The scale of the key
  * @param mediaTags
@@ -43,6 +42,7 @@ import kotlinx.serialization.encoding.Encoder
  * @param copyright
  * @param createdAt Datetime of track creation (ISO 8601)
  * @param externalLinks Track links external to TIDAL API
+ * @param isrc International Standard Recording Code (ISRC)
  * @param spotlighted Is the track spotlighted?
  * @param toneTags
  * @param version Track version, complements title
@@ -55,9 +55,6 @@ data class TracksAttributes(
 
     /* Explicit content */
     @SerialName(value = "explicit") val explicit: kotlin.Boolean,
-
-    /* International Standard Recording Code (ISRC) */
-    @SerialName(value = "isrc") val isrc: kotlin.String?,
 
     /* Key */
     @SerialName(value = "key") val key: TracksAttributes.Key,
@@ -93,6 +90,9 @@ data class TracksAttributes(
     /* Track links external to TIDAL API */
     @SerialName(value = "externalLinks")
     val externalLinks: kotlin.collections.List<ExternalLink>? = null,
+
+    /* International Standard Recording Code (ISRC) */
+    @SerialName(value = "isrc") val isrc: kotlin.String? = null,
 
     /* Is the track spotlighted? */
     @SerialName(value = "spotlighted") val spotlighted: kotlin.Boolean? = null,

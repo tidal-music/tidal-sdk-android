@@ -29,9 +29,9 @@ import kotlinx.serialization.encoding.Encoder
 /**
  * @param role Role offered by the share.
  * @param expiresAt Time bearer access and acceptance expire; must be in the future and at most a
- *   year away. Defaults to seven days after creation when omitted or null.
+ *   year away. Defaults to seven days after creation.
  * @param maxUses Number of saves the share permits. Every save counts as a use, and a used-up share
- *   also stops bearer access. Omit or send null for unlimited saves.
+ *   also stops bearer access. Omit for unlimited saves.
  * @param password Password a user must send to save the share. Never returned. Must be printable
  *   ASCII characters. A protected share permits no bearer access. A password on a playlist share is
  *   rejected with 400.
@@ -42,10 +42,10 @@ data class SharesCreateOperationPayloadDataAttributes(
     /* Role offered by the share. */
     @SerialName(value = "role") val role: SharesCreateOperationPayloadDataAttributes.Role,
 
-    /* Time bearer access and acceptance expire; must be in the future and at most a year away. Defaults to seven days after creation when omitted or null. */
+    /* Time bearer access and acceptance expire; must be in the future and at most a year away. Defaults to seven days after creation. */
     @SerialName(value = "expiresAt") val expiresAt: kotlin.String? = null,
 
-    /* Number of saves the share permits. Every save counts as a use, and a used-up share also stops bearer access. Omit or send null for unlimited saves. */
+    /* Number of saves the share permits. Every save counts as a use, and a used-up share also stops bearer access. Omit for unlimited saves. */
     @SerialName(value = "maxUses") val maxUses: kotlin.Int? = null,
 
     /* Password a user must send to save the share. Never returned. Must be printable ASCII characters. A protected share permits no bearer access. A password on a playlist share is rejected with 400. */

@@ -1761,6 +1761,7 @@ src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/UserFeedItemAlbumSharedD
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/UserFeedItemArtistFollowedDetails.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/UserFeedItemCommentRepliedDetails.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/UserFeedItemCopyrightFlaggedDetails.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/UserFeedItemFolderJoinedDetails.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/UserFeedItemHistoryMixReadyDetails.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/UserFeedItemPlaylistUpdatedDetails.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/UserFeedItemTrackFavouritedDetails.kt

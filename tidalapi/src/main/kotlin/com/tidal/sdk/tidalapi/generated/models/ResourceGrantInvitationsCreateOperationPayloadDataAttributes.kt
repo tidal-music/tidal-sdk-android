@@ -30,8 +30,7 @@ import kotlinx.serialization.encoding.Encoder
  * @param role Role a redemption grants.
  * @param expiresAt Time redemption ends; must be in the future and at most a year away. Defaults to
  *   seven days after creation.
- * @param maxUses Number of redemptions permitted, repeated ones included. Unlimited when omitted or
- *   null.
+ * @param maxUses Number of redemptions permitted, repeated ones included. Unlimited when omitted.
  * @param password Password a user must send to redeem. Never returned. Must be printable ASCII
  *   characters. Playlist invitations cannot have one; 400.
  * @param preview Whether previewGrant gives VIEWER access to the subject, whatever the role, until
@@ -47,7 +46,7 @@ data class ResourceGrantInvitationsCreateOperationPayloadDataAttributes(
     /* Time redemption ends; must be in the future and at most a year away. Defaults to seven days after creation. */
     @SerialName(value = "expiresAt") val expiresAt: kotlin.String? = null,
 
-    /* Number of redemptions permitted, repeated ones included. Unlimited when omitted or null. */
+    /* Number of redemptions permitted, repeated ones included. Unlimited when omitted. */
     @SerialName(value = "maxUses") val maxUses: kotlin.Int? = null,
 
     /* Password a user must send to redeem. Never returned. Must be printable ASCII characters. Playlist invitations cannot have one; 400. */
