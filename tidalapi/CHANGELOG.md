@@ -8,9 +8,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ## [0.8.0] - 2026-12-03
+### Added
+- `hasRequiredMerchScopes` attribute on `studioHomeMerchTiles`, so clients can tell a seller who must reconnect Square apart from a connected seller with no items
+- `FOLDER_JOINED` user feed activity (`UserFeedItemFolderJoinedDetails`), with `folders` as a user feed item subject, and `dynamicModules` as a dynamic module item type
+
 ### Changed
 - Updated generated code using api spec version 2026.12.02.5
-- **Breaking:** The api spec has breaking changes; see the API change analysis in the pull request
+- **Breaking:** `StudioHomeMerchTilesAttributes` has a new required `hasRequiredMerchScopes`; pass it in constructor calls and test fixtures
+- **Breaking:** `DynamicModulesAttributes.PreviewLayout` values `SHORTCUT` and `TAB` are renamed to `COMPACT` and `TABS`
+- **Breaking:** The new `UserFeedItemFolderJoinedDetails` subtype of `UserFeedItemActivityDetails` breaks exhaustive `when` expressions; add the new branch or an `else`
+- `AlbumsAttributes.barcodeId` and `TracksAttributes.isrc` default to `null`
+
+### Removed
+- **Breaking:** `ArtistsAttributes.ownerAgeRestricted`; use `ownerAgeRestriction`
 
 ## [0.7.0] - 2026-12-01
 ### Added
