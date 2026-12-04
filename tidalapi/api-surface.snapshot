@@ -1,5 +1,5 @@
 # TIDAL API Surface Snapshot
-# Spec version: 2026.12.02.5 | Endpoints: 468 | Models: 1794
+# Spec version: 2026.12.03.1 | Endpoints: 470 | Models: 1807
 
 ## Endpoints
 
@@ -326,6 +326,14 @@ GET /artworks/{id}
 GET /artworks/{id}/relationships/owners
   params: id: string, include?: array[string], page[cursor]?: string
   returns: Artworks_Owners_Multi_Relationship_Data_Document
+
+GET /catalogSubscriptionProducts
+  params: countryCode: string, include?: array[string], includeLinkage?: array[enum[priceConfigurations]]
+  returns: CatalogSubscriptionProducts_Multi_Resource_Data_Document
+
+GET /catalogSubscriptionProducts/{id}/relationships/priceConfigurations
+  params: countryCode: string, id: string, include?: array[string], page[cursor]?: string
+  returns: CatalogSubscriptionProducts_PriceConfigurations_Multi_Relationship_Data_Document
 
 POST /clientCertificates
   params: ??: any
@@ -900,7 +908,7 @@ GET /playlists/{id}/relationships/suggestedCoverArts
   returns: Playlists_SuggestedCoverArts_Multi_Relationship_Data_Document
 
 GET /priceConfigurations
-  params: filter[id]: array[string]
+  params: countryCode?: string, filter[id]: array[string]
   returns: PriceConfigurations_Multi_Resource_Data_Document
 
 POST /priceConfigurations
@@ -908,7 +916,7 @@ POST /priceConfigurations
   returns: PriceConfigurations_Create_Single_Resource_Data_Document
 
 GET /priceConfigurations/{id}
-  params: id: string
+  params: countryCode?: string, id: string
   returns: PriceConfigurations_Single_Resource_Data_Document
 
 GET /providerOwners
@@ -3149,6 +3157,37 @@ AudioNormalizationData
   peakAmplitude: number(float) (optional)
   replayGain: number(float) (optional)
 
+CatalogSubscriptionProductsPriceConfigurationsReadMultiDataRelationship400ResponseBody
+  errors: array[object] (required)
+
+CatalogSubscriptionProductsReadByFilter400ResponseBody
+  errors: array[object] (required)
+
+CatalogSubscriptionProducts_Attributes
+  subscriptionPlan: enum[STANDARD, FAMILY, STUDENT] (required)
+  subscriptionType: enum[INTRO, PREMIUM, PREMIUM_PLUS] (required)
+
+CatalogSubscriptionProducts_Multi_Resource_Data_Document
+  data: array[CatalogSubscriptionProducts_Resource_Object] (required)
+  links: Links (required)
+  included: Included (optional)
+
+CatalogSubscriptionProducts_PriceConfigurations_Multi_Relationship_Data_Document
+  allOf: CatalogSubscriptionProducts_PriceConfigurations_Multi_Relationship_Object, Top_Level_Included
+
+CatalogSubscriptionProducts_PriceConfigurations_Multi_Relationship_Object
+  links: Links (required)
+  data: array[Resource_Identifier] (optional)
+
+CatalogSubscriptionProducts_Relationships
+  priceConfigurations: CatalogSubscriptionProducts_PriceConfigurations_Multi_Relationship_Object (optional)
+
+CatalogSubscriptionProducts_Resource_Object
+  id: string (required)
+  type: enum[catalogSubscriptionProducts] (required)
+  attributes: CatalogSubscriptionProducts_Attributes (optional)
+  relationships: CatalogSubscriptionProducts_Relationships (optional)
+
 ChangeEventStreams_Attributes
   eventStreamLink: Link_Object (required)
 
@@ -4604,6 +4643,9 @@ OfflineTasks_Single_Resource_Data_Document
   links: Links (required)
   included: Included (optional)
 
+OneTimePriceBilling
+  type: enum[ONE_TIME] (required)
+
 PlayQueuesCreateOperation_Payload
   data: PlayQueuesCreateOperation_Payload_Data (required)
 
@@ -5367,6 +5409,9 @@ Playlists_Update_Single_Resource_Data_Document
   data: Playlists_Resource_Object (required)
   links: Links (required)
 
+PriceBilling
+  oneOf: OneTimePriceBilling, RecurringPriceBilling
+
 PriceConfigurationsCreateOperation_Payload
   data: PriceConfigurationsCreateOperation_Payload_Data (required)
 
@@ -5395,9 +5440,18 @@ PriceConfigurationsCreateResource400ResponseBody
 PriceConfigurationsCreateResource403ResponseBody
   errors: array[object] (required)
 
+PriceConfigurationsReadByFilter400ResponseBody
+  errors: array[object] (required)
+
+PriceConfigurationsReadById400ResponseBody
+  errors: array[object] (required)
+
 PriceConfigurations_Attributes
-  currency: enum[USD] (required)
+  billing: PriceBilling (required)
+  countryCode: string (required)
+  currency: string (required)
   price: string (required)
+  taxIncluded: boolean (required)
 
 PriceConfigurations_Create_Single_Resource_Data_Document
   data: PriceConfigurations_Resource_Object (required)
@@ -5644,6 +5698,10 @@ Reactions_Subject_Single_Relationship_Data_Document
 Reactions_Subject_Single_Relationship_Object
   links: Links (required)
   data: Resource_Identifier | enum[None] (optional)
+
+RecurringPriceBilling
+  period: string(duration) (required)
+  type: enum[RECURRING] (required)
 
 Replacement_Original_Identifier
   id: string (required)

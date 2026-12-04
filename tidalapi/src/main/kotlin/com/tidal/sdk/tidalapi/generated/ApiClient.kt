@@ -14,6 +14,7 @@ import com.tidal.sdk.tidalapi.generated.apis.ArtistStreamsStatistics
 import com.tidal.sdk.tidalapi.generated.apis.Artists
 import com.tidal.sdk.tidalapi.generated.apis.ArtworkLibraries
 import com.tidal.sdk.tidalapi.generated.apis.Artworks
+import com.tidal.sdk.tidalapi.generated.apis.CatalogSubscriptionProducts
 import com.tidal.sdk.tidalapi.generated.apis.ClientCertificates
 import com.tidal.sdk.tidalapi.generated.apis.Clients
 import com.tidal.sdk.tidalapi.generated.apis.CollaborationInviteRedemptions
@@ -178,6 +179,14 @@ class TidalApiClient(
     /** Returns an instance of the [Artworks] which can be used to make API calls to the */
     fun createArtworks(): Artworks {
         return retrofit.create(Artworks::class.java)
+    }
+
+    /**
+     * Returns an instance of the [CatalogSubscriptionProducts] which can be used to make API calls
+     * to the
+     */
+    fun createCatalogSubscriptionProducts(): CatalogSubscriptionProducts {
+        return retrofit.create(CatalogSubscriptionProducts::class.java)
     }
 
     /**

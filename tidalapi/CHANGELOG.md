@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-04
+### Changed
+- Updated generated code using api spec version 2026.12.03.1
+- **Breaking:** The api spec has breaking changes; see the API change analysis in the pull request
+
 ## [0.8.0] - 2026-12-03
 ### Added
 - `hasRequiredMerchScopes` attribute on `studioHomeMerchTiles`, so clients can tell a seller who must reconnect Square apart from a connected seller with no items
