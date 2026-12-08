@@ -21,7 +21,7 @@ targets:
     - { type: gradle, path: ., target: ':player:testutil' }
 
 # Restrict resolution to the published runtime classpaths only. This drops the
-# build-tooling configurations (kapt/ksp/dokka/UTP) that fossa-cli does not
+# build-tooling configurations (ksp/dokka/UTP) that fossa-cli does not
 # exclude on its own. `releaseRuntimeClasspath` covers the Android library
 # modules; `runtimeClasspath` covers the JVM modules (bom, jvm libraries).
 # Note: `configurations-only` is an experimental fossa-cli feature.
