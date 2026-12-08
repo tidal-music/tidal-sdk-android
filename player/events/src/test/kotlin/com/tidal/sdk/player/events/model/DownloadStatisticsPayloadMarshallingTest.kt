@@ -163,16 +163,7 @@ internal abstract class DownloadStatisticsPayloadMarshallingTest {
             )
         val src = gson.toJson(expected)
 
-        val actual =
-            gson.fromJson(
-                src,
-                when (expected) {
-                    is AudioDownloadStatistics.Payload ->
-                        AudioDownloadStatistics.Payload::class.java
-                    is VideoDownloadStatistics.Payload ->
-                        VideoDownloadStatistics.Payload::class.java
-                },
-            )
+        val actual = gson.fromJson(src, expected::class.java)
 
         assertThat(actual).isEqualTo(expected)
     }
