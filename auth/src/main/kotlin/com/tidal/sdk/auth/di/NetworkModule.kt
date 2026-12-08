@@ -24,7 +24,10 @@ internal class NetworkModule {
 
     @Provides
     @Singleton
-    fun provideOkHttpClient(config: AuthConfig): OkHttpClient {
+    fun provideOkHttpClient(
+        config: AuthConfig,
+        okHttpClientCustomizer: (OkHttpClient.Builder) -> Unit,
+    ): OkHttpClient {
         val builder = OkHttpClient.Builder()
         with(config) {
             if (logLevel != NetworkLogLevel.NONE) {
@@ -35,6 +38,7 @@ internal class NetworkModule {
                 builder.certificatePinner(getCertificatePinner(config))
             }
         }
+        okHttpClientCustomizer(builder)
         return builder.build()
     }
 
