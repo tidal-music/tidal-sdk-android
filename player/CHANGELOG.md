@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.79] - 2026-12-08
+
+### Changed
+- Builds against tidalapi 0.8.0. No player API or behavior changes.
+
 ## [0.0.78] - 2026-11-30
 
 ### Changed
