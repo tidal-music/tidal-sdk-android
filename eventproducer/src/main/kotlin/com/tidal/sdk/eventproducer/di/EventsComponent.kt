@@ -9,6 +9,7 @@ import dagger.Component
 import java.net.URI
 import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
+import okhttp3.OkHttpClient
 
 @Singleton
 @Component(
@@ -34,6 +35,7 @@ internal interface EventsComponent {
             @BindsInstance credentialsProvider: CredentialsProvider,
             @BindsInstance configProvider: EventsConfigProvider,
             @BindsInstance tlConsumerUri: URI,
+            @BindsInstance okHttpClientCustomizer: (OkHttpClient.Builder) -> Unit,
         ): EventsComponent
     }
 }
