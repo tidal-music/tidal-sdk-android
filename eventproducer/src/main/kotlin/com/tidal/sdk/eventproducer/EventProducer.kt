@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import okhttp3.OkHttpClient
 
 /**
  * The [EventProducer] exposes an access to an [EventSender] responsible for sending events.
@@ -68,6 +69,8 @@ class EventProducer private constructor(coroutineScope: CoroutineScope) {
          * @param tlConsumerUri identifies the TL Consumer ingest endpoint. TL Consumer is the
          *   backend part of the Event delivery platform. Default value is TIDAL production
          *   environment.
+         * @param okHttpClientCustomizer customizes the SDK's configured [OkHttpClient] before it is
+         *   built, e.g. to apply preferred TLS settings. Defaults to no customization.
          * @return EventProducer instance.
          */
         fun getInstance(
@@ -76,6 +79,7 @@ class EventProducer private constructor(coroutineScope: CoroutineScope) {
             context: Context,
             coroutineScope: CoroutineScope,
             tlConsumerUri: URI = TIDAL_PRODUCTION_TL_CONSUMER_URI,
+            okHttpClientCustomizer: (OkHttpClient.Builder) -> Unit = {},
         ): EventProducer {
             return instance
                 ?: synchronized(this) {
@@ -87,6 +91,7 @@ class EventProducer private constructor(coroutineScope: CoroutineScope) {
                                 credentialsProvider,
                                 EventsConfigProvider(config),
                                 tlConsumerUri,
+                                okHttpClientCustomizer,
                             )
                     EventProducer(coroutineScope).also {
                         eventsComponent.inject(it)

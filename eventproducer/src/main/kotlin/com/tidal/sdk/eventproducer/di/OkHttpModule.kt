@@ -34,6 +34,7 @@ internal class OkHttpModule {
         @Named("loggingInterceptor") loggingInterceptor: HttpLoggingInterceptor,
         @Named("headerInterceptor") headerInterceptor: Interceptor,
         defaultAuthenticator: DefaultAuthenticator,
+        okHttpClientCustomizer: (OkHttpClient.Builder) -> Unit,
     ): OkHttpClient {
         return OkHttpClient.Builder()
             .apply {
@@ -42,6 +43,7 @@ internal class OkHttpModule {
                 if (BuildConfig.DEBUG) {
                     addInterceptor(loggingInterceptor)
                 }
+                okHttpClientCustomizer(this)
             }
             .build()
     }
