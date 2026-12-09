@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-09
+### Added
+- Optional `okHttpClientCustomizer` argument on `RetrofitProvider`, letting apps customize the generated API clients' OkHttp client (e.g. preferred TLS settings); the existing constructors are preserved
+
 ## [0.8.0] - 2026-12-03
 ### Added
 - `hasRequiredMerchScopes` attribute on `studioHomeMerchTiles`, so clients can tell a seller who must reconnect Square apart from a connected seller with no items
