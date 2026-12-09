@@ -5,6 +5,7 @@ import com.tidal.sdk.auth.di.AuthComponent
 import com.tidal.sdk.auth.di.DaggerAuthComponent
 import com.tidal.sdk.auth.model.AuthConfig
 import javax.inject.Inject
+import okhttp3.OkHttpClient
 
 /**
  * The `TidalAuth` class encapsulates the authentication and authorization logic, providing a
@@ -40,6 +41,7 @@ class TidalAuth private constructor() {
             config: AuthConfig,
             context: Context,
             authComponent: AuthComponent? = null,
+            okHttpClientCustomizer: (OkHttpClient.Builder) -> Unit = {},
         ): TidalAuth {
             return instance
                 ?: synchronized(this) {
@@ -47,7 +49,11 @@ class TidalAuth private constructor() {
                         val component =
                             authComponent
                                 ?: DaggerAuthComponent.factory()
-                                    .create(context = context, config = config)
+                                    .create(
+                                        context = context,
+                                        config = config,
+                                        okHttpClientCustomizer = okHttpClientCustomizer,
+                                    )
                         component.inject(it)
                         instance = it
                     }

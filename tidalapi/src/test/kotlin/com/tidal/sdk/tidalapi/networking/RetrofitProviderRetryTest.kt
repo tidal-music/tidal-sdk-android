@@ -1,13 +1,17 @@
 package com.tidal.sdk.tidalapi.networking
 
+import com.tidal.sdk.auth.network.NetworkLogLevel
 import java.net.SocketTimeoutException
 import kotlinx.coroutines.test.runTest
+import okhttp3.Interceptor
+import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.SocketPolicy
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertInstanceOf
+import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
@@ -74,6 +78,23 @@ class RetrofitProviderRetryTest {
         val thrown = runCatching { api(retryPolicy = null, readTimeoutMillis = 200L).ping() }
 
         assertInstanceOf(SocketTimeoutException::class.java, thrown.exceptionOrNull())
+    }
+
+    @Test
+    fun `applies the client customizer after SDK configuration`() {
+        val marker = Interceptor { it.proceed(it.request()) }
+        val client =
+            RetrofitProvider(
+                    retryPolicy = null,
+                    logLevel = NetworkLogLevel.NONE,
+                    okHttpClientCustomizer = { it.addInterceptor(marker) },
+                )
+                .provideRetrofit(server.url("/").toString(), FakeCredentialsProvider())
+                .callFactory() as OkHttpClient
+
+        assertSame(marker, client.interceptors.last())
+        assertEquals(3, client.interceptors.size)
+        assertEquals(RetrofitProvider.DEFAULT_READ_TIMEOUT_MILLIS.toInt(), client.readTimeoutMillis)
     }
 
     @Test

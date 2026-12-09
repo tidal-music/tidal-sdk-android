@@ -7,6 +7,7 @@ import dagger.BindsInstance
 import dagger.Component
 import javax.inject.Singleton
 import kotlinx.coroutines.sync.Mutex
+import okhttp3.OkHttpClient
 
 @Singleton
 @Component(
@@ -29,6 +30,7 @@ interface AuthComponent {
         fun create(
             @BindsInstance context: Context,
             @BindsInstance config: AuthConfig,
+            @BindsInstance okHttpClientCustomizer: (OkHttpClient.Builder) -> Unit = {},
             @BindsInstance mutex: Mutex = Mutex(),
         ): AuthComponent
     }

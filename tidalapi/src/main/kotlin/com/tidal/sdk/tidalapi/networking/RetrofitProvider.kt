@@ -28,6 +28,7 @@ import retrofit2.converter.scalars.ScalarsConverterFactory
  * @param[logLevel] The [NetworkLogLevel] for request and response logging. Constructors without it
  *   use [NetworkLogLevel.NONE], so nothing is logged unless the consuming app opts in. Nothing is
  *   redacted, so [NetworkLogLevel.HEADERS] and [NetworkLogLevel.BODY] log the access token.
+ * @param[okHttpClientCustomizer] Customizes the SDK's configured client before it is built.
  */
 class RetrofitProvider(
     private val cacheDir: File? = null,
@@ -35,7 +36,16 @@ class RetrofitProvider(
     private val retryPolicy: RetryPolicy? = DefaultRetryPolicy(),
     private val readTimeoutMillis: Long = DEFAULT_READ_TIMEOUT_MILLIS,
     private val logLevel: NetworkLogLevel,
+    private val okHttpClientCustomizer: (OkHttpClient.Builder) -> Unit,
 ) {
+
+    constructor(
+        cacheDir: File? = null,
+        cacheSize: Long = DEFAULT_CACHE_SIZE,
+        retryPolicy: RetryPolicy? = DefaultRetryPolicy(),
+        readTimeoutMillis: Long = DEFAULT_READ_TIMEOUT_MILLIS,
+        logLevel: NetworkLogLevel,
+    ) : this(cacheDir, cacheSize, retryPolicy, readTimeoutMillis, logLevel, {})
 
     // Keeps the constructor signatures of 0.3.62 and earlier, so binaries compiled against them
     // still link.
@@ -72,6 +82,7 @@ class RetrofitProvider(
             .addInterceptor(AuthInterceptor(credentialsProvider))
             .authenticator(DefaultAuthenticator(credentialsProvider))
             .addInterceptor(createLoggingInterceptor(logLevel))
+            .apply(okHttpClientCustomizer)
             .build()
 
     fun provideRetrofit(baseUrl: String, credentialsProvider: CredentialsProvider): Retrofit =
