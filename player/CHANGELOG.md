@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.80] - 2026-12-10
+
+### Fixed
+- A manifest request that fails with a transport error (DNS, connection, TLS), for example because the device is offline, now gives up after 3 retries (about 3.5 s) instead of the tidalapi default of 10 retries (more than a minute). The player reports `Event.Error.Network` within seconds instead of staying stalled, at the cost of fewer retries for brief connection drops. HTTP status and timeout retries are unchanged.
+
 ## [0.0.79] - 2026-12-08
 
 ### Changed
