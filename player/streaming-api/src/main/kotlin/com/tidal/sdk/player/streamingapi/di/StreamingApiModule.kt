@@ -3,6 +3,7 @@ package com.tidal.sdk.player.streamingapi.di
 import com.google.gson.Gson
 import com.tidal.sdk.auth.CredentialsProvider
 import com.tidal.sdk.player.common.model.ApiError
+import com.tidal.sdk.player.streamingapi.ManifestRetryPolicy
 import com.tidal.sdk.player.streamingapi.StreamingApi
 import com.tidal.sdk.player.streamingapi.StreamingApiDefault
 import com.tidal.sdk.player.streamingapi.drm.repository.DrmLicenseRepository
@@ -58,7 +59,7 @@ internal object StreamingApiModule {
         TidalApiClient(
             credentialsProvider,
             baseUrl = openApiEndpoint,
-            retrofitProvider = RetrofitProvider(cacheDir),
+            retrofitProvider = RetrofitProvider(cacheDir, retryPolicy = ManifestRetryPolicy()),
         )
 
     @Provides
