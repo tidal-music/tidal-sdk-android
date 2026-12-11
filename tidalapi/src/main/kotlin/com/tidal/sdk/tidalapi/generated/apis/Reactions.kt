@@ -199,7 +199,7 @@ interface Reactions {
      * @param include Include related resources. Available relationships: subject (optional)
      * @param replaceMedia Applies context-dependent replacements to media resource identifiers in
      *   selected relationships without changing stored data. Paths are comma-separated and follow
-     *   &#x60;include&#x60; syntax. Example: subject.author.albums (optional)
+     *   &#x60;include&#x60; syntax. Example: subject.track (optional)
      * @return [ReactionsSubjectSingleRelationshipDataDocument]
      */
     @GET("reactions/{id}/relationships/subject")

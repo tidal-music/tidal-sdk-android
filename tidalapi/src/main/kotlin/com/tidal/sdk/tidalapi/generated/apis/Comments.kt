@@ -263,6 +263,9 @@ interface Comments {
      *
      * @param id Comment Id
      * @param include Include related resources. Available relationships: commentSummary (optional)
+     * @param replaceMedia Applies context-dependent replacements to media resource identifiers in
+     *   selected relationships without changing stored data. Paths are comma-separated and follow
+     *   &#x60;include&#x60; syntax. Example: commentSummary.subject.track (optional)
      * @return [CommentsCommentSummarySingleRelationshipDataDocument]
      */
     @GET("comments/{id}/relationships/commentSummary")
@@ -270,6 +273,7 @@ interface Comments {
         @Path("id") id: kotlin.String,
         @Query("include")
         include: @JvmSuppressWildcards kotlin.collections.List<kotlin.String>? = null,
+        @Query("replaceMedia") replaceMedia: kotlin.String? = null,
     ): Response<CommentsCommentSummarySingleRelationshipDataDocument>
 
     /**
@@ -330,6 +334,9 @@ interface Comments {
      *
      * @param id Comment Id
      * @param include Include related resources. Available relationships: reactionSummary (optional)
+     * @param replaceMedia Applies context-dependent replacements to media resource identifiers in
+     *   selected relationships without changing stored data. Paths are comma-separated and follow
+     *   &#x60;include&#x60; syntax. Example: reactionSummary.subject.track (optional)
      * @return [CommentsReactionSummarySingleRelationshipDataDocument]
      */
     @GET("comments/{id}/relationships/reactionSummary")
@@ -337,6 +344,7 @@ interface Comments {
         @Path("id") id: kotlin.String,
         @Query("include")
         include: @JvmSuppressWildcards kotlin.collections.List<kotlin.String>? = null,
+        @Query("replaceMedia") replaceMedia: kotlin.String? = null,
     ): Response<CommentsReactionSummarySingleRelationshipDataDocument>
 
     /**
@@ -362,6 +370,9 @@ interface Comments {
      *
      * @param id Comment Id
      * @param include Include related resources. Available relationships: rootSubject (optional)
+     * @param replaceMedia Applies context-dependent replacements to media resource identifiers in
+     *   selected relationships without changing stored data. Paths are comma-separated and follow
+     *   &#x60;include&#x60; syntax. Example: rootSubject.track (optional)
      * @return [CommentsRootSubjectSingleRelationshipDataDocument]
      */
     @GET("comments/{id}/relationships/rootSubject")
@@ -369,6 +380,7 @@ interface Comments {
         @Path("id") id: kotlin.String,
         @Query("include")
         include: @JvmSuppressWildcards kotlin.collections.List<kotlin.String>? = null,
+        @Query("replaceMedia") replaceMedia: kotlin.String? = null,
     ): Response<CommentsRootSubjectSingleRelationshipDataDocument>
 
     /**
@@ -396,7 +408,7 @@ interface Comments {
      * @param include Include related resources. Available relationships: subject (optional)
      * @param replaceMedia Applies context-dependent replacements to media resource identifiers in
      *   selected relationships without changing stored data. Paths are comma-separated and follow
-     *   &#x60;include&#x60; syntax. Example: subject.author.albums (optional)
+     *   &#x60;include&#x60; syntax. Example: subject.track (optional)
      * @return [CommentsSubjectSingleRelationshipDataDocument]
      */
     @GET("comments/{id}/relationships/subject")

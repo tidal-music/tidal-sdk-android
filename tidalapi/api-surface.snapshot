@@ -1,5 +1,5 @@
 # TIDAL API Surface Snapshot
-# Spec version: 2026.12.02.5 | Endpoints: 468 | Models: 1794
+# Spec version: 2026.12.10.1 | Endpoints: 474 | Models: 1824
 
 ## Endpoints
 
@@ -327,6 +327,14 @@ GET /artworks/{id}/relationships/owners
   params: id: string, include?: array[string], page[cursor]?: string
   returns: Artworks_Owners_Multi_Relationship_Data_Document
 
+GET /catalogSubscriptionProducts
+  params: countryCode: string, include?: array[string], includeLinkage?: array[enum[priceConfigurations]]
+  returns: CatalogSubscriptionProducts_Multi_Resource_Data_Document
+
+GET /catalogSubscriptionProducts/{id}/relationships/priceConfigurations
+  params: countryCode: string, id: string, include?: array[string], page[cursor]?: string
+  returns: CatalogSubscriptionProducts_PriceConfigurations_Multi_Relationship_Data_Document
+
 POST /clientCertificates
   params: ??: any
   returns: ClientCertificates_Create_Single_Resource_Data_Document
@@ -428,7 +436,7 @@ GET /comments/{id}/relationships/author
   returns: Comments_Author_Single_Relationship_Data_Document
 
 GET /comments/{id}/relationships/commentSummary
-  params: id: string, include?: array[string]
+  params: id: string, include?: array[string], replaceMedia?: string
   returns: Comments_CommentSummary_Single_Relationship_Data_Document
 
 GET /comments/{id}/relationships/owners
@@ -436,11 +444,11 @@ GET /comments/{id}/relationships/owners
   returns: Comments_Owners_Multi_Relationship_Data_Document
 
 GET /comments/{id}/relationships/reactionSummary
-  params: id: string, include?: array[string]
+  params: id: string, include?: array[string], replaceMedia?: string
   returns: Comments_ReactionSummary_Single_Relationship_Data_Document
 
 GET /comments/{id}/relationships/rootSubject
-  params: id: string, include?: array[string]
+  params: id: string, include?: array[string], replaceMedia?: string
   returns: Comments_RootSubject_Single_Relationship_Data_Document
 
 GET /comments/{id}/relationships/subject
@@ -530,6 +538,14 @@ GET /dynamicPages/{id}/relationships/modules
 GET /dynamicPages/{id}/relationships/subject
   params: id: string, include?: array[string], replaceMedia?: string
   returns: DynamicPages_Subject_Single_Relationship_Data_Document
+
+GET /editorialPromotions/{id}/relationships/coverArt
+  params: id: string, include?: array[string], page[cursor]?: string
+  returns: EditorialPromotions_CoverArt_Multi_Relationship_Data_Document
+
+GET /editorialPromotions/{id}/relationships/subject
+  params: id: string, include?: array[string], replaceMedia?: string
+  returns: EditorialPromotions_Subject_Single_Relationship_Data_Document
 
 GET /folderItems
   params: filter[parent.id]?: string, filter[parent.isRoot]?: string, filter[parent.owners.id]?: string, filter[self][matchesQuery]?: string, filter[subject.albums:published]?: string, filter[subject.owners.id]?: string, filter[subject.owners.id][ne]?: string, include?: array[string], includeLinkage?: array[enum[breadcrumb, owners, parent, sharingSummary, subject]], page[cursor]?: string, replaceMedia?: string, shareCode?: string
@@ -900,7 +916,7 @@ GET /playlists/{id}/relationships/suggestedCoverArts
   returns: Playlists_SuggestedCoverArts_Multi_Relationship_Data_Document
 
 GET /priceConfigurations
-  params: filter[id]: array[string]
+  params: countryCode?: string, filter[id]: array[string]
   returns: PriceConfigurations_Multi_Resource_Data_Document
 
 POST /priceConfigurations
@@ -908,7 +924,7 @@ POST /priceConfigurations
   returns: PriceConfigurations_Create_Single_Resource_Data_Document
 
 GET /priceConfigurations/{id}
-  params: id: string
+  params: countryCode?: string, id: string
   returns: PriceConfigurations_Single_Resource_Data_Document
 
 GET /providerOwners
@@ -1332,11 +1348,11 @@ POST /trackSourceFiles
   returns: TrackSourceFiles_Create_Single_Resource_Data_Document
 
 GET /trackSourceFiles/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[commentSummary, owners, reactionSummary]], shareCode?: string
+  params: id: string, include?: array[string], includeLinkage?: array[enum[commentSummary, owners, reactionSummary, track]], replaceMedia?: string, shareCode?: string
   returns: TrackSourceFiles_Single_Resource_Data_Document
 
 GET /trackSourceFiles/{id}/relationships/commentSummary
-  params: id: string, include?: array[string], shareCode?: string
+  params: id: string, include?: array[string], replaceMedia?: string, shareCode?: string
   returns: TrackSourceFiles_CommentSummary_Single_Relationship_Data_Document
 
 GET /trackSourceFiles/{id}/relationships/owners
@@ -1344,8 +1360,12 @@ GET /trackSourceFiles/{id}/relationships/owners
   returns: TrackSourceFiles_Owners_Multi_Relationship_Data_Document
 
 GET /trackSourceFiles/{id}/relationships/reactionSummary
-  params: id: string, include?: array[string], shareCode?: string
+  params: id: string, include?: array[string], replaceMedia?: string, shareCode?: string
   returns: TrackSourceFiles_ReactionSummary_Single_Relationship_Data_Document
+
+GET /trackSourceFiles/{id}/relationships/track
+  params: id: string, include?: array[string], replaceMedia?: string, shareCode?: string
+  returns: TrackSourceFiles_Track_Single_Relationship_Data_Document
 
 GET /trackStatistics/{id}
   params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[enum[owners]]
@@ -1440,7 +1460,7 @@ GET /tracks/{id}/relationships/similarTracks
   returns: Tracks_SimilarTracks_Multi_Relationship_Data_Document
 
 GET /tracks/{id}/relationships/sourceFile
-  params: id: string, include?: array[string], shareCode?: string
+  params: id: string, include?: array[string], replaceMedia?: string, shareCode?: string
   returns: Tracks_SourceFile_Single_Relationship_Data_Document
 
 GET /tracks/{id}/relationships/suggestedTracks
@@ -1664,12 +1684,16 @@ GET /userDiscoveryMixes/{id}/relationships/items
   returns: UserDiscoveryMixes_Items_Multi_Relationship_Data_Document
 
 GET /userFeedItems
-  params: filter[owners.id]: array[string], filter[surface]: enum[INBOX, FEED], include?: array[string], includeLinkage?: array[enum[actors, subject]], page[cursor]?: string, replaceMedia?: string
+  params: filter[owners.id]: array[string], filter[surface]: enum[INBOX, FEED], include?: array[string], includeLinkage?: array[enum[actors, comment, subject]], page[cursor]?: string, replaceMedia?: string
   returns: UserFeedItems_Multi_Resource_Data_Document
 
 GET /userFeedItems/{id}/relationships/actors
   params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: UserFeedItems_Actors_Multi_Relationship_Data_Document
+
+GET /userFeedItems/{id}/relationships/comment
+  params: id: string, include?: array[string], replaceMedia?: string
+  returns: UserFeedItems_Comment_Single_Relationship_Data_Document
 
 GET /userFeedItems/{id}/relationships/subject
   params: id: string, include?: array[string], replaceMedia?: string
@@ -3149,6 +3173,37 @@ AudioNormalizationData
   peakAmplitude: number(float) (optional)
   replayGain: number(float) (optional)
 
+CatalogSubscriptionProductsPriceConfigurationsReadMultiDataRelationship400ResponseBody
+  errors: array[object] (required)
+
+CatalogSubscriptionProductsReadByFilter400ResponseBody
+  errors: array[object] (required)
+
+CatalogSubscriptionProducts_Attributes
+  subscriptionPlan: enum[STANDARD, FAMILY, STUDENT] (required)
+  subscriptionType: enum[INTRO, PREMIUM, PREMIUM_PLUS] (required)
+
+CatalogSubscriptionProducts_Multi_Resource_Data_Document
+  data: array[CatalogSubscriptionProducts_Resource_Object] (required)
+  links: Links (required)
+  included: Included (optional)
+
+CatalogSubscriptionProducts_PriceConfigurations_Multi_Relationship_Data_Document
+  allOf: CatalogSubscriptionProducts_PriceConfigurations_Multi_Relationship_Object, Top_Level_Included
+
+CatalogSubscriptionProducts_PriceConfigurations_Multi_Relationship_Object
+  links: Links (required)
+  data: array[Resource_Identifier] (optional)
+
+CatalogSubscriptionProducts_Relationships
+  priceConfigurations: CatalogSubscriptionProducts_PriceConfigurations_Multi_Relationship_Object (optional)
+
+CatalogSubscriptionProducts_Resource_Object
+  id: string (required)
+  type: enum[catalogSubscriptionProducts] (required)
+  attributes: CatalogSubscriptionProducts_Attributes (optional)
+  relationships: CatalogSubscriptionProducts_Relationships (optional)
+
 ChangeEventStreams_Attributes
   eventStreamLink: Link_Object (required)
 
@@ -3887,6 +3942,44 @@ DynamicPages_Subject_Single_Relationship_Object
   links: Links (required)
   data: DynamicPages_Subject_Resource_Identifier | enum[None] (optional)
 
+EditorialPromotions_Attributes
+  title: string (required)
+  contentLink: Link_Object (optional)
+  label: string (optional)
+  subtitle: string (optional)
+
+EditorialPromotions_CoverArt_Multi_Relationship_Data_Document
+  allOf: EditorialPromotions_CoverArt_Multi_Relationship_Object, Top_Level_Included
+
+EditorialPromotions_CoverArt_Multi_Relationship_Object
+  links: Links (required)
+  data: array[Resource_Identifier] (optional)
+
+EditorialPromotions_Relationships
+  coverArt: EditorialPromotions_CoverArt_Multi_Relationship_Object (optional)
+  subject: EditorialPromotions_Subject_Single_Relationship_Object (optional)
+
+EditorialPromotions_Resource_Object
+  id: string (required)
+  type: enum[editorialPromotions] (required)
+  attributes: EditorialPromotions_Attributes (optional)
+  relationships: EditorialPromotions_Relationships (optional)
+
+EditorialPromotions_Subject_Resource_Identifier
+  id: string (required)
+  type: string (required)
+  meta: EditorialPromotions_Subject_Resource_Identifier_Meta (optional)
+
+EditorialPromotions_Subject_Resource_Identifier_Meta
+  replacement: Replacement_Provenance (optional)
+
+EditorialPromotions_Subject_Single_Relationship_Data_Document
+  allOf: EditorialPromotions_Subject_Single_Relationship_Object, Top_Level_Included
+
+EditorialPromotions_Subject_Single_Relationship_Object
+  links: Links (required)
+  data: EditorialPromotions_Subject_Resource_Identifier | enum[None] (optional)
+
 EffectiveRole
   role: enum[VIEWER, COLLABORATOR, OWNER] (required)
 
@@ -4603,6 +4696,9 @@ OfflineTasks_Single_Resource_Data_Document
   data: OfflineTasks_Resource_Object (required)
   links: Links (required)
   included: Included (optional)
+
+OneTimePriceBilling
+  type: enum[ONE_TIME] (required)
 
 PlayQueuesCreateOperation_Payload
   data: PlayQueuesCreateOperation_Payload_Data (required)
@@ -5367,6 +5463,9 @@ Playlists_Update_Single_Resource_Data_Document
   data: Playlists_Resource_Object (required)
   links: Links (required)
 
+PriceBilling
+  oneOf: OneTimePriceBilling, RecurringPriceBilling
+
 PriceConfigurationsCreateOperation_Payload
   data: PriceConfigurationsCreateOperation_Payload_Data (required)
 
@@ -5395,9 +5494,18 @@ PriceConfigurationsCreateResource400ResponseBody
 PriceConfigurationsCreateResource403ResponseBody
   errors: array[object] (required)
 
+PriceConfigurationsReadByFilter400ResponseBody
+  errors: array[object] (required)
+
+PriceConfigurationsReadById400ResponseBody
+  errors: array[object] (required)
+
 PriceConfigurations_Attributes
-  currency: enum[USD] (required)
+  billing: PriceBilling (required)
+  countryCode: string (required)
+  currency: string (required)
   price: string (required)
+  taxIncluded: boolean (required)
 
 PriceConfigurations_Create_Single_Resource_Data_Document
   data: PriceConfigurations_Resource_Object (required)
@@ -5644,6 +5752,10 @@ Reactions_Subject_Single_Relationship_Data_Document
 Reactions_Subject_Single_Relationship_Object
   links: Links (required)
   data: Resource_Identifier | enum[None] (optional)
+
+RecurringPriceBilling
+  period: string(duration) (required)
+  type: enum[RECURRING] (required)
 
 Replacement_Original_Identifier
   id: string (required)
@@ -7243,6 +7355,7 @@ TrackSourceFiles_Relationships
   commentSummary: TrackSourceFiles_CommentSummary_Single_Relationship_Object (optional)
   owners: TrackSourceFiles_Owners_Multi_Relationship_Object (optional)
   reactionSummary: TrackSourceFiles_ReactionSummary_Single_Relationship_Object (optional)
+  track: TrackSourceFiles_Track_Single_Relationship_Object (optional)
 
 TrackSourceFiles_Resource_Object
   id: string (required)
@@ -7254,6 +7367,21 @@ TrackSourceFiles_Single_Resource_Data_Document
   data: TrackSourceFiles_Resource_Object (required)
   links: Links (required)
   included: Included (optional)
+
+TrackSourceFiles_Track_Resource_Identifier
+  id: string (required)
+  type: string (required)
+  meta: TrackSourceFiles_Track_Resource_Identifier_Meta (optional)
+
+TrackSourceFiles_Track_Resource_Identifier_Meta
+  replacement: Replacement_Provenance (optional)
+
+TrackSourceFiles_Track_Single_Relationship_Data_Document
+  allOf: TrackSourceFiles_Track_Single_Relationship_Object, Top_Level_Included
+
+TrackSourceFiles_Track_Single_Relationship_Object
+  links: Links (required)
+  data: TrackSourceFiles_Track_Resource_Identifier | enum[None] (optional)
 
 TrackStatistics_Attributes
   totalPlaybacks: integer(int32) (required)
@@ -8491,6 +8619,13 @@ UserFeedItems_Attributes
   surface: enum[INBOX, FEED] (required)
   unread: boolean (required)
 
+UserFeedItems_Comment_Single_Relationship_Data_Document
+  allOf: UserFeedItems_Comment_Single_Relationship_Object, Top_Level_Included
+
+UserFeedItems_Comment_Single_Relationship_Object
+  links: Links (required)
+  data: Resource_Identifier | enum[None] (optional)
+
 UserFeedItems_Multi_Resource_Data_Document
   data: array[UserFeedItems_Resource_Object] (required)
   links: Links (required)
@@ -8502,6 +8637,7 @@ UserFeedItems_Multi_Resource_Data_Document_Meta
 
 UserFeedItems_Relationships
   actors: UserFeedItems_Actors_Multi_Relationship_Object (optional)
+  comment: UserFeedItems_Comment_Single_Relationship_Object (optional)
   subject: UserFeedItems_Subject_Single_Relationship_Object (optional)
 
 UserFeedItems_Resource_Object
@@ -8911,6 +9047,16 @@ UserReports_Resource_Object
   id: string (required)
   type: enum[userReports] (required)
   attributes: UserReports_Attributes (optional)
+
+UserRewinds_Attributes
+  contentLink: Link_Object (required)
+  rewindType: enum[LISTENER, ARTIST, DJ] (required)
+  year: string (required)
+
+UserRewinds_Resource_Object
+  id: string (required)
+  type: enum[userRewinds] (required)
+  attributes: UserRewinds_Attributes (optional)
 
 UserSubscriptionPriceChanges_Attributes
   currency: string (required)

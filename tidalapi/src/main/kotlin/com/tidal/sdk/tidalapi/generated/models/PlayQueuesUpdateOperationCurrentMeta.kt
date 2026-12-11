@@ -27,13 +27,13 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 /**
- * @param mode FIRST_FUTURE_ITEM follows shuffle/repeat; no-op when future is empty.
+ * @param mode Determines how the current queue item is selected.
  * @param itemId Queue item identifier; required for ITEM.
  */
 @Serializable
 data class PlayQueuesUpdateOperationCurrentMeta(
 
-    /* FIRST_FUTURE_ITEM follows shuffle/repeat; no-op when future is empty. */
+    /* Determines how the current queue item is selected. */
     @SerialName(value = "mode") val mode: PlayQueuesUpdateOperationCurrentMeta.Mode,
 
     /* Queue item identifier; required for ITEM. */
@@ -41,7 +41,7 @@ data class PlayQueuesUpdateOperationCurrentMeta(
 ) {
 
     /**
-     * FIRST_FUTURE_ITEM follows shuffle/repeat; no-op when future is empty.
+     * Determines how the current queue item is selected.
      *
      * Values: FIRST_FUTURE_ITEM,ITEM,unknown_default_open_api
      */

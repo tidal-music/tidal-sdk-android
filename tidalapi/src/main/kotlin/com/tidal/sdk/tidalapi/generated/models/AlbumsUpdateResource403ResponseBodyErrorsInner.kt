@@ -40,7 +40,7 @@ data class AlbumsUpdateResource403ResponseBodyErrorsInner(
 
     /**
      * Values:
-     * GENERIC_REQUEST_ERROR,NOT_ACCEPTABLE,PAID_USAGE_NOT_ALLOWED_FOR_AI,QUOTA_EXCEEDED,UNAUTHORIZED,unknown_default_open_api
+     * GENERIC_REQUEST_ERROR,NOT_ACCEPTABLE,PAID_USAGE_NOT_ALLOWED_FOR_AI,PUBLISH_NOT_ALLOWED_FOR_AI,QUOTA_EXCEEDED,UNAUTHORIZED,unknown_default_open_api
      */
     @Serializable(with = CodeSerializer::class)
     enum class Code(val value: kotlin.String) {
@@ -48,6 +48,8 @@ data class AlbumsUpdateResource403ResponseBodyErrorsInner(
         @SerialName(value = "NOT_ACCEPTABLE") NOT_ACCEPTABLE("NOT_ACCEPTABLE"),
         @SerialName(value = "PAID_USAGE_NOT_ALLOWED_FOR_AI")
         PAID_USAGE_NOT_ALLOWED_FOR_AI("PAID_USAGE_NOT_ALLOWED_FOR_AI"),
+        @SerialName(value = "PUBLISH_NOT_ALLOWED_FOR_AI")
+        PUBLISH_NOT_ALLOWED_FOR_AI("PUBLISH_NOT_ALLOWED_FOR_AI"),
         @SerialName(value = "QUOTA_EXCEEDED") QUOTA_EXCEEDED("QUOTA_EXCEEDED"),
         @SerialName(value = "UNAUTHORIZED") UNAUTHORIZED("UNAUTHORIZED"),
         @SerialName(value = "unknown_default_open_api")
