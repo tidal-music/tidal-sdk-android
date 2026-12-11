@@ -13,6 +13,7 @@ import kotlinx.serialization.descriptors.StructureKind
 import kotlinx.serialization.descriptors.capturedKClass
 import kotlinx.serialization.descriptors.elementDescriptors
 import kotlinx.serialization.descriptors.getContextualDescriptor
+import kotlinx.serialization.descriptors.getPolymorphicDescriptors
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.serializerOrNull
@@ -155,6 +156,13 @@ class SerializerSmokeTest {
                     else visit(resolved, path)
                 }
                 !visited.add("$path:$name") -> Unit
+                // An open polymorphic descriptor wraps its value in a synthetic CONTEXTUAL
+                // element; resolve the subclasses registered in the module instead.
+                descriptor.kind == PolymorphicKind.OPEN -> {
+                    val subclasses = json.serializersModule.getPolymorphicDescriptors(descriptor)
+                    if (subclasses.isEmpty()) failures.add("$path: no subclasses for $name")
+                    subclasses.forEach { visit(it, path) }
+                }
                 descriptor.kind == PolymorphicKind.SEALED ->
                     descriptor.elementDescriptors.lastOrNull()?.elementDescriptors?.forEach {
                         visit(it, path)
