@@ -14,13 +14,13 @@ interface PriceConfigurations {
      * priceConfigurations by available filters, or without if applicable. Responses:
      * - 200: Successful response
      * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     *   `INVALID_COUNTRY_CODE`: Country code is not supported `INVALID_CURSOR`: Invalid cursor
+     *   `INVALID_ENUM_VALUE`: Invalid enum value `INVALID_OBJECT_SIZE`: Invalid object size
+     *   `INVALID_REQUEST_BODY`: Invalid request body `INVALID_RESOURCE_ID`: Invalid resource ID
+     *   `INVALID_STRING_LENGTH`: Invalid string length `INVALID_VALUE_TYPE`: Invalid value type
+     *   `MISSING_REQUIRED_PARAMETER`: Missing required parameter `VALUE_EMPTY`: Value is empty
+     *   `VALUE_IS_ABSENT`: Value is absent `VALUE_REGEX_MISMATCH`: Value does not match the
+     *   required format `VALUE_TOO_HIGH`: Value too high `VALUE_TOO_LOW`: Value too low
      * - 403: `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
      * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
@@ -32,11 +32,14 @@ interface PriceConfigurations {
      *
      * @param filterId List of price configurations IDs (e.g.
      *   &#x60;3suohewWQFbLbNrEzU3xzB2Ead&#x60;)
+     * @param countryCode Market of requested subscription prices; required for subscription reads.
+     *   (optional)
      * @return [PriceConfigurationsMultiResourceDataDocument]
      */
     @GET("priceConfigurations")
     suspend fun priceConfigurationsGet(
-        @Query("filter[id]") filterId: @JvmSuppressWildcards kotlin.collections.List<kotlin.String>
+        @Query("filter[id]") filterId: @JvmSuppressWildcards kotlin.collections.List<kotlin.String>,
+        @Query("countryCode") countryCode: kotlin.String? = null,
     ): Response<PriceConfigurationsMultiResourceDataDocument>
 
     /**
@@ -44,13 +47,13 @@ interface PriceConfigurations {
      * priceConfiguration by id. Responses:
      * - 200: Successful response
      * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     *   `INVALID_COUNTRY_CODE`: Country code is not supported `INVALID_CURSOR`: Invalid cursor
+     *   `INVALID_ENUM_VALUE`: Invalid enum value `INVALID_OBJECT_SIZE`: Invalid object size
+     *   `INVALID_REQUEST_BODY`: Invalid request body `INVALID_RESOURCE_ID`: Invalid resource ID
+     *   `INVALID_STRING_LENGTH`: Invalid string length `INVALID_VALUE_TYPE`: Invalid value type
+     *   `MISSING_REQUIRED_PARAMETER`: Missing required parameter `VALUE_EMPTY`: Value is empty
+     *   `VALUE_IS_ABSENT`: Value is absent `VALUE_REGEX_MISMATCH`: Value does not match the
+     *   required format `VALUE_TOO_HIGH`: Value too high `VALUE_TOO_LOW`: Value too low
      * - 403: `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
      * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
@@ -60,12 +63,15 @@ interface PriceConfigurations {
      * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
      * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
-     * @param id Price configuration id
+     * @param id Price configuration identifier
+     * @param countryCode Market of requested subscription prices; required for subscription reads.
+     *   (optional)
      * @return [PriceConfigurationsSingleResourceDataDocument]
      */
     @GET("priceConfigurations/{id}")
     suspend fun priceConfigurationsIdGet(
-        @Path("id") id: kotlin.String
+        @Path("id") id: kotlin.String,
+        @Query("countryCode") countryCode: kotlin.String? = null,
     ): Response<PriceConfigurationsSingleResourceDataDocument>
 
     /**

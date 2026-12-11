@@ -248,8 +248,8 @@ interface Tracks {
      *   too high `VALUE_TOO_LOW`: Value too low
      * - 403: `GENERIC_REQUEST_ERROR`: Request not allowed `NOT_ACCEPTABLE`: The access type is
      *   incompatible with the track's moderation status `PAID_USAGE_NOT_ALLOWED_FOR_AI`: Paid usage
-     *   is not allowed for AI content `QUOTA_EXCEEDED`: Quota exceeded `UNAUTHORIZED`: Access
-     *   forbidden
+     *   is not allowed for AI content `PUBLISH_NOT_ALLOWED_FOR_AI`: AI-generated content cannot be
+     *   published `QUOTA_EXCEEDED`: Quota exceeded `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
      * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
      * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
@@ -945,6 +945,9 @@ interface Tracks {
      *
      * @param id Track id
      * @param include Include related resources. Available relationships: sourceFile (optional)
+     * @param replaceMedia Applies context-dependent replacements to media resource identifiers in
+     *   selected relationships without changing stored data. Paths are comma-separated and follow
+     *   &#x60;include&#x60; syntax. Example: sourceFile.track (optional)
      * @param shareCode Share code used as a bearer credential for the resource. (optional)
      * @return [TracksSourceFileSingleRelationshipDataDocument]
      */
@@ -953,6 +956,7 @@ interface Tracks {
         @Path("id") id: kotlin.String,
         @Query("include")
         include: @JvmSuppressWildcards kotlin.collections.List<kotlin.String>? = null,
+        @Query("replaceMedia") replaceMedia: kotlin.String? = null,
         @Query("shareCode") shareCode: kotlin.String? = null,
     ): Response<TracksSourceFileSingleRelationshipDataDocument>
 

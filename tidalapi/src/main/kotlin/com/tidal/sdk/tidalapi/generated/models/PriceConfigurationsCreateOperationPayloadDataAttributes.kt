@@ -27,13 +27,11 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 /**
- * @param currency Currency code (ISO 4217)
+ * @param currency
  * @param price Amount in the currency's major units
  */
 @Serializable
 data class PriceConfigurationsCreateOperationPayloadDataAttributes(
-
-    /* Currency code (ISO 4217) */
     @SerialName(value = "currency")
     val currency: PriceConfigurationsCreateOperationPayloadDataAttributes.Currency,
 
@@ -41,11 +39,7 @@ data class PriceConfigurationsCreateOperationPayloadDataAttributes(
     @SerialName(value = "price") val price: kotlin.String,
 ) {
 
-    /**
-     * Currency code (ISO 4217)
-     *
-     * Values: USD,unknown_default_open_api
-     */
+    /** Values: USD,unknown_default_open_api */
     @Serializable(with = CurrencySerializer::class)
     enum class Currency(val value: kotlin.String) {
         @SerialName(value = "USD") USD("USD"),

@@ -12,6 +12,7 @@ src/main/kotlin/com/tidal/sdk/tidalapi/generated/apis/ArtistStreamsStatistics.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/apis/Artists.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/apis/ArtworkLibraries.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/apis/Artworks.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/apis/CatalogSubscriptionProducts.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/apis/ClientCertificates.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/apis/Clients.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/apis/CollaborationInviteRedemptions.kt
@@ -24,6 +25,7 @@ src/main/kotlin/com/tidal/sdk/tidalapi/generated/apis/Downloads.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/apis/DspSharingLinks.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/apis/DynamicModules.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/apis/DynamicPages.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/apis/EditorialPromotions.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/apis/FolderItems.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/apis/Folders.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/apis/Genres.kt
@@ -422,6 +424,15 @@ src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/AtomicOperationsResponse
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/AtomicOperationsResponseAtomicResultsInnerOneOf1.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/Audio.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/AudioNormalizationData.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/CatalogSubscriptionProductsAttributes.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/CatalogSubscriptionProductsMultiResourceDataDocument.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/CatalogSubscriptionProductsPriceConfigurationsMultiRelationshipDataDocument.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/CatalogSubscriptionProductsPriceConfigurationsMultiRelationshipObject.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/CatalogSubscriptionProductsPriceConfigurationsReadMultiDataRelationship400ResponseBody.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/CatalogSubscriptionProductsPriceConfigurationsReadMultiDataRelationship400ResponseBodyErrorsInner.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/CatalogSubscriptionProductsReadByFilter400ResponseBody.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/CatalogSubscriptionProductsRelationships.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/CatalogSubscriptionProductsResourceObject.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/ChangeEventStreamsAttributes.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/ChangeEventStreamsResourceObject.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/ClientCertificatesAttributes.kt
@@ -609,6 +620,15 @@ src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/DynamicPagesSubjectResou
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/DynamicPagesSubjectResourceIdentifierMeta.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/DynamicPagesSubjectSingleRelationshipDataDocument.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/DynamicPagesSubjectSingleRelationshipObject.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/EditorialPromotionsAttributes.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/EditorialPromotionsCoverArtMultiRelationshipDataDocument.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/EditorialPromotionsCoverArtMultiRelationshipObject.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/EditorialPromotionsRelationships.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/EditorialPromotionsResourceObject.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/EditorialPromotionsSubjectResourceIdentifier.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/EditorialPromotionsSubjectResourceIdentifierMeta.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/EditorialPromotionsSubjectSingleRelationshipDataDocument.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/EditorialPromotionsSubjectSingleRelationshipObject.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/EffectiveRole.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/ErrorObject.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/ErrorObjectSource.kt
@@ -787,6 +807,7 @@ src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/OfflineTasksSingleResour
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/OfflineTasksUpdateOperationPayload.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/OfflineTasksUpdateOperationPayloadData.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/OfflineTasksUpdateOperationPayloadDataAttributes.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/OneTimePriceBilling.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/PlayQueuesAttributes.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/PlayQueuesChangeEventStreamSingleRelationshipDataDocument.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/PlayQueuesChangeEventStreamSingleRelationshipObject.kt
@@ -969,6 +990,7 @@ src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/PlaylistsUpdateOperation
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/PlaylistsUpdateOperationPayloadData.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/PlaylistsUpdateOperationPayloadDataAttributes.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/PlaylistsUpdateSingleResourceDataDocument.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/PriceBilling.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/PriceConfigurationsAttributes.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/PriceConfigurationsCreateOperationPayload.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/PriceConfigurationsCreateOperationPayloadData.kt
@@ -982,6 +1004,8 @@ src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/PriceConfigurationsCreat
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/PriceConfigurationsCreateResource403ResponseBodyErrorsInner.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/PriceConfigurationsCreateSingleResourceDataDocument.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/PriceConfigurationsMultiResourceDataDocument.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/PriceConfigurationsReadByFilter400ResponseBody.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/PriceConfigurationsReadById400ResponseBody.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/PriceConfigurationsResourceObject.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/PriceConfigurationsSingleResourceDataDocument.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/ProviderOwnersAttributes.kt
@@ -1038,6 +1062,7 @@ src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/ReactionsRelationships.k
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/ReactionsResourceObject.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/ReactionsSubjectSingleRelationshipDataDocument.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/ReactionsSubjectSingleRelationshipObject.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/RecurringPriceBilling.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/ReplacementOriginalIdentifier.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/ReplacementProvenance.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/ResourceGrantInvitationsAttributes.kt
@@ -1460,6 +1485,10 @@ src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/TrackSourceFilesReaction
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/TrackSourceFilesRelationships.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/TrackSourceFilesResourceObject.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/TrackSourceFilesSingleResourceDataDocument.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/TrackSourceFilesTrackResourceIdentifier.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/TrackSourceFilesTrackResourceIdentifierMeta.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/TrackSourceFilesTrackSingleRelationshipDataDocument.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/TrackSourceFilesTrackSingleRelationshipObject.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/TrackStatisticsAttributes.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/TrackStatisticsOwnersMultiRelationshipDataDocument.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/TrackStatisticsOwnersMultiRelationshipObject.kt
@@ -1771,6 +1800,8 @@ src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/UserFeedItemTrackSourceF
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/UserFeedItemsActorsMultiRelationshipDataDocument.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/UserFeedItemsActorsMultiRelationshipObject.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/UserFeedItemsAttributes.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/UserFeedItemsCommentSingleRelationshipDataDocument.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/UserFeedItemsCommentSingleRelationshipObject.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/UserFeedItemsMultiResourceDataDocument.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/UserFeedItemsMultiResourceDataDocumentMeta.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/UserFeedItemsRelationships.kt
@@ -1878,6 +1909,8 @@ src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/UserReportsCreateOperati
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/UserReportsCreateResource403ResponseBody.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/UserReportsCreateSingleResourceDataDocument.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/UserReportsResourceObject.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/UserRewindsAttributes.kt
+src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/UserRewindsResourceObject.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/UserSubscriptionPriceChangesAttributes.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/UserSubscriptionPriceChangesDecisionSingleRelationshipDataDocument.kt
 src/main/kotlin/com/tidal/sdk/tidalapi/generated/models/UserSubscriptionPriceChangesDecisionSingleRelationshipObject.kt

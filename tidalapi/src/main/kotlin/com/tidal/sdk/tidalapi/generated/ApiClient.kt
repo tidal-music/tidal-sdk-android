@@ -14,6 +14,7 @@ import com.tidal.sdk.tidalapi.generated.apis.ArtistStreamsStatistics
 import com.tidal.sdk.tidalapi.generated.apis.Artists
 import com.tidal.sdk.tidalapi.generated.apis.ArtworkLibraries
 import com.tidal.sdk.tidalapi.generated.apis.Artworks
+import com.tidal.sdk.tidalapi.generated.apis.CatalogSubscriptionProducts
 import com.tidal.sdk.tidalapi.generated.apis.ClientCertificates
 import com.tidal.sdk.tidalapi.generated.apis.Clients
 import com.tidal.sdk.tidalapi.generated.apis.CollaborationInviteRedemptions
@@ -26,6 +27,7 @@ import com.tidal.sdk.tidalapi.generated.apis.Downloads
 import com.tidal.sdk.tidalapi.generated.apis.DspSharingLinks
 import com.tidal.sdk.tidalapi.generated.apis.DynamicModules
 import com.tidal.sdk.tidalapi.generated.apis.DynamicPages
+import com.tidal.sdk.tidalapi.generated.apis.EditorialPromotions
 import com.tidal.sdk.tidalapi.generated.apis.FolderItems
 import com.tidal.sdk.tidalapi.generated.apis.Folders
 import com.tidal.sdk.tidalapi.generated.apis.Genres
@@ -181,6 +183,14 @@ class TidalApiClient(
     }
 
     /**
+     * Returns an instance of the [CatalogSubscriptionProducts] which can be used to make API calls
+     * to the
+     */
+    fun createCatalogSubscriptionProducts(): CatalogSubscriptionProducts {
+        return retrofit.create(CatalogSubscriptionProducts::class.java)
+    }
+
+    /**
      * Returns an instance of the [ClientCertificates] which can be used to make API calls to the
      */
     fun createClientCertificates(): ClientCertificates {
@@ -245,6 +255,13 @@ class TidalApiClient(
     /** Returns an instance of the [DynamicPages] which can be used to make API calls to the */
     fun createDynamicPages(): DynamicPages {
         return retrofit.create(DynamicPages::class.java)
+    }
+
+    /**
+     * Returns an instance of the [EditorialPromotions] which can be used to make API calls to the
+     */
+    fun createEditorialPromotions(): EditorialPromotions {
+        return retrofit.create(EditorialPromotions::class.java)
     }
 
     /** Returns an instance of the [FolderItems] which can be used to make API calls to the */

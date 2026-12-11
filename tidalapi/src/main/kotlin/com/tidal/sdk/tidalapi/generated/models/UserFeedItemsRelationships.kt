@@ -24,10 +24,13 @@ import kotlinx.serialization.Serializable
 
 /**
  * @param actors
+ * @param comment
  * @param subject
  */
 @Serializable
 data class UserFeedItemsRelationships(
     @SerialName(value = "actors") val actors: UserFeedItemsActorsMultiRelationshipObject? = null,
+    @SerialName(value = "comment")
+    val comment: UserFeedItemsCommentSingleRelationshipObject? = null,
     @SerialName(value = "subject") val subject: UserFeedItemsSubjectSingleRelationshipObject? = null,
 ) {}

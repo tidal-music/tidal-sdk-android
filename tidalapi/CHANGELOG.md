@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-11
+### Changed
+- Updated generated code using api spec version 2026.12.10.1
+- **Breaking:** The api spec has breaking changes; see the API change analysis in the pull request
+
 ## [0.8.1] - 2026-12-09
 ### Added
 - Optional `okHttpClientCustomizer` argument on `RetrofitProvider`, letting apps customize the generated API clients' OkHttp client (e.g. preferred TLS settings); the existing constructors are preserved

@@ -19,50 +19,27 @@
 
 package com.tidal.sdk.tidalapi.generated.models
 
-import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.builtins.serializer
-import kotlinx.serialization.encoding.Decoder
-import kotlinx.serialization.encoding.Encoder
 
 /**
- * @param currency Currency code (ISO 4217)
+ * @param billing
+ * @param countryCode Market the price applies to; WW for a price that applies in every market
+ * @param currency
  * @param price Amount in the currency's major units
+ * @param taxIncluded Whether the price includes the market's consumption tax
  */
 @Serializable
 data class PriceConfigurationsAttributes(
+    @SerialName(value = "billing") val billing: PriceBilling,
 
-    /* Currency code (ISO 4217) */
-    @SerialName(value = "currency") val currency: PriceConfigurationsAttributes.Currency,
+    /* Market the price applies to; WW for a price that applies in every market */
+    @SerialName(value = "countryCode") val countryCode: kotlin.String,
+    @SerialName(value = "currency") val currency: kotlin.String,
 
     /* Amount in the currency's major units */
     @SerialName(value = "price") val price: kotlin.String,
-) {
 
-    /**
-     * Currency code (ISO 4217)
-     *
-     * Values: USD,unknown_default_open_api
-     */
-    @Serializable(with = CurrencySerializer::class)
-    enum class Currency(val value: kotlin.String) {
-        @SerialName(value = "USD") USD("USD"),
-        @SerialName(value = "unknown_default_open_api")
-        unknown_default_open_api("unknown_default_open_api"),
-    }
-
-    internal object CurrencySerializer : KSerializer<Currency> {
-        override val descriptor = kotlin.String.serializer().descriptor
-
-        override fun deserialize(decoder: Decoder): Currency {
-            val value = decoder.decodeSerializableValue(kotlin.String.serializer())
-            return Currency.entries.firstOrNull { it.value == value }
-                ?: Currency.unknown_default_open_api
-        }
-
-        override fun serialize(encoder: Encoder, value: Currency) {
-            encoder.encodeSerializableValue(kotlin.String.serializer(), value.value)
-        }
-    }
-}
+    /* Whether the price includes the market's consumption tax */
+    @SerialName(value = "taxIncluded") val taxIncluded: kotlin.Boolean,
+) {}

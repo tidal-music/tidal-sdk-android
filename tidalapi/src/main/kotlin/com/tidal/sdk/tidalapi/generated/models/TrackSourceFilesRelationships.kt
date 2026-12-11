@@ -26,6 +26,7 @@ import kotlinx.serialization.Serializable
  * @param commentSummary
  * @param owners
  * @param reactionSummary
+ * @param track
  */
 @Serializable
 data class TrackSourceFilesRelationships(
@@ -34,4 +35,5 @@ data class TrackSourceFilesRelationships(
     @SerialName(value = "owners") val owners: TrackSourceFilesOwnersMultiRelationshipObject? = null,
     @SerialName(value = "reactionSummary")
     val reactionSummary: TrackSourceFilesReactionSummarySingleRelationshipObject? = null,
+    @SerialName(value = "track") val track: TrackSourceFilesTrackSingleRelationshipObject? = null,
 ) {}
