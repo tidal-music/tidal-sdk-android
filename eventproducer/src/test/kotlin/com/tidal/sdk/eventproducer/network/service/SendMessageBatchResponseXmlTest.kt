@@ -9,7 +9,8 @@ import org.junit.jupiter.api.Test
 
 /**
  * Tests to ensure XML parsing behavior is identical to the original TikXML implementation. These
- * tests verify that we can correctly parse AWS SQS SendMessageBatch responses.
+ * tests verify that we can correctly parse AWS SQS SendMessageBatch responses. Fixtures carry the
+ * SQS default namespace, as real responses from the event collector do.
  */
 class SendMessageBatchResponseXmlTest {
 
@@ -24,7 +25,7 @@ class SendMessageBatchResponseXmlTest {
         // Given - typical successful AWS SQS response
         val xmlResponse =
             """
-            <SendMessageBatchResponse>
+            <SendMessageBatchResponse xmlns="http://queue.amazonaws.com/doc/2012-11-05/">
                 <SendMessageBatchResult>
                     <SendMessageBatchResultEntry>
                         <Id>message_1</Id>
@@ -60,7 +61,7 @@ class SendMessageBatchResponseXmlTest {
         // Given - AWS SQS response with no successful entries (all failed)
         val xmlResponse =
             """
-            <SendMessageBatchResponse>
+            <SendMessageBatchResponse xmlns="http://queue.amazonaws.com/doc/2012-11-05/">
                 <SendMessageBatchResult>
                 </SendMessageBatchResult>
                 <ResponseMetadata>
@@ -84,7 +85,7 @@ class SendMessageBatchResponseXmlTest {
         // Given - minimal valid response
         val xmlResponse =
             """
-            <SendMessageBatchResponse>
+            <SendMessageBatchResponse xmlns="http://queue.amazonaws.com/doc/2012-11-05/">
                 <SendMessageBatchResult>
                     <SendMessageBatchResultEntry>
                         <Id>single_message</Id>
@@ -109,7 +110,7 @@ class SendMessageBatchResponseXmlTest {
         // Given - response with additional unknown elements
         val xmlResponse =
             """
-            <SendMessageBatchResponse>
+            <SendMessageBatchResponse xmlns="http://queue.amazonaws.com/doc/2012-11-05/">
                 <SendMessageBatchResult>
                     <SendMessageBatchResultEntry>
                         <Id>message_1</Id>
@@ -167,12 +168,34 @@ class SendMessageBatchResponseXmlTest {
         val xmlOutput = xml.encodeToString(SendMessageBatchResponse.serializer(), response)
 
         // Then - verify it contains the expected SQS structure
-        assertThat(xmlOutput).contains("<SendMessageBatchResponse>")
+        assertThat(xmlOutput)
+            .contains(
+                "<SendMessageBatchResponse xmlns=\"http://queue.amazonaws.com/doc/2012-11-05/\">"
+            )
         assertThat(xmlOutput).contains("<SendMessageBatchResult>")
         assertThat(xmlOutput).contains("<SendMessageBatchResultEntry>")
         assertThat(xmlOutput).contains("<Id>test_message_1</Id>")
         assertThat(xmlOutput).contains("</SendMessageBatchResultEntry>")
         assertThat(xmlOutput).contains("</SendMessageBatchResult>")
         assertThat(xmlOutput).contains("</SendMessageBatchResponse>")
+    }
+
+    @Test
+    fun `should not drop entries when the response uses the SQS default namespace`() {
+        // Given - the exact shape the event collector returns, on one line with an XML declaration
+        val xmlResponse =
+            "<?xml version=\"1.0\"?><SendMessageBatchResponse xmlns=\"$SQS_NAMESPACE\">" +
+                "<SendMessageBatchResult><SendMessageBatchResultEntry><Id>message_1</Id>" +
+                "<MessageId>x</MessageId><MD5OfMessageBody>y</MD5OfMessageBody>" +
+                "</SendMessageBatchResultEntry></SendMessageBatchResult>" +
+                "<ResponseMetadata><RequestId>r</RequestId></ResponseMetadata>" +
+                "</SendMessageBatchResponse>"
+
+        // When
+        val response = xml.decodeFromString(SendMessageBatchResponse.serializer(), xmlResponse)
+
+        // Then - the sent ids come back, so the scheduler deletes the sent events
+        assertThat(response.result.successfullySentEntries?.map { it.id })
+            .isEqualTo(listOf("message_1"))
     }
 }
