@@ -7,8 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.81] - 2026-12-14
+
 ### Security
 - Pin guava to 33.7.2-android, overriding the 33.3.1-android that media3 1.5.0 pulls in, to fix CVE-2026-102554.
+- Update kotlin-stdlib to 2.5.0 to fix CVE-2026-135284 and CVE-2026-135282.
+- Update kotlinx-serialization to 1.13.0 to fix CVE-2026-135271.
+
+### Changed
+- Built with Kotlin 2.5.0, so apps need Kotlin 2.4.0 or newer to compile against the player. No player API or behavior changes.
 
 ## [0.0.80] - 2026-12-10
 
