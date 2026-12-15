@@ -28,18 +28,14 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
     }
+}
 
-    kotlinOptions {
-        freeCompilerArgs +=
-            listOf(
-                "-opt-in=androidx.compose.material3.ExperimentalMaterial3Api",
-                "-opt-in=androidx.compose.foundation.layout.ExperimentalLayoutApi",
-            )
-    }
-
-    lint {
-        // Disable due to Kotlin metadata version incompatibility with Kotlin 2.2.21
-        disable.add("FlowOperatorInvokedInComposition")
+kotlin {
+    compilerOptions {
+        optIn.addAll(
+            "androidx.compose.material3.ExperimentalMaterial3Api",
+            "androidx.compose.foundation.layout.ExperimentalLayoutApi",
+        )
     }
 }
 
