@@ -6,11 +6,11 @@ coroutines = "1.10.2"
 compose-libs = "1.6.5"
 compose-navigation = "2.7.7"
 core-ktx = "1.12.0"
-dagger = "2.56.2"
 dokka = "1.9.20"
 junit5 = "5.10.2"
 kotlin = "2.5.0"
 kotlin-logging = "6.0.3"
+metro = "1.6.1"
 mockito = "5.8.0"
 mockito-kotlin = "5.2.1"
 moshi = "1.15.1"
@@ -48,8 +48,6 @@ kotlinxCoroutinesCore = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-cor
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
 
 # Dependency injection
-dagger = { module = "com.google.dagger:dagger", version.ref = "dagger" }
-dagger-compiler = { module = "com.google.dagger:dagger-compiler", version.ref = "dagger" }
 
 dokka-android = { module = "org.jetbrains.dokka:android-documentation-plugin", version.ref = "dokka" }
 gson = "com.google.code.gson:gson:2.9.0"
@@ -131,6 +129,7 @@ gradle-maven-publish = { id = "com.vanniktech.maven.publish", version = "0.28.0"
 kotlin-dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
 kotlin-plugin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+metro = { id = "dev.zacsweers.metro", version.ref = "metro" }
 tidal-android-application = { id = "com.tidal-sdk.android.application" }
 tidal-android-library = { id = "com.tidal-sdk.android.library" }
 tidal-kotlin-jvm = { id = "com.tidal-sdk.kotlin.jvm" }

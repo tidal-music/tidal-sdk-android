@@ -37,112 +37,112 @@ import com.tidal.sdk.player.playbackengine.util.SynchronousSurfaceHolder
 import com.tidal.sdk.player.playbackengine.volume.LoudnessNormalizer
 import com.tidal.sdk.player.playbackengine.volume.VolumeHelper
 import com.tidal.sdk.player.streamingprivileges.StreamingPrivileges
-import dagger.Module
-import dagger.Provides
-import dagger.Reusable
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Named
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 import java.io.File
-import javax.inject.Named
-import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableSharedFlow
 
-@Module
+@BindingContainer
 internal object ExoPlayerPlaybackEngineModule {
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun looper(): Looper =
         HandlerThread("ExoPlayerPlaybackEngineThread").let {
             it.start()
             it.looper
         }
 
-    @Provides @Singleton fun handler(looper: Looper) = Handler(looper)
+    @Provides @SingleIn(AppScope::class) fun handler(looper: Looper): Handler = Handler(looper)
 
     @Provides
-    @Reusable
-    fun audioManager(context: Context) =
+    fun audioManager(context: Context): AudioManager =
         context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
 
     @Provides
-    @Reusable
     @Named("outputDeviceHandler")
-    fun outputDeviceHandler(looper: Looper) = Handler(looper)
+    fun outputDeviceHandler(looper: Looper): Handler = Handler(looper)
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun outputDeviceManager(
         audioManager: AudioManager,
         @Named("outputDeviceHandler") handler: Handler,
-    ) = OutputDeviceManager(audioManager, handler)
+    ): OutputDeviceManager = OutputDeviceManager(audioManager, handler)
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     @Named("internalHandler")
-    fun internalHandler(looper: Looper) = Handler(looper)
+    fun internalHandler(looper: Looper): Handler = Handler(looper)
 
-    @Provides @Reusable fun playbackContextFactory() = PlaybackContextFactory()
+    @Provides fun playbackContextFactory(): PlaybackContextFactory = PlaybackContextFactory()
 
     @Provides
-    @Reusable
-    fun networkTransportHelper(connectivityManager: ConnectivityManager) =
+    fun networkTransportHelper(connectivityManager: ConnectivityManager): NetworkTransportHelper =
         NetworkTransportHelper(connectivityManager)
 
     @Provides
-    @Singleton
-    fun audioQualityRepository(networkTransportHelper: NetworkTransportHelper) =
-        AudioQualityRepository(networkTransportHelper)
+    @SingleIn(AppScope::class)
+    fun audioQualityRepository(
+        networkTransportHelper: NetworkTransportHelper
+    ): AudioQualityRepository = AudioQualityRepository(networkTransportHelper)
 
-    @Provides @Reusable fun loudnessNormalizer() = LoudnessNormalizer()
-
-    @Provides
-    @Singleton
-    fun volumeHelper(loudnessNormalizer: LoudnessNormalizer) = VolumeHelper(loudnessNormalizer)
-
-    @Provides @Reusable fun errorCodeFactory() = ErrorCodeFactory()
+    @Provides fun loudnessNormalizer(): LoudnessNormalizer = LoudnessNormalizer()
 
     @Provides
-    @Reusable
-    fun errorHandler(errorCodeFactory: ErrorCodeFactory) = ErrorHandler(errorCodeFactory)
+    @SingleIn(AppScope::class)
+    fun volumeHelper(loudnessNormalizer: LoudnessNormalizer): VolumeHelper =
+        VolumeHelper(loudnessNormalizer)
 
-    @Provides @Reusable fun hlsTagsParser() = HlsTagsParser()
-
-    @Provides @Reusable fun dateParser() = DateParser()
+    @Provides fun errorCodeFactory(): ErrorCodeFactory = ErrorCodeFactory()
 
     @Provides
-    @Reusable
+    fun errorHandler(errorCodeFactory: ErrorCodeFactory): ErrorHandler =
+        ErrorHandler(errorCodeFactory)
+
+    @Provides fun hlsTagsParser(): HlsTagsParser = HlsTagsParser()
+
+    @Provides fun dateParser(): DateParser = DateParser()
+
+    @Provides
     @Named("djSessionHandler")
-    fun djSessionHandler(looper: Looper) = Handler(looper)
+    fun djSessionHandler(looper: Looper): Handler = Handler(looper)
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun djSessionManager(
         hlsTagsParser: HlsTagsParser,
         dateParser: DateParser,
         @Named("djSessionHandler") handler: Handler,
-    ) = DjSessionManager(hlsTagsParser, dateParser, handler)
+    ): DjSessionManager = DjSessionManager(hlsTagsParser, dateParser, handler)
 
-    @Provides @Reusable fun exoMediaDrmProvider() = FrameworkMediaDrm.DEFAULT_PROVIDER
+    @Provides fun exoMediaDrmProvider(): ExoMediaDrm.Provider = FrameworkMediaDrm.DEFAULT_PROVIDER
 
     @Provides
-    @Reusable
-    fun versionedCdmCalculator(exoMediaDrmProvider: ExoMediaDrm.Provider) =
+    fun versionedCdmCalculator(exoMediaDrmProvider: ExoMediaDrm.Provider): VersionedCdm.Calculator =
         VersionedCdm.Calculator(exoMediaDrmProvider)
 
     @Provides
-    @Reusable
-    fun undeterminedPlaybackSessionResolver(versionedCdmCalculator: VersionedCdm.Calculator) =
+    fun undeterminedPlaybackSessionResolver(
+        versionedCdmCalculator: VersionedCdm.Calculator
+    ): UndeterminedPlaybackSessionResolver =
         UndeterminedPlaybackSessionResolver(versionedCdmCalculator)
 
-    @Provides @Singleton fun audioModeRepository() = AudioModeRepository()
+    @Provides
+    @SingleIn(AppScope::class)
+    fun audioModeRepository(): AudioModeRepository = AudioModeRepository()
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun provideDatabaseProvider(context: Context): DatabaseProvider =
         StandaloneDatabaseProvider(context)
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun cache(
         appSpecificCacheDir: File,
         databaseProvider: DatabaseProvider,
@@ -159,7 +159,7 @@ internal object ExoPlayerPlaybackEngineModule {
     }
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun exoPlayerPlaybackEngine(
         coroutineScope: CoroutineScope,
         extendedExoPlayerFactory: ExtendedExoPlayerFactory,
@@ -179,7 +179,7 @@ internal object ExoPlayerPlaybackEngineModule {
         outputDeviceManager: OutputDeviceManager,
         playerCache: PlayerCache,
         @Named("enableCrossfade") enableCrossfade: Boolean,
-    ) =
+    ): ExoPlayerPlaybackEngine =
         ExoPlayerPlaybackEngine(
             coroutineScope,
             extendedExoPlayerFactory,
@@ -202,7 +202,6 @@ internal object ExoPlayerPlaybackEngineModule {
         )
 
     @Provides
-    @Reusable
     fun singleThreadExoPlayerPlaybackEngine(
         handler: Handler,
         delegate: ExoPlayerPlaybackEngine,

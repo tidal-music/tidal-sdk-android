@@ -3,9 +3,9 @@ package com.tidal.sdk.player.playbackengine.util
 import android.os.Handler
 import android.os.Looper
 import android.view.SurfaceHolder
-import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
-import dagger.assisted.AssistedInject
+import dev.zacsweers.metro.Assisted
+import dev.zacsweers.metro.AssistedFactory
+import dev.zacsweers.metro.AssistedInject
 import java.util.concurrent.locks.ReentrantLock
 import kotlin.concurrent.withLock
 

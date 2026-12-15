@@ -2,9 +2,9 @@ package com.tidal.sdk.auth
 
 import android.content.Context
 import com.tidal.sdk.auth.di.AuthComponent
-import com.tidal.sdk.auth.di.DaggerAuthComponent
 import com.tidal.sdk.auth.model.AuthConfig
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.createGraphFactory
 import okhttp3.OkHttpClient
 
 /**
@@ -40,21 +40,18 @@ class TidalAuth private constructor() {
         fun getInstance(
             config: AuthConfig,
             context: Context,
-            authComponent: AuthComponent? = null,
             okHttpClientCustomizer: (OkHttpClient.Builder) -> Unit = {},
         ): TidalAuth {
             return instance
                 ?: synchronized(this) {
                     TidalAuth().also {
-                        val component =
-                            authComponent
-                                ?: DaggerAuthComponent.factory()
-                                    .create(
-                                        context = context,
-                                        config = config,
-                                        okHttpClientCustomizer = okHttpClientCustomizer,
-                                    )
-                        component.inject(it)
+                        createGraphFactory<AuthComponent.Factory>()
+                            .create(
+                                context = context,
+                                config = config,
+                                okHttpClientCustomizer = okHttpClientCustomizer,
+                            )
+                            .inject(it)
                         instance = it
                     }
                 }

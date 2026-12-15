@@ -9,32 +9,34 @@ import com.tidal.sdk.player.commonandroid.TrueTimeWrapper
 import com.tidal.sdk.player.events.ClientSupplier
 import com.tidal.sdk.player.events.EventReporter
 import com.tidal.sdk.player.events.UserSupplier
-import dagger.BindsInstance
-import dagger.Component
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.DependencyGraph
+import dev.zacsweers.metro.Provides
 import kotlinx.coroutines.CoroutineScope
 import okhttp3.OkHttpClient
 
-@Component(modules = [DefaultEventReporterModule::class, EventFactoryModule::class])
-@Singleton
+@DependencyGraph(
+    AppScope::class,
+    bindingContainers = [DefaultEventReporterModule::class, EventFactoryModule::class],
+)
 interface DefaultEventReporterComponent {
 
     val eventReporter: EventReporter
 
-    @Component.Factory
+    @DependencyGraph.Factory
     interface Factory {
         @Suppress("LongParameterList")
         fun create(
-            @BindsInstance context: Context,
-            @BindsInstance connectivityManager: ConnectivityManager,
-            @BindsInstance userSupplier: UserSupplier,
-            @BindsInstance clientSupplier: ClientSupplier,
-            @BindsInstance okHttpClient: OkHttpClient,
-            @BindsInstance gson: Gson,
-            @BindsInstance uuidWrapper: UUIDWrapper,
-            @BindsInstance trueTimeWrapper: TrueTimeWrapper,
-            @BindsInstance eventSender: EventSender,
-            @BindsInstance coroutineScope: CoroutineScope,
+            @Provides context: Context,
+            @Provides connectivityManager: ConnectivityManager,
+            @Provides userSupplier: UserSupplier,
+            @Provides clientSupplier: ClientSupplier,
+            @Provides okHttpClient: OkHttpClient,
+            @Provides gson: Gson,
+            @Provides uuidWrapper: UUIDWrapper,
+            @Provides trueTimeWrapper: TrueTimeWrapper,
+            @Provides eventSender: EventSender,
+            @Provides coroutineScope: CoroutineScope,
         ): DefaultEventReporterComponent
     }
 }

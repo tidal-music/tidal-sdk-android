@@ -6,25 +6,25 @@ import com.tidal.sdk.player.events.DefaultEventReporter
 import com.tidal.sdk.player.events.EventReporter
 import com.tidal.sdk.player.events.converter.EventFactory
 import com.tidal.sdk.player.events.model.Event
-import dagger.Module
-import dagger.Provides
-import dagger.Reusable
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
+import kotlin.reflect.KClass
 import kotlinx.coroutines.CoroutineScope
 
-@Module
+@BindingContainer
 internal object DefaultEventReporterModule {
 
     @Provides
-    @Reusable
     fun eventReporter(
-        eventFactories:
-            Map<
-                Class<out Event.Payload>,
-                @JvmSuppressWildcards
-                EventFactory<out Event.Payload>,
-            >, // ktlint-disable max-line-length parameter-wrapping
+        eventFactories: Map<KClass<out Event.Payload>, EventFactory<out Event.Payload>>,
         eventSender: EventSender,
         gson: Gson,
         coroutineScope: CoroutineScope,
-    ): EventReporter = DefaultEventReporter(eventFactories, eventSender, gson, coroutineScope)
+    ): EventReporter =
+        DefaultEventReporter(
+            eventFactories.mapKeys { it.key.java },
+            eventSender,
+            gson,
+            coroutineScope,
+        )
 }

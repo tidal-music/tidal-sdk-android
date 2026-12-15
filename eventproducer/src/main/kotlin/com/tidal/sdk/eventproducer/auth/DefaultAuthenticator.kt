@@ -1,8 +1,9 @@
 package com.tidal.sdk.eventproducer.auth
 
 import com.tidal.sdk.auth.CredentialsProvider
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.runBlocking
 import okhttp3.Authenticator
 import okhttp3.Request
@@ -21,7 +22,7 @@ import okhttp3.Route
  * @param[authProvider] An [AuthProvider] that provides the access token used in the Authorization
  *   header of the request.
  */
-@Singleton
+@SingleIn(AppScope::class)
 internal class DefaultAuthenticator
 @Inject
 constructor(private val credentialsProvider: CredentialsProvider) : Authenticator {

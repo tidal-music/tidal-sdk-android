@@ -7,9 +7,9 @@ import com.tidal.sdk.player.common.model.MediaStorage
 import com.tidal.sdk.player.common.model.ProductType
 import com.tidal.sdk.player.common.model.StreamType
 import com.tidal.sdk.player.common.model.VideoQuality
-import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
-import dagger.assisted.AssistedInject
+import dev.zacsweers.metro.Assisted
+import dev.zacsweers.metro.AssistedFactory
+import dev.zacsweers.metro.AssistedInject
 import java.util.UUID
 
 @Keep

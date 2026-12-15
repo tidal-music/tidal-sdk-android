@@ -8,8 +8,8 @@ import com.tidal.sdk.player.common.UUIDWrapper
 import com.tidal.sdk.player.commonandroid.TrueTimeWrapper
 import com.tidal.sdk.player.events.ClientSupplier
 import com.tidal.sdk.player.events.UserSupplier
-import com.tidal.sdk.player.events.di.DaggerDefaultEventReporterComponent
 import com.tidal.sdk.player.events.di.DefaultEventReporterComponent
+import dev.zacsweers.metro.createGraphFactory
 import kotlinx.coroutines.CoroutineScope
 import okhttp3.OkHttpClient
 
@@ -28,7 +28,7 @@ class PlayLogTestDefaultEventReporterComponentFactory(
         eventSender: EventSender,
         coroutineScope: CoroutineScope,
     ) =
-        DaggerDefaultEventReporterComponent.factory()
+        createGraphFactory<DefaultEventReporterComponent.Factory>()
             .create(
                 context,
                 connectivityManager,

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Replace Dagger with Metro for internal dependency injection. The player modules no longer depend on Dagger, `javax.inject` or `jakarta.inject`, and now depend on the Metro runtime. No player API or behavior changes.
+
+### Removed
+- `StreamingPrivilegesComponent` and `ExoPlayerPlaybackEngineComponent` are now internal, and the generated `Dagger*Component` classes are gone. They were never meant for apps.
+
 ## [0.0.81] - 2026-12-14
 
 ### Security

@@ -3,9 +3,9 @@ package com.tidal.sdk.player.streamingprivileges
 import android.os.Handler
 import com.tidal.sdk.player.streamingprivileges.connection.ConnectRunnable
 import com.tidal.sdk.player.streamingprivileges.connection.DisconnectRunnable
-import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
-import dagger.assisted.AssistedInject
+import dev.zacsweers.metro.Assisted
+import dev.zacsweers.metro.AssistedFactory
+import dev.zacsweers.metro.AssistedInject
 
 internal class SetKeepAliveRunnable
 @AssistedInject

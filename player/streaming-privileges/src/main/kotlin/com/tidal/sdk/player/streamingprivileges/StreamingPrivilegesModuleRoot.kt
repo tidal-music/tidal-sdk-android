@@ -3,7 +3,8 @@ package com.tidal.sdk.player.streamingprivileges
 import android.net.ConnectivityManager
 import com.google.gson.Gson
 import com.tidal.sdk.player.commonandroid.TrueTimeWrapper
-import com.tidal.sdk.player.streamingprivileges.di.DaggerStreamingPrivilegesComponent
+import com.tidal.sdk.player.streamingprivileges.di.StreamingPrivilegesComponent
+import dev.zacsweers.metro.createGraphFactory
 import okhttp3.OkHttpClient
 
 class StreamingPrivilegesModuleRoot(
@@ -21,6 +22,8 @@ class StreamingPrivilegesModuleRoot(
 
     companion object {
 
-        private var componentFactoryF = { DaggerStreamingPrivilegesComponent.factory() }
+        private var componentFactoryF = {
+            createGraphFactory<StreamingPrivilegesComponent.Factory>()
+        }
     }
 }

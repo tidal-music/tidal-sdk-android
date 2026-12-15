@@ -7,7 +7,7 @@ import com.tidal.sdk.player.common.Common
 import com.tidal.sdk.player.common.Configuration
 import com.tidal.sdk.player.common.ConfigurationListener
 import com.tidal.sdk.player.common.model.MediaProduct
-import com.tidal.sdk.player.di.DaggerPlayerComponent
+import com.tidal.sdk.player.di.PlayerComponent
 import com.tidal.sdk.player.offlineplay.OfflinePlayProvider
 import com.tidal.sdk.player.playbackengine.model.AssetTimeoutConfig
 import com.tidal.sdk.player.playbackengine.model.BufferConfiguration
@@ -15,6 +15,7 @@ import com.tidal.sdk.player.playbackengine.playbackprivilege.PlaybackPrivilege
 import com.tidal.sdk.player.playbackengine.playbackprivilege.PlaybackPrivilegeProvider
 import com.tidal.sdk.player.playbackengine.player.CacheProvider
 import com.tidal.sdk.player.streamingapi.StreamingApiTimeoutConfig
+import dev.zacsweers.metro.createGraphFactory
 import okhttp3.OkHttpClient
 
 /**
@@ -76,7 +77,7 @@ class Player(
     enableCrossfade: Boolean = false,
 ) : ConfigurationListener {
     private val playerComponent =
-        DaggerPlayerComponent.factory()
+        createGraphFactory<PlayerComponent.Factory>()
             .create(
                 application,
                 credentialsProvider,

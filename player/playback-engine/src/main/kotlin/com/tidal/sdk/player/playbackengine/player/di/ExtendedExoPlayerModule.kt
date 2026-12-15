@@ -23,26 +23,22 @@ import com.tidal.sdk.player.playbackengine.player.ExtendedExoPlayer
 import com.tidal.sdk.player.playbackengine.player.ExtendedExoPlayerState
 import com.tidal.sdk.player.playbackengine.player.ExtendedExoPlayerStateUpdateRunnable
 import com.tidal.sdk.player.playbackengine.player.trackselection.TidalTrackSelectionFactory
-import dagger.Module
-import dagger.Provides
-import dagger.Reusable
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
 import kotlin.time.DurationUnit
 
-@Module
+@BindingContainer
 internal object ExtendedExoPlayerModule {
 
     @Provides
-    @Reusable
     fun bandwidthMeter(context: Context): BandwidthMeter =
         DefaultBandwidthMeter.Builder(context).setResetOnNetworkTypeChange(true).build()
 
     @Provides
-    @Reusable
     fun trackSelectionFactory(): ExoTrackSelection.Factory =
         TidalTrackSelectionFactory(AdaptiveTrackSelection.Factory())
 
     @Provides
-    @Reusable
     fun trackSelector(
         context: Context,
         trackSelectionFactory: ExoTrackSelection.Factory,
@@ -76,11 +72,12 @@ internal object ExtendedExoPlayerModule {
                 .build()
         }
 
-    @Provides @ExtendedExoPlayerComponent.Scoped fun priorityTaskManager() = PriorityTaskManager()
+    @Provides
+    @ExtendedExoPlayerComponent.Scoped
+    fun priorityTaskManager(): PriorityTaskManager = PriorityTaskManager()
 
     @Provides
-    @Reusable
-    fun audioAttributes() =
+    fun audioAttributes(): AudioAttributes =
         AudioAttributes.Builder()
             .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
             .setUsage(C.USAGE_MEDIA)
@@ -97,7 +94,7 @@ internal object ExtendedExoPlayerModule {
         looper: Looper,
         priorityTaskManager: PriorityTaskManager,
         audioAttributes: AudioAttributes,
-    ) =
+    ): ExoPlayer =
         ExoPlayer.Builder(context, renderersFactory)
             .setTrackSelector(trackSelector)
             .setLoadControl(loadControl)
@@ -111,7 +108,7 @@ internal object ExtendedExoPlayerModule {
 
     @Provides
     @ExtendedExoPlayerComponent.Scoped
-    fun extendedExoPlayerState() = ExtendedExoPlayerState()
+    fun extendedExoPlayerState(): ExtendedExoPlayerState = ExtendedExoPlayerState()
 
     @Provides
     @ExtendedExoPlayerComponent.Scoped
@@ -121,7 +118,7 @@ internal object ExtendedExoPlayerModule {
         mediaSourcerer: MediaSourcerer,
         extendedExoPlayerState: ExtendedExoPlayerState,
         stateUpdateRunnable: ExtendedExoPlayerStateUpdateRunnable,
-    ) =
+    ): ExtendedExoPlayer =
         ExtendedExoPlayer(
             exoPlayer,
             loadControl,
@@ -136,5 +133,6 @@ internal object ExtendedExoPlayerModule {
         extendedExoPlayerState: ExtendedExoPlayerState,
         exoPlayer: ExoPlayer,
         handler: Handler,
-    ) = ExtendedExoPlayerStateUpdateRunnable(extendedExoPlayerState, exoPlayer, handler)
+    ): ExtendedExoPlayerStateUpdateRunnable =
+        ExtendedExoPlayerStateUpdateRunnable(extendedExoPlayerState, exoPlayer, handler)
 }

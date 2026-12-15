@@ -4,9 +4,9 @@ import androidx.annotation.Keep
 import androidx.annotation.Px
 import com.tidal.sdk.player.common.model.Extras
 import com.tidal.sdk.player.common.model.ProductType
-import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
-import dagger.assisted.AssistedInject
+import dev.zacsweers.metro.Assisted
+import dev.zacsweers.metro.AssistedFactory
+import dev.zacsweers.metro.AssistedInject
 import java.util.UUID
 
 @Keep
@@ -38,20 +38,20 @@ constructor(
     data class DecoratedPayload
     @AssistedInject
     constructor(
-        @Assisted("streamingSessionId") override val streamingSessionId: String,
+        @Assisted override val streamingSessionId: String,
         @Assisted private val timestamp: Long,
-        @Assisted("isOfflineModeStart") private val isOfflineModeStart: Boolean,
+        @Assisted private val isOfflineModeStart: Boolean,
         @Assisted private val startReason: StartReason,
-        @Assisted("hardwarePlatform") private val hardwarePlatform: String,
-        @Assisted("operatingSystem") private val operatingSystem: String,
-        @Assisted("operatingSystemVersion") private val operatingSystemVersion: String,
-        @Assisted("screenWidth") @Px private val screenWidth: Int,
-        @Assisted("screenHeight") @Px private val screenHeight: Int,
+        @Assisted private val hardwarePlatform: String,
+        @Assisted private val operatingSystem: String,
+        @Assisted private val operatingSystemVersion: String,
+        @Assisted @Px private val screenWidth: Int,
+        @Assisted @Px private val screenHeight: Int,
         @Assisted private val networkType: NetworkType,
-        @Assisted("mobileNetworkType") private val mobileNetworkType: String,
+        @Assisted private val mobileNetworkType: String,
         @Assisted private val sessionType: SessionType,
         @Assisted private val sessionProductType: ProductType,
-        @Assisted("sessionProductId") private val sessionProductId: String,
+        @Assisted private val sessionProductId: String,
     ) : StreamingMetrics.Payload {
 
         @AssistedFactory
@@ -59,20 +59,20 @@ constructor(
 
             @Suppress("LongParameterList")
             fun create(
-                @Assisted("streamingSessionId") streamingSessionId: String,
+                @Assisted streamingSessionId: String,
                 timestamp: Long,
-                @Assisted("isOfflineModeStart") isOfflineModeStart: Boolean,
+                @Assisted isOfflineModeStart: Boolean,
                 startReason: StartReason,
-                @Assisted("hardwarePlatform") hardwarePlatform: String,
-                @Assisted("operatingSystem") operatingSystem: String,
-                @Assisted("operatingSystemVersion") operatingSystemVersion: String,
-                @Px @Assisted("screenWidth") screenWidth: Int,
-                @Px @Assisted("screenHeight") screenHeight: Int,
+                @Assisted hardwarePlatform: String,
+                @Assisted operatingSystem: String,
+                @Assisted operatingSystemVersion: String,
+                @Px @Assisted screenWidth: Int,
+                @Px @Assisted screenHeight: Int,
                 networkType: NetworkType,
-                @Assisted("mobileNetworkType") mobileNetworkType: String,
+                @Assisted mobileNetworkType: String,
                 sessionType: SessionType,
                 sessionProductType: ProductType,
-                @Assisted("sessionProductId") sessionProductId: String,
+                @Assisted sessionProductId: String,
             ): DecoratedPayload
         }
     }
@@ -109,7 +109,7 @@ constructor(
             uuid: UUID,
             user: User,
             client: Client,
-            decoratedPayload: DecoratedPayload,
+            payload: DecoratedPayload,
             extras: Extras?,
         ): StreamingSessionStart
     }

@@ -3,10 +3,8 @@ package com.tidal.sdk.eventproducer.utils
 import androidx.room.TypeConverter
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.Types
-import dagger.Reusable
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@Reusable
 internal class MapConverter @Inject constructor() {
 
     private val mapStringStringType =

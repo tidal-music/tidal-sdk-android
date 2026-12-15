@@ -10,26 +10,26 @@ import com.tidal.sdk.auth.storage.TokensStore
 import com.tidal.sdk.auth.util.RetryPolicy
 import com.tidal.sdk.auth.util.TimeProvider
 import com.tidal.sdk.common.TidalMessage
-import dagger.Module
-import dagger.Provides
-import dagger.Reusable
-import javax.inject.Named
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Named
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.sync.Mutex
 import retrofit2.Retrofit
 
-@Module
+@BindingContainer
 internal class LoginModule {
 
     @Provides
-    @Singleton
-    fun provideLoginAssistant(loginRepository: LoginRepository) = Auth(loginRepository)
+    @SingleIn(AppScope::class)
+    fun provideLoginAssistant(loginRepository: LoginRepository): Auth = Auth(loginRepository)
 
-    @Provides @Reusable fun provideCodeChallengeBuilder() = CodeChallengeBuilder()
+    @Provides fun provideCodeChallengeBuilder(): CodeChallengeBuilder = CodeChallengeBuilder()
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun provideLoginUriBuilder(authConfig: AuthConfig): LoginUriBuilder {
         return LoginUriBuilder(
             authConfig.clientId,
@@ -40,13 +40,13 @@ internal class LoginModule {
     }
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun provideLoginService(retrofit: Retrofit): LoginService {
         return retrofit.create(LoginService::class.java)
     }
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     @Suppress("LongParameterList")
     fun provideLoginRepository(
         authConfig: AuthConfig,

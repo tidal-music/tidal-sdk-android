@@ -1,11 +1,12 @@
 package com.tidal.sdk.eventproducer.scheduler
 
 import com.tidal.sdk.eventproducer.repository.EventsRepository
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.delay
 
-@Singleton
+@SingleIn(AppScope::class)
 internal class MonitoringScheduler @Inject constructor(private val repository: EventsRepository) {
 
     suspend fun scheduleSendMonitoringInfo() {

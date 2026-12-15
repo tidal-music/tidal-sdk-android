@@ -6,41 +6,41 @@ import com.tidal.sdk.player.common.model.ApiError
 import com.tidal.sdk.player.streamingapi.StreamingApi
 import com.tidal.sdk.player.streamingapi.StreamingApiTimeoutConfig
 import com.tidal.sdk.player.streamingapi.playbackinfo.offline.OfflinePlaybackInfoProvider
-import dagger.BindsInstance
-import dagger.Component
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.DependencyGraph
+import dev.zacsweers.metro.Named
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.Qualifier
 import java.io.File
-import javax.inject.Named
-import javax.inject.Qualifier
-import javax.inject.Singleton
 import okhttp3.OkHttpClient
 
-@Singleton
-@Component(
-    modules =
+@DependencyGraph(
+    AppScope::class,
+    bindingContainers =
         [
             StreamingApiModule::class,
             PlaybackInfoModule::class,
             DrmLicenseModule::class,
             RetrofitModule::class,
-        ]
+        ],
 )
 interface StreamingApiComponent {
 
     val streamingApi: StreamingApi
 
-    @Component.Factory
+    @DependencyGraph.Factory
     interface Factory {
 
         fun create(
-            @BindsInstance okHttpClient: OkHttpClient,
-            @BindsInstance streamingApiTimeoutConfig: StreamingApiTimeoutConfig,
-            @BindsInstance gson: Gson,
-            @BindsInstance apiErrorFactory: ApiError.Factory,
-            @BindsInstance offlinePlaybackInfoProvider: OfflinePlaybackInfoProvider?,
-            @BindsInstance credentialsProvider: CredentialsProvider,
-            @BindsInstance @Named("tidalApiCacheDir") tidalApiCacheDir: File?,
-            @BindsInstance @Named("apiEndpoint") apiEndpoint: String,
-            @BindsInstance @Named("openApiEndpoint") openApiEndpoint: String,
+            @Provides okHttpClient: OkHttpClient,
+            @Provides streamingApiTimeoutConfig: StreamingApiTimeoutConfig,
+            @Provides gson: Gson,
+            @Provides apiErrorFactory: ApiError.Factory,
+            @Provides offlinePlaybackInfoProvider: OfflinePlaybackInfoProvider?,
+            @Provides credentialsProvider: CredentialsProvider,
+            @Provides @Named("tidalApiCacheDir") tidalApiCacheDir: File?,
+            @Provides @Named("apiEndpoint") apiEndpoint: String,
+            @Provides @Named("openApiEndpoint") openApiEndpoint: String,
         ): StreamingApiComponent
     }
 

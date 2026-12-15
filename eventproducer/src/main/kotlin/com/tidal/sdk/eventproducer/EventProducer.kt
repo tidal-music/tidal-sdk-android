@@ -2,14 +2,15 @@ package com.tidal.sdk.eventproducer
 
 import android.content.Context
 import com.tidal.sdk.auth.CredentialsProvider
-import com.tidal.sdk.eventproducer.di.DaggerEventsComponent
+import com.tidal.sdk.eventproducer.di.EventsComponent
 import com.tidal.sdk.eventproducer.model.EventsConfig
 import com.tidal.sdk.eventproducer.model.EventsConfigProvider
 import com.tidal.sdk.eventproducer.outage.OutageState
 import com.tidal.sdk.eventproducer.scheduler.MonitoringScheduler
 import com.tidal.sdk.eventproducer.scheduler.SendEventBatchScheduler
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.createGraphFactory
 import java.net.URI
-import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -84,7 +85,7 @@ class EventProducer private constructor(coroutineScope: CoroutineScope) {
             return instance
                 ?: synchronized(this) {
                     val eventsComponent =
-                        DaggerEventsComponent.factory()
+                        createGraphFactory<EventsComponent.Factory>()
                             .create(
                                 context.applicationContext,
                                 coroutineScope,

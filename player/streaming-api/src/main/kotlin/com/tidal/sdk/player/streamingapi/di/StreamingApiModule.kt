@@ -14,19 +14,17 @@ import com.tidal.sdk.tidalapi.generated.TidalApiClient
 import com.tidal.sdk.tidalapi.generated.apis.TrackManifests
 import com.tidal.sdk.tidalapi.generated.apis.VideoManifests
 import com.tidal.sdk.tidalapi.networking.RetrofitProvider
-import dagger.Module
-import dagger.Provides
-import dagger.Reusable
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Named
+import dev.zacsweers.metro.Provides
 import java.io.File
-import javax.inject.Named
 import retrofit2.Converter
 import retrofit2.converter.gson.GsonConverterFactory
 
-@Module
+@BindingContainer
 internal object StreamingApiModule {
 
     @Provides
-    @Reusable
     @StreamingApiComponent.Local
     fun provideGson(gson: Gson): Gson {
         return gson
@@ -39,18 +37,15 @@ internal object StreamingApiModule {
     }
 
     @Provides
-    @Reusable
     fun provideConverterFactory(@StreamingApiComponent.Local gson: Gson): Converter.Factory {
         return GsonConverterFactory.create(gson)
     }
 
     @Provides
-    @Reusable
-    fun provideApiErrorMapper(apiErrorFactory: ApiError.Factory, gson: Gson) =
+    fun provideApiErrorMapper(apiErrorFactory: ApiError.Factory, gson: Gson): ApiErrorMapper =
         ApiErrorMapper(apiErrorFactory, gson)
 
     @Provides
-    @Reusable
     fun provideTidalApiClient(
         credentialsProvider: CredentialsProvider,
         @Named("tidalApiCacheDir") cacheDir: File?,
@@ -63,17 +58,14 @@ internal object StreamingApiModule {
         )
 
     @Provides
-    @Reusable
     fun provideTrackManifests(tidalApiClient: TidalApiClient): TrackManifests =
         tidalApiClient.createTrackManifests()
 
     @Provides
-    @Reusable
     fun provideVideoManifests(tidalApiClient: TidalApiClient): VideoManifests =
         tidalApiClient.createVideoManifests()
 
     @Provides
-    @Reusable
     fun streamingApiDefault(
         playbackInfoRepository: PlaybackInfoRepository,
         drmLicenseRepository: DrmLicenseRepository,

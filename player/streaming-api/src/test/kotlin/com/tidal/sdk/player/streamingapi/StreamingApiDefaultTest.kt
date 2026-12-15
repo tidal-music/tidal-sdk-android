@@ -8,9 +8,10 @@ import com.tidal.sdk.auth.CredentialsProvider
 import com.tidal.sdk.player.MockWebServerExtensions.enqueueResponse
 import com.tidal.sdk.player.common.Common
 import com.tidal.sdk.player.common.model.ApiError
-import com.tidal.sdk.player.streamingapi.di.DaggerStreamingApiComponent
+import com.tidal.sdk.player.streamingapi.di.StreamingApiComponent
 import com.tidal.sdk.player.streamingapi.offline.OfflinePlaybackInfoProviderStub
 import com.tidal.sdk.player.streamingapi.playbackinfo.model.PlaybackInfo
+import dev.zacsweers.metro.createGraphFactory
 import java.net.ConnectException
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
@@ -40,7 +41,7 @@ internal class StreamingApiDefaultTest {
         credentialsProviderMock = mock<CredentialsProvider>()
 
         streamingApi =
-            DaggerStreamingApiComponent.factory()
+            createGraphFactory<StreamingApiComponent.Factory>()
                 .create(
                     okHttpClient =
                         OkHttpClient.Builder()

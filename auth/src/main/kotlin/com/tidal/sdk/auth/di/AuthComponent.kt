@@ -3,35 +3,35 @@ package com.tidal.sdk.auth.di
 import android.content.Context
 import com.tidal.sdk.auth.TidalAuth
 import com.tidal.sdk.auth.model.AuthConfig
-import dagger.BindsInstance
-import dagger.Component
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.DependencyGraph
+import dev.zacsweers.metro.Provides
 import kotlinx.coroutines.sync.Mutex
 import okhttp3.OkHttpClient
 
-@Singleton
-@Component(
-    modules =
+@DependencyGraph(
+    AppScope::class,
+    bindingContainers =
         [
             AuthModule::class,
             StorageModule::class,
             LoginModule::class,
             NetworkModule::class,
             CredentialsModule::class,
-        ]
+        ],
 )
-interface AuthComponent {
+internal interface AuthComponent {
 
     fun inject(tidalAuth: TidalAuth)
 
-    @Component.Factory
+    @DependencyGraph.Factory
     interface Factory {
 
         fun create(
-            @BindsInstance context: Context,
-            @BindsInstance config: AuthConfig,
-            @BindsInstance okHttpClientCustomizer: (OkHttpClient.Builder) -> Unit = {},
-            @BindsInstance mutex: Mutex = Mutex(),
+            @Provides context: Context,
+            @Provides config: AuthConfig,
+            @Provides okHttpClientCustomizer: (OkHttpClient.Builder) -> Unit = {},
+            @Provides mutex: Mutex = Mutex(),
         ): AuthComponent
     }
 }

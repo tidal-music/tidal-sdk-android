@@ -71,26 +71,24 @@ import com.tidal.sdk.player.playbackengine.player.PlayerCache
 import com.tidal.sdk.player.playbackengine.quality.AudioQualityRepository
 import com.tidal.sdk.player.playbackengine.quality.VideoQualityRepository
 import com.tidal.sdk.player.streamingapi.StreamingApi
-import dagger.Module
-import dagger.Provides
-import dagger.Reusable
-import javax.inject.Named
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Named
+import dev.zacsweers.metro.Provides
 import kotlin.time.toJavaDuration
 import kotlinx.coroutines.CoroutineDispatcher
 import okhttp3.OkHttpClient
 
 private const val MINIMUM_LOADABLE_RETRY_COUNT = 10
 
-@Module
+@BindingContainer
 internal object MediaSourcererModule {
 
     @Provides
-    @Reusable
     @ExtendedExoPlayerComponent.Local
     fun okHttpClient(
         @ExoPlayerPlaybackEngineComponent.Local okHttpClient: OkHttpClient,
         assetTimeoutConfig: AssetTimeoutConfig,
-    ) =
+    ): OkHttpClient =
         okHttpClient
             .newBuilder()
             .connectTimeout(assetTimeoutConfig.connectTimeout.toJavaDuration())
@@ -99,12 +97,11 @@ internal object MediaSourcererModule {
             .build()
 
     @Provides
-    @Reusable
     @ExtendedExoPlayerComponent.LocalWithAuth
     fun okHttpClientWithAuth(
         @ExoPlayerPlaybackEngineComponent.LocalWithAuth okHttpClient: OkHttpClient,
         assetTimeoutConfig: AssetTimeoutConfig,
-    ) =
+    ): OkHttpClient =
         okHttpClient
             .newBuilder()
             .connectTimeout(assetTimeoutConfig.connectTimeout.toJavaDuration())
@@ -128,17 +125,15 @@ internal object MediaSourcererModule {
         return OkHttpDataSource.Factory(okHttpClient)
     }
 
-    @Provides @Reusable fun fileDataSourceFactory() = FileDataSource.Factory()
+    @Provides fun fileDataSourceFactory(): FileDataSource.Factory = FileDataSource.Factory()
 
-    @Provides @Reusable fun cacheKeyFactory(): CacheKeyFactory = DefaultCacheKeyFactory()
+    @Provides fun cacheKeyFactory(): CacheKeyFactory = DefaultCacheKeyFactory()
 
     @Provides
-    @Reusable
-    fun cacheDataSinkFactory(playerCache: PlayerCache) =
+    fun cacheDataSinkFactory(playerCache: PlayerCache): CacheDataSink.Factory =
         CacheDataSink.Factory().setCache(playerCache.cache)
 
     @Provides
-    @Reusable
     fun provideCacheDataSourceFactoryForOnline(
         playerCache: PlayerCache,
         @ExtendedExoPlayerComponent.Local okHttpDataSourceFactory: OkHttpDataSource.Factory,
@@ -155,36 +150,32 @@ internal object MediaSourcererModule {
             .setFlags(CacheDataSource.FLAG_IGNORE_CACHE_ON_ERROR)
     }
 
-    @Provides @Reusable fun extractorsFactory(): ExtractorsFactory = TidalExtractorsFactory()
+    @Provides fun extractorsFactory(): ExtractorsFactory = TidalExtractorsFactory()
 
     @Provides
-    @Reusable
     fun progressiveMediaSourceFactoryFactory(
         extractorsFactory: ExtractorsFactory,
         loadErrorHandlingPolicy: LoadErrorHandlingPolicy,
-    ) = ProgressiveMediaSourceFactoryFactory(extractorsFactory, loadErrorHandlingPolicy)
+    ): ProgressiveMediaSourceFactoryFactory =
+        ProgressiveMediaSourceFactoryFactory(extractorsFactory, loadErrorHandlingPolicy)
 
     @Provides
-    @Reusable
     @Named("defaultLoadErrorHandlingPolicy")
     fun loadErrorHandlingPolicy(): LoadErrorHandlingPolicy =
         DefaultLoadErrorHandlingPolicy(MINIMUM_LOADABLE_RETRY_COUNT)
 
     @Provides
-    @Reusable
     internal fun providePlayerLoadErrorHandlingPolicy(
         @Named("defaultLoadErrorHandlingPolicy") loadErrorHandlingPolicy: LoadErrorHandlingPolicy
     ): LoadErrorHandlingPolicy = PlayerLoadErrorHandlingPolicy(loadErrorHandlingPolicy)
 
     @Provides
-    @Reusable
     @Named("noRetryLoadErrorHandlingPolicy")
     fun provideNoRetryLoadErrorHandlingPolicy(
         @Named("defaultLoadErrorHandlingPolicy") loadErrorHandlingPolicy: LoadErrorHandlingPolicy
     ): LoadErrorHandlingPolicy = NoRetryLoadErrorHandlingPolicy(loadErrorHandlingPolicy)
 
     @Provides
-    @Reusable
     fun dashMediaSourceFactory(
         cacheDataSourceFactoryForOnline: CacheDataSource.Factory,
         loadErrorHandlingPolicy: LoadErrorHandlingPolicy,
@@ -194,7 +185,6 @@ internal object MediaSourcererModule {
     }
 
     @Provides
-    @Reusable
     @ExtendedExoPlayerComponent.Local
     fun hlsMediaSourceFactory(
         @ExtendedExoPlayerComponent.Local okHttpDataSourceFactory: OkHttpDataSource.Factory,
@@ -205,7 +195,6 @@ internal object MediaSourcererModule {
     }
 
     @Provides
-    @Reusable
     @ExtendedExoPlayerComponent.LocalWithAuth
     fun authHlsMediaSourceFactory(
         context: Context,
@@ -217,37 +206,33 @@ internal object MediaSourcererModule {
     }
 
     @Provides
-    @Reusable
-    fun btsManifestFactory(gson: Gson, base64Codec: Base64Codec) =
+    fun btsManifestFactory(gson: Gson, base64Codec: Base64Codec): DefaultBtsManifestFactory =
         DefaultBtsManifestFactory(gson, base64Codec)
 
-    @Provides @Reusable fun storageDataSource() = StorageDataSource()
+    @Provides fun storageDataSource(): StorageDataSource = StorageDataSource()
 
     @Provides
-    @Reusable
-    fun storageDataSourceFactory(storageDataSource: StorageDataSource) =
+    fun storageDataSourceFactory(storageDataSource: StorageDataSource): StorageDataSource.Factory =
         StorageDataSource.Factory(storageDataSource)
 
     @Provides
-    @Reusable
     @Named("cacheDataSourceFactoryForOfflinePlay")
     fun cacheDataSourceFactory(
         storageDataSourceFactory: StorageDataSource.Factory,
         cacheKeyFactory: CacheKeyFactory,
-    ) =
+    ): CacheDataSource.Factory =
         CacheDataSource.Factory()
             .setCacheKeyFactory(cacheKeyFactory)
             .setUpstreamDataSourceFactory(storageDataSourceFactory)
             .setCacheWriteDataSinkFactory(null)
 
     @Provides
-    @Reusable
     fun cacheKeyAesCipherDataSourceFactoryFactory(
         @Named("cacheDataSourceFactoryForOfflinePlay")
         cacheDataSourceFactory: CacheDataSource.Factory,
         cacheKeyFactory: CacheKeyFactory,
         encryption: Encryption?,
-    ) =
+    ): CacheKeyAesCipherDataSourceFactoryFactory =
         CacheKeyAesCipherDataSourceFactoryFactory(
             cacheDataSourceFactory,
             cacheKeyFactory,
@@ -255,42 +240,39 @@ internal object MediaSourcererModule {
         )
 
     @Provides
-    @Reusable
     fun offlinePlayDataSourceFactoryHelper(
         cacheKeyAesCipherDataSourceFactoryFactory: CacheKeyAesCipherDataSourceFactoryFactory,
         offlineCacheProvider: OfflineCacheProvider?,
-    ) =
+    ): OfflinePlayDataSourceFactoryHelper =
         OfflinePlayDataSourceFactoryHelper(
             cacheKeyAesCipherDataSourceFactoryFactory,
             offlineCacheProvider,
         )
 
     @Provides
-    @Reusable
     fun offlinePlayDrmDataSourceFactoryHelper(
         @Named("cacheDataSourceFactoryForOfflinePlay")
         cacheDataSourceFactory: CacheDataSource.Factory,
         offlineCacheProvider: OfflineCacheProvider?,
-    ) = OfflinePlayDrmDataSourceFactoryHelper(cacheDataSourceFactory, offlineCacheProvider)
+    ): OfflinePlayDrmDataSourceFactoryHelper =
+        OfflinePlayDrmDataSourceFactoryHelper(cacheDataSourceFactory, offlineCacheProvider)
 
     @Provides
-    @Reusable
     fun offlineStorageProvider(
         offlinePlayDataSourceFactoryHelper: OfflinePlayDataSourceFactoryHelper,
         offlinePlayDrmDataSourceFactoryHelper: OfflinePlayDrmDataSourceFactoryHelper,
-    ) =
+    ): OfflineStorageProvider =
         OfflineStorageProvider(
             offlinePlayDataSourceFactoryHelper,
             offlinePlayDrmDataSourceFactoryHelper,
         )
 
     @Provides
-    @Reusable
     fun playerProgressiveOfflineMediaSourceFactory(
         progressiveMediaSourceFactoryFactory: ProgressiveMediaSourceFactoryFactory,
         btsManifestFactory: DefaultBtsManifestFactory,
         offlineStorageProvider: OfflineStorageProvider,
-    ) =
+    ): PlayerProgressiveOfflineMediaSourceFactory =
         PlayerProgressiveOfflineMediaSourceFactory(
             progressiveMediaSourceFactoryFactory,
             btsManifestFactory,
@@ -298,18 +280,18 @@ internal object MediaSourcererModule {
         )
 
     @Provides
-    @Reusable
-    fun decryptedHeaderFileDataSourceFactoryFactory(upstream: FileDataSource.Factory) =
+    fun decryptedHeaderFileDataSourceFactoryFactory(
+        upstream: FileDataSource.Factory
+    ): DecryptedHeaderFileDataSourceFactoryFactory =
         DecryptedHeaderFileDataSourceFactoryFactory(upstream)
 
     @Provides
-    @Reusable
     fun playerDecryptedHeaderProgressiveOfflineMediaSourceFactory(
         progressiveMediaSourceFactoryFactory: ProgressiveMediaSourceFactoryFactory,
         decryptedHeaderFileDataSourceFactoryFactory: DecryptedHeaderFileDataSourceFactoryFactory,
         encryption: Encryption?,
         btsManifestFactory: DefaultBtsManifestFactory,
-    ) =
+    ): PlayerDecryptedHeaderProgressiveOfflineMediaSourceFactory =
         PlayerDecryptedHeaderProgressiveOfflineMediaSourceFactory(
             progressiveMediaSourceFactoryFactory,
             decryptedHeaderFileDataSourceFactoryFactory,
@@ -317,41 +299,36 @@ internal object MediaSourcererModule {
             btsManifestFactory,
         )
 
-    @Provides
-    @Reusable
-    fun dashManifestParser(): ParsingLoadable.Parser<DashManifest> = DashManifestParser()
+    @Provides fun dashManifestParser(): ParsingLoadable.Parser<DashManifest> = DashManifestParser()
 
     @Provides
-    @Reusable
     fun dashManifestMapper(
         base64Codec: Base64Codec,
         dashManifestParser: ParsingLoadable.Parser<DashManifest>,
-    ) = DashManifestFactory(base64Codec, dashManifestParser)
+    ): DashManifestFactory = DashManifestFactory(base64Codec, dashManifestParser)
 
     @Provides
-    @Reusable
     fun playerDashMediaSourceFactory(
         dashMediaSourceFactory: DashMediaSource.Factory,
         dashManifestFactory: DashManifestFactory,
-    ) = PlayerDashMediaSourceFactory(dashMediaSourceFactory, dashManifestFactory)
+    ): PlayerDashMediaSourceFactory =
+        PlayerDashMediaSourceFactory(dashMediaSourceFactory, dashManifestFactory)
 
     @Provides
-    @Reusable
-    fun dashMediaSourceFactoryFactory(loadErrorHandlingPolicy: LoadErrorHandlingPolicy) =
-        DashMediaSourceFactoryFactory(loadErrorHandlingPolicy)
+    fun dashMediaSourceFactoryFactory(
+        loadErrorHandlingPolicy: LoadErrorHandlingPolicy
+    ): DashMediaSourceFactoryFactory = DashMediaSourceFactoryFactory(loadErrorHandlingPolicy)
 
     @Provides
-    @Reusable
-    fun offlineDrmHelper(base64Codec: Base64Codec) = OfflineDrmHelper(base64Codec)
+    fun offlineDrmHelper(base64Codec: Base64Codec): OfflineDrmHelper = OfflineDrmHelper(base64Codec)
 
     @Provides
-    @Reusable
     fun playerDashOfflineMediaSourceFactory(
         dashMediaSourceFactoryFactory: DashMediaSourceFactoryFactory,
         dashManifestFactory: DashManifestFactory,
         offlineStorageProvider: OfflineStorageProvider,
         offlineDrmHelper: OfflineDrmHelper,
-    ) =
+    ): PlayerDashOfflineMediaSourceFactory =
         PlayerDashOfflineMediaSourceFactory(
             dashMediaSourceFactoryFactory,
             dashManifestFactory,
@@ -360,26 +337,25 @@ internal object MediaSourcererModule {
         )
 
     @Provides
-    @Reusable
-    fun emuManifestFactory(gson: Gson, base64Codec: Base64Codec) =
+    fun emuManifestFactory(gson: Gson, base64Codec: Base64Codec): EmuManifestFactory =
         EmuManifestFactory(gson, base64Codec)
 
     @Provides
-    @Reusable
     fun playerHlsMediaSourceFactory(
         @ExtendedExoPlayerComponent.Local hlsMediaSourceFactory: HlsMediaSource.Factory,
         emuManifestFactory: EmuManifestFactory,
-    ) = PlayerHlsMediaSourceFactory(hlsMediaSourceFactory, emuManifestFactory)
+    ): PlayerHlsMediaSourceFactory =
+        PlayerHlsMediaSourceFactory(hlsMediaSourceFactory, emuManifestFactory)
 
     @Provides
-    @Reusable
     fun playerAuthHlsMediaSourceFactory(
         @ExtendedExoPlayerComponent.LocalWithAuth hlsMediaSourceFactory: HlsMediaSource.Factory
-    ) = PlayerAuthHlsMediaSourceFactory(hlsMediaSourceFactory)
+    ): PlayerAuthHlsMediaSourceFactory = PlayerAuthHlsMediaSourceFactory(hlsMediaSourceFactory)
 
     @Provides
-    @Reusable
-    fun defaultDrmSessionManagerBuilder(loadErrorHandlingPolicy: LoadErrorHandlingPolicy) =
+    fun defaultDrmSessionManagerBuilder(
+        loadErrorHandlingPolicy: LoadErrorHandlingPolicy
+    ): DefaultDrmSessionManager.Builder =
         DefaultDrmSessionManager.Builder()
             .setLoadErrorHandlingPolicy(loadErrorHandlingPolicy)
             .setUseDrmSessionsForClearContent(C.TRACK_TYPE_AUDIO, C.TRACK_TYPE_VIDEO)
@@ -391,12 +367,13 @@ internal object MediaSourcererModule {
                 }
             }
 
-    @Provides @Reusable fun videoQualityRepository() = VideoQualityRepository()
-
-    @Provides @Reusable fun mediaDrmCallbackExceptionFactory() = MediaDrmCallbackExceptionFactory()
+    @Provides fun videoQualityRepository(): VideoQualityRepository = VideoQualityRepository()
 
     @Provides
-    @Reusable
+    fun mediaDrmCallbackExceptionFactory(): MediaDrmCallbackExceptionFactory =
+        MediaDrmCallbackExceptionFactory()
+
+    @Provides
     fun streamingApiRepository(
         streamingApi: StreamingApi,
         audioQualityRepository: AudioQualityRepository,
@@ -406,7 +383,7 @@ internal object MediaSourcererModule {
         mediaDrmCallbackExceptionFactory: MediaDrmCallbackExceptionFactory,
         eventReporter: EventReporter,
         errorHandler: ErrorHandler,
-    ) =
+    ): StreamingApiRepository =
         StreamingApiRepository(
             streamingApi,
             audioQualityRepository,
@@ -419,23 +396,24 @@ internal object MediaSourcererModule {
         )
 
     @Provides
-    @Reusable
     fun tidalMediaDrmCallbackFactory(
         streamingApiRepository: StreamingApiRepository,
         @ExtendedExoPlayerComponent.Local okHttpClient: OkHttpClient,
-    ) = TidalMediaDrmCallbackFactory(streamingApiRepository, okHttpClient)
+    ): TidalMediaDrmCallbackFactory =
+        TidalMediaDrmCallbackFactory(streamingApiRepository, okHttpClient)
 
     @Provides
-    @Reusable
     fun drmSessionManagerFactory(
         defaultDrmSessionManagerBuilder: DefaultDrmSessionManager.Builder,
         tidalMediaDrmCallbackFactory: TidalMediaDrmCallbackFactory,
-    ) = DrmSessionManagerFactory(defaultDrmSessionManagerBuilder, tidalMediaDrmCallbackFactory)
-
-    @Provides @Reusable fun drmSessionManagerProviderFactory() = DrmSessionManagerProviderFactory()
+    ): DrmSessionManagerFactory =
+        DrmSessionManagerFactory(defaultDrmSessionManagerBuilder, tidalMediaDrmCallbackFactory)
 
     @Provides
-    @Reusable
+    fun drmSessionManagerProviderFactory(): DrmSessionManagerProviderFactory =
+        DrmSessionManagerProviderFactory()
+
+    @Provides
     fun tidalMediaSourceCreator(
         playerProgressiveMediaSourceFactory: PlayerProgressiveMediaSourceFactory,
         playerDashMediaSourceFactory: PlayerDashMediaSourceFactory,
@@ -449,7 +427,7 @@ internal object MediaSourcererModule {
         playerDashOfflineMediaSourceFactory: PlayerDashOfflineMediaSourceFactory,
         drmSessionManagerFactory: DrmSessionManagerFactory,
         drmSessionManagerProviderFactory: DrmSessionManagerProviderFactory,
-    ) =
+    ): TidalMediaSourceCreator =
         TidalMediaSourceCreator(
             playerProgressiveMediaSourceFactory,
             playerDashMediaSourceFactory,
@@ -463,13 +441,12 @@ internal object MediaSourcererModule {
         )
 
     @Provides
-    @Reusable
     fun playbackInfoLoadableFactory(
         streamingApiRepository: StreamingApiRepository,
         coroutineDispatcher: CoroutineDispatcher,
         extendedExoPlayerState: ExtendedExoPlayerState,
         playbackPrivilegeProvider: PlaybackPrivilegeProvider,
-    ) =
+    ): PlaybackInfoLoadableFactory =
         PlaybackInfoLoadableFactory(
             streamingApiRepository,
             coroutineDispatcher,
@@ -478,20 +455,19 @@ internal object MediaSourcererModule {
         )
 
     @Provides
-    @Reusable
     fun playbackInfoLoadableLoaderCallbackFactory(
         tidalMediaSourceCreator: TidalMediaSourceCreator
-    ) = PlaybackInfoLoadableLoaderCallbackFactory(tidalMediaSourceCreator)
+    ): PlaybackInfoLoadableLoaderCallbackFactory =
+        PlaybackInfoLoadableLoaderCallbackFactory(tidalMediaSourceCreator)
 
     @Provides
-    @Reusable
     fun playbackInfoMediaSourceFactory(
         loadErrorHandlingPolicy: LoadErrorHandlingPolicy,
         @Named("noRetryLoadErrorHandlingPolicy")
         noRetryLoadErrorHandlingPolicy: LoadErrorHandlingPolicy,
         playbackInfoLoadableFactory: PlaybackInfoLoadableFactory,
         playbackInfoLoadableLoaderCallbackFactory: PlaybackInfoLoadableLoaderCallbackFactory,
-    ) =
+    ): PlaybackInfoMediaSourceFactory =
         PlaybackInfoMediaSourceFactory(
             loadErrorHandlingPolicy,
             noRetryLoadErrorHandlingPolicy,
@@ -500,18 +476,19 @@ internal object MediaSourcererModule {
         )
 
     @Provides
-    @Reusable
-    fun explicitStreamingSessionFactory(uuidWrapper: UUIDWrapper, configuration: Configuration) =
+    fun explicitStreamingSessionFactory(
+        uuidWrapper: UUIDWrapper,
+        configuration: Configuration,
+    ): StreamingSession.Factory.Explicit =
         StreamingSession.Factory.Explicit(uuidWrapper, configuration)
 
     @Provides
-    @Reusable
     fun explicitStreamingSessionCreator(
         streamingSessionFactoryExplicit: StreamingSession.Factory.Explicit,
         trueTimeWrapper: TrueTimeWrapper,
         eventReporter: EventReporter,
         audioQualityRepository: AudioQualityRepository,
-    ) =
+    ): StreamingSession.Creator.Explicit =
         StreamingSession.Creator.Explicit(
             streamingSessionFactoryExplicit,
             trueTimeWrapper,
@@ -520,18 +497,19 @@ internal object MediaSourcererModule {
         )
 
     @Provides
-    @Reusable
-    fun implicitStreamingSessionFactory(uuidWrapper: UUIDWrapper, configuration: Configuration) =
+    fun implicitStreamingSessionFactory(
+        uuidWrapper: UUIDWrapper,
+        configuration: Configuration,
+    ): StreamingSession.Factory.Implicit =
         StreamingSession.Factory.Implicit(uuidWrapper, configuration)
 
     @Provides
-    @Reusable
     fun implicitStreamingSessionCreator(
         streamingSessionFactoryImplicit: StreamingSession.Factory.Implicit,
         trueTimeWrapper: TrueTimeWrapper,
         eventReporter: EventReporter,
         audioQualityRepository: AudioQualityRepository,
-    ) =
+    ): StreamingSession.Creator.Implicit =
         StreamingSession.Creator.Implicit(
             streamingSessionFactoryImplicit,
             trueTimeWrapper,
@@ -548,7 +526,7 @@ internal object MediaSourcererModule {
         implicitStreamingSessionFactory: StreamingSession.Creator.Implicit,
         eventReporter: EventReporter,
         trueTimeWrapper: TrueTimeWrapper,
-    ) =
+    ): MediaSourcerer =
         MediaSourcerer(
             exoPlayer,
             playbackInfoMediaSourceFactory,

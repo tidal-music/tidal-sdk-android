@@ -40,7 +40,7 @@ internal class PlaybackInfoRepositoryDefaultTest {
         PlaybackInfoRepositoryDefault(
             offlinePlaybackInfoProvider,
             playbackInfoService,
-            { apiErrorMapper },
+            lazyOf(apiErrorMapper),
             trackManifests,
             videoManifests,
         )
