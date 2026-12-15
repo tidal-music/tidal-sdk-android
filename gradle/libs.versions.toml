@@ -129,7 +129,6 @@ android-junit5 = { id = "de.mannodermaus.android-junit5", version = "1.10.0.0" }
 google-devtools-ksp = { id = "com.google.devtools.ksp", version = "2.2.21-2.0.4" }
 gradle-maven-publish = { id = "com.vanniktech.maven.publish", version = "0.28.0" }
 kotlin-dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
-kotlin-kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin" }
 kotlin-plugin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 tidal-android-application = { id = "com.tidal-sdk.android.application" }
