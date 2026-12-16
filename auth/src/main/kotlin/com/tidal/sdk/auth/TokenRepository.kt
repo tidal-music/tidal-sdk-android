@@ -196,7 +196,7 @@ internal class TokenRepository(
         if (credentials != storedTokens?.credentials) {
             val tokens = Tokens(credentials, refreshToken ?: storedTokens?.refreshToken)
             tokensStore.saveTokens(tokens)
-            logger.d { "Credentials updated and saved: $credentials" }
+            logger.d { "Credentials updated and saved for user ${credentials.userId}" }
             bus.emit(CredentialsUpdatedMessage(tokens.credentials))
         }
     }

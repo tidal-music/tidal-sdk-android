@@ -134,7 +134,7 @@ constructor(
             is AuthResult.Failure -> {
                 AuthResult.Failure(pollResult.message)
             }
-        }.also { logger.d { "finalizeDeviceLogin: deviceCode: $deviceCode, result: $it" } }
+        }.also { logger.d { "finalizeDeviceLogin: success: ${it.isSuccess}" } }
     }
 
     companion object {
