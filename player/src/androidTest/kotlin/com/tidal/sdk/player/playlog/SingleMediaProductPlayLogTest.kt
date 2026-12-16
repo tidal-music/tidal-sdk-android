@@ -33,6 +33,7 @@ import com.tidal.sdk.player.streamingapi.playlogtest.PlayLogTestStreamingApiComp
 import com.tidal.sdk.player.streamingapi.reflectionComponentFactoryF
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -150,7 +151,10 @@ internal class SingleMediaProductPlayLogTest {
 
     @After
     fun afterEach() = runBlocking {
-        val job = launch { player.playbackEngine.events.first { it is Event.Release } }
+        val job =
+            launch(start = CoroutineStart.UNDISPATCHED) {
+                player.playbackEngine.events.first { it is Event.Release }
+            }
         player.release()
         job.join()
         EventReporterModuleRoot.reflectionComponentFactoryF = originalEventReporterComponentFactoryF

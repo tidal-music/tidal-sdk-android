@@ -9,6 +9,7 @@ import com.tidal.sdk.common.TidalMessage
 import com.tidal.sdk.eventproducer.EventSender
 import com.tidal.sdk.eventproducer.model.ConsentCategory
 import com.tidal.sdk.player.playbackengine.model.Event
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -53,7 +54,10 @@ class PlayerTest {
 
     @After
     fun afterEach() = runBlocking {
-        val job = launch { player.playbackEngine.events.first { it is Event.Release } }
+        val job =
+            launch(start = CoroutineStart.UNDISPATCHED) {
+                player.playbackEngine.events.first { it is Event.Release }
+            }
         player.release()
         job.join()
     }
