@@ -22,6 +22,7 @@ import com.tidal.sdk.auth.model.LoginResponse
 import com.tidal.sdk.auth.model.QueryParameter
 import com.tidal.sdk.auth.model.TokenResponseError
 import com.tidal.sdk.auth.model.Tokens
+import com.tidal.sdk.auth.util.CapturedLogs
 import com.tidal.sdk.auth.util.RetryPolicy
 import com.tidal.sdk.auth.util.TimeProvider
 import com.tidal.sdk.common.NetworkError
@@ -558,6 +559,34 @@ class LoginRepositoryTest {
                 "If a response is returned before the expiration time, the call to finalizeDeviceLogin() should succeed"
             }
         }
+
+    @Test
+    fun `pollForDeviceLoginResponse does not log the device code`() = runTest {
+        // given
+        val dispatcher = StandardTestDispatcher()
+        val coroutineTimeProvider = CoroutineTestTimeProvider(dispatcher).also { timeProvider = it }
+        createLoginRepository(FakeLoginService())
+        fakeLoginService.deviceLoginBehaviour =
+            DeviceLoginBehaviour(
+                authorizationResponseExpirationSeconds = 12,
+                loginPendingSeconds = 9,
+                timeProvider = coroutineTimeProvider,
+            )
+        coroutineTimeProvider.startTimeFor(this, 60)
+        val deviceCode = loginRepository.initializeDeviceLogin().successData!!.deviceCode
+        CapturedLogs.clear()
+
+        // when
+        loginRepository.pollForDeviceLoginResponse(deviceCode)
+
+        // then
+        assert(CapturedLogs.messages.any { "finalizeDeviceLogin" in it }) {
+            "The device login result should be logged"
+        }
+        assert(CapturedLogs.messages.none { deviceCode in it }) {
+            "The device code should not be logged"
+        }
+    }
 
     @Test
     fun `pollForDeviceLoginResponse should keep polling on 400 and 401 errors, but not do individual retries`() =

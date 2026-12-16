@@ -51,16 +51,15 @@ class Auth internal constructor(private val loginRepository: LoginRepository) {
                 } else {
                     success(null)
                 }
-                .also {
-                    logger.d {
-                        "finalizeLogin: loginResponseQuery: $loginResponseQuery, result: $this"
-                    }
-                }
+                .also { logger.d { "finalizeLogin: success: ${it.isSuccess}" } }
         }
     }
 
     suspend fun setCredentials(credentials: Credentials, refreshToken: String? = null) {
-        logger.d { "setCredentials: credentials: $credentials, refreshToken: $refreshToken" }
+        logger.d {
+            "setCredentials: userId: ${credentials.userId}, " +
+                "hasRefreshToken: ${refreshToken != null}"
+        }
         loginRepository.setCredentials(credentials, refreshToken)
     }
 
@@ -77,7 +76,7 @@ class Auth internal constructor(private val loginRepository: LoginRepository) {
      */
     suspend fun initializeDeviceLogin(): AuthResult<DeviceAuthorizationResponse> {
         return loginRepository.initializeDeviceLogin().also {
-            logger.d { "initializeDeviceLogin: result: $it" }
+            logger.d { "initializeDeviceLogin: success: ${it.isSuccess}" }
         }
     }
 

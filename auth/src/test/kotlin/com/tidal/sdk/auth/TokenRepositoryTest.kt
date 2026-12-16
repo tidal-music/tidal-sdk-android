@@ -8,6 +8,7 @@ import com.tidal.sdk.auth.model.AuthConfig
 import com.tidal.sdk.auth.model.AuthResult
 import com.tidal.sdk.auth.model.CredentialsUpdatedMessage
 import com.tidal.sdk.auth.model.Tokens
+import com.tidal.sdk.auth.util.CapturedLogs
 import com.tidal.sdk.auth.util.RetryPolicy
 import com.tidal.sdk.auth.util.UpgradeTokenRetryPolicy
 import com.tidal.sdk.auth.util.buildTestHttpException
@@ -144,6 +145,30 @@ class TokenRepositoryTest {
                 "The returned token should be the one retrieved from the service"
             }
         }
+
+    @Test
+    fun `saving refreshed credentials logs the user ID but not the credentials`() = runTest {
+        // given
+        val credentials = makeCredentials(userId = "invalid", isExpired = true)
+        createTokenRepository(FakeTokenService(), scope = this)
+        fakeTokensStore.saveTokens(Tokens(credentials, "refreshToken"))
+        CapturedLogs.clear()
+
+        // when
+        val result = tokenRepository.getCredentials(null).successData!!
+
+        // then
+        assert(
+            CapturedLogs.messages.contains(
+                "Credentials updated and saved for user ${result.userId}"
+            )
+        ) {
+            "Saving credentials should log the user ID"
+        }
+        assert(CapturedLogs.messages.none { "token=" in it || "refreshToken" in it }) {
+            "Credential values should not be logged"
+        }
+    }
 
     @Test
     fun `getCredentials refreshes the token if the subStatus should trigger a refresh`() = runTest {
