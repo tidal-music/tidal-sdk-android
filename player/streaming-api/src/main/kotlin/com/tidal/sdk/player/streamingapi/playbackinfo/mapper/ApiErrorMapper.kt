@@ -5,7 +5,6 @@ import com.google.gson.JsonObject
 import com.google.gson.JsonSyntaxException
 import com.tidal.sdk.player.common.model.ApiError
 import com.tidal.sdk.tidalapi.generated.models.TrackFilesReadById403ResponseBodyErrorsInner.Code as ForbiddenCode
-import com.tidal.sdk.tidalapi.generated.models.TrackFilesReadById404ResponseBodyErrorsInner.Code as NotFoundCode
 import retrofit2.HttpException
 
 /**
@@ -44,6 +43,10 @@ internal class ApiErrorMapper(
         }
 
     companion object {
+        // Plain strings, so the mapping survives regenerating API models that no longer declare them.
+        private const val CONTENT_NOT_FOUND_CODE = "CONTENT_NOT_FOUND"
+        private const val NOT_FOUND_CODE = "NOT_FOUND"
+
         private fun mapCodeToSubStatus(code: String?): ApiError.SubStatus =
             when (code) {
                 ForbiddenCode.GEO_RESTRICTED.value ->
@@ -53,7 +56,8 @@ internal class ApiErrorMapper(
                 ForbiddenCode.CONCURRENT_PLAYBACK.value -> ApiError.SubStatus.NoStreamingPrivileges
                 ForbiddenCode.CLIENT_NOT_ENTITLED.value,
                 ForbiddenCode.PREREQUISITE_MISSING.value,
-                NotFoundCode.CONTENT_NOT_FOUND.value -> ApiError.SubStatus.GenericPlaybackError
+                CONTENT_NOT_FOUND_CODE,
+                NOT_FOUND_CODE -> ApiError.SubStatus.GenericPlaybackError
                 else -> ApiError.SubStatus.Unknown(-1)
             }
     }

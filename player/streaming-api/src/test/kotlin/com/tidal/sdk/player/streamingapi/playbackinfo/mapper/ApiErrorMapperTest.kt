@@ -6,6 +6,8 @@ import com.google.gson.Gson
 import com.tidal.sdk.player.common.model.ApiError
 import okhttp3.ResponseBody
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.ValueSource
 import org.mockito.kotlin.doReturn
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.verify
@@ -42,5 +44,28 @@ internal class ApiErrorMapperTest {
         verify(apiErrorFactory).fromJsonStringOrCause(errorBodyString, original)
         assertThat(actual).isSameAs(expected)
         verifyNoMoreInteractions(errorBody, response, original, expected, apiErrorFactory)
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = ["CONTENT_NOT_FOUND", "NOT_FOUND"])
+    fun mapJsonApiMapsNotFoundCodesToGenericPlaybackError(code: String) {
+        val errorBodyString = """{"errors":[{"status":"404","code":"$code","detail":"Gone"}]}"""
+        val errorBody = mock<ResponseBody> { on { string() } doReturn errorBodyString }
+        val response = mock<Response<*>> { on { it.errorBody() } doReturn errorBody }
+        val original = mock<HttpException> { on { it.response() } doReturn response }
+        val expected = mock<ApiError>()
+        whenever(
+                apiErrorFactory.create(
+                    original,
+                    404,
+                    ApiError.SubStatus.GenericPlaybackError,
+                    "Gone",
+                )
+            )
+            .thenReturn(expected)
+
+        val actual = apiErrorMapper.mapJsonApi(original)
+
+        assertThat(actual).isSameAs(expected)
     }
 }

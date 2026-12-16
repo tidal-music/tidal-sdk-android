@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- A playback info 404 with the generic `NOT_FOUND` error code maps to `GenericPlaybackError`, the same as `CONTENT_NOT_FOUND`. Before, it mapped to `Unknown(-1)`.
+
 ## [0.0.81] - 2026-12-14
 
 ### Security
