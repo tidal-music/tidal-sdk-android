@@ -1,6 +1,6 @@
 plugins {
     alias(libs.plugins.tidal.android.library)
-    alias(libs.plugins.google.devtools.ksp)
+    alias(libs.plugins.metro)
 }
 
 android {
@@ -21,10 +21,7 @@ dependencies {
     api(libs.tidal.sdk.auth)
     api(libs.tidal.sdk.eventproducer)
 
-    ksp(libs.dagger.compiler)
-
     implementation(project(":player:common-android"))
-    implementation(libs.dagger)
     implementation(libs.kotlinxCoroutinesCore)
     implementation(libs.okhttp.loggingInterceptor)
     implementation(libs.gson)

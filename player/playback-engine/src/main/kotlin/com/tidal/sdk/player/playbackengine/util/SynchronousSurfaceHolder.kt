@@ -1,9 +1,9 @@
 package com.tidal.sdk.player.playbackengine.util
 
 import android.view.SurfaceHolder
-import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
-import dagger.assisted.AssistedInject
+import dev.zacsweers.metro.Assisted
+import dev.zacsweers.metro.AssistedFactory
+import dev.zacsweers.metro.AssistedInject
 
 /** @see [Relevant ExoPlayer GitHub issue](https://github.com/google/ExoPlayer/issues/10880) */
 internal class SynchronousSurfaceHolder

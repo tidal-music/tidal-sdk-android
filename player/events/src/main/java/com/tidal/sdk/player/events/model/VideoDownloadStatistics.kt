@@ -6,9 +6,9 @@ import com.tidal.sdk.player.common.model.AudioMode
 import com.tidal.sdk.player.common.model.Extras
 import com.tidal.sdk.player.common.model.ProductType
 import com.tidal.sdk.player.common.model.VideoQuality
-import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
-import dagger.assisted.AssistedInject
+import dev.zacsweers.metro.Assisted
+import dev.zacsweers.metro.AssistedFactory
+import dev.zacsweers.metro.AssistedInject
 import java.util.UUID
 
 @Keep

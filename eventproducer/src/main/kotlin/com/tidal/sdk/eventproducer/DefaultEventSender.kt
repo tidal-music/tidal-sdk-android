@@ -4,14 +4,15 @@ import com.tidal.sdk.eventproducer.model.ConsentCategory
 import com.tidal.sdk.eventproducer.model.EventsConfigProvider
 import com.tidal.sdk.eventproducer.monitoring.MonitoringInfo
 import com.tidal.sdk.eventproducer.utils.CoroutineScopeCanceledException
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
-@Singleton
+@SingleIn(AppScope::class)
 internal class DefaultEventSender
 @Inject
 constructor(

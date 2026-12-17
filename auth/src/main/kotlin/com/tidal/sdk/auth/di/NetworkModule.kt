@@ -6,9 +6,10 @@ import com.tidal.sdk.auth.network.NetworkLogLevel
 import com.tidal.sdk.auth.util.AuthHttp
 import com.tidal.sdk.common.d
 import com.tidal.sdk.common.logger
-import dagger.Module
-import dagger.Provides
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 import kotlinx.serialization.json.Json
 import okhttp3.CertificatePinner
 import okhttp3.HttpUrl.Companion.toHttpUrl
@@ -17,13 +18,13 @@ import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 
-@Module
+@BindingContainer
 internal class NetworkModule {
 
     private val authHttp by lazy { AuthHttp() }
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun provideOkHttpClient(
         config: AuthConfig,
         okHttpClientCustomizer: (OkHttpClient.Builder) -> Unit,
@@ -43,7 +44,7 @@ internal class NetworkModule {
     }
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun provideRetrofit(config: AuthConfig, okHttpClient: OkHttpClient): Retrofit {
         val contentType = "application/json".toMediaType()
         val jsonConverter = Json { ignoreUnknownKeys = true }.asConverterFactory(contentType)

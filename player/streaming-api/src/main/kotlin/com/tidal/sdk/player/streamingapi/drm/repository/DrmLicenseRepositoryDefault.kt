@@ -2,7 +2,6 @@ package com.tidal.sdk.player.streamingapi.drm.repository
 
 import com.tidal.sdk.player.streamingapi.drm.api.DrmLicenseService
 import com.tidal.sdk.player.streamingapi.playbackinfo.mapper.ApiErrorMapper
-import dagger.Lazy
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.RequestBody.Companion.toRequestBody
 import retrofit2.HttpException
@@ -25,6 +24,6 @@ internal class DrmLicenseRepositoryDefault(
             val requestBody = payload.toRequestBody(octetStream)
             drmLicenseService.getWidevineLicense(licenseUrl, requestBody)
         } catch (e: HttpException) {
-            throw apiErrorMapperLazy.get().map(e)
+            throw apiErrorMapperLazy.value.map(e)
         }
 }

@@ -23,7 +23,6 @@ import com.tidal.sdk.tidalapi.generated.models.TrackManifestsAttributes
 import com.tidal.sdk.tidalapi.generated.models.TrackManifestsAttributes.Formats
 import com.tidal.sdk.tidalapi.generated.models.TrackManifestsAttributes.TrackPresentation
 import com.tidal.sdk.tidalapi.generated.models.VideoManifestsAttributes
-import dagger.Lazy
 import retrofit2.HttpException
 
 /**
@@ -94,7 +93,7 @@ internal class PlaybackInfoRepositoryDefault(
                 offlineValidUntil = -1,
             )
         } catch (e: HttpException) {
-            throw apiErrorMapperLazy.get().mapJsonApi(e)
+            throw apiErrorMapperLazy.value.mapJsonApi(e)
         }
 
     /**
@@ -244,7 +243,7 @@ internal class PlaybackInfoRepositoryDefault(
                 offlineValidUntil = -1,
             )
         } catch (e: HttpException) {
-            throw apiErrorMapperLazy.get().mapJsonApi(e)
+            throw apiErrorMapperLazy.value.mapJsonApi(e)
         }
 
     override suspend fun getBroadcastPlaybackInfo(
@@ -257,7 +256,7 @@ internal class PlaybackInfoRepositoryDefault(
                 .getBroadcastPlaybackInfo(djSessionId, audioQuality)
                 .copy(streamingSessionId = streamingSessionId)
         } catch (e: HttpException) {
-            throw apiErrorMapperLazy.get().map(e)
+            throw apiErrorMapperLazy.value.map(e)
         }
 
     override suspend fun getUC(itemId: String, streamingSessionId: String) =

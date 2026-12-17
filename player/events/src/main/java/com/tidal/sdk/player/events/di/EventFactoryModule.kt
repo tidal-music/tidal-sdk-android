@@ -44,18 +44,16 @@ import com.tidal.sdk.player.events.model.VideoPlaybackStatistics
 import com.tidal.sdk.player.events.util.ActiveMobileNetworkType
 import com.tidal.sdk.player.events.util.ActiveNetworkType
 import com.tidal.sdk.player.events.util.HardwarePlatform
-import dagger.MapKey
-import dagger.Module
-import dagger.Provides
-import dagger.Reusable
-import dagger.multibindings.IntoMap
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.IntoMap
+import dev.zacsweers.metro.MapKey
+import dev.zacsweers.metro.Provides
 import kotlin.reflect.KClass
 
-@Module
+@BindingContainer
 internal object EventFactoryModule {
 
     @Provides
-    @Reusable
     @IntoMap
     @EventFactoryKey(AudioDownloadStatistics.Payload::class)
     fun audioDownloadStatisticsEventFactory(
@@ -74,7 +72,6 @@ internal object EventFactoryModule {
         )
 
     @Provides
-    @Reusable
     @IntoMap
     @EventFactoryKey(VideoDownloadStatistics.Payload::class)
     fun videoDownloadStatisticsEventFactory(
@@ -93,7 +90,6 @@ internal object EventFactoryModule {
         )
 
     @Provides
-    @Reusable
     @IntoMap
     @EventFactoryKey(DrmLicenseFetch.Payload::class)
     fun drmLicenseFetchEventFactory(
@@ -111,22 +107,20 @@ internal object EventFactoryModule {
             drmLicenseFetchFactory,
         )
 
-    @Provides @Reusable fun hardwarePlatform() = HardwarePlatform(Build.MODEL, Build.MANUFACTURER)
+    @Provides
+    fun hardwarePlatform(): HardwarePlatform = HardwarePlatform(Build.MODEL, Build.MANUFACTURER)
 
     @Provides
-    @Reusable
-    fun activeNetworkType(connectivityManager: ConnectivityManager) =
+    fun activeNetworkType(connectivityManager: ConnectivityManager): ActiveNetworkType =
         ActiveNetworkType(connectivityManager)
 
     @Provides
-    @Reusable
-    fun activeMobileNetworkType(connectivityManager: ConnectivityManager) =
+    fun activeMobileNetworkType(connectivityManager: ConnectivityManager): ActiveMobileNetworkType =
         ActiveMobileNetworkType(connectivityManager)
 
-    @Provides @Reusable fun resources(context: Context) = context.resources
+    @Provides fun resources(context: Context): Resources = context.resources
 
     @Provides
-    @Reusable
     fun streamingSessionStartPayloadDecorator(
         streamingSessionStartDecoratedPayloadFactory:
             StreamingSessionStart.DecoratedPayload.Factory, // ktlint-disable max-line-length
@@ -135,7 +129,7 @@ internal object EventFactoryModule {
         resources: Resources,
         activeNetworkType: ActiveNetworkType,
         activeMobileNetworkType: ActiveMobileNetworkType,
-    ) =
+    ): StreamingSessionStartPayloadDecorator =
         StreamingSessionStartPayloadDecorator(
             streamingSessionStartDecoratedPayloadFactory,
             hardwarePlatform,
@@ -146,7 +140,6 @@ internal object EventFactoryModule {
         )
 
     @Provides
-    @Reusable
     @IntoMap
     @EventFactoryKey(StreamingSessionStart.Payload::class)
     fun streamingSessionStartEventFactory(
@@ -167,7 +160,6 @@ internal object EventFactoryModule {
         )
 
     @Provides
-    @Reusable
     @IntoMap
     @EventFactoryKey(StreamingSessionEnd.Payload::class)
     fun streamingSessionEndEventFactory(
@@ -186,7 +178,6 @@ internal object EventFactoryModule {
         )
 
     @Provides
-    @Reusable
     @IntoMap
     @EventFactoryKey(PlaybackInfoFetch.Payload::class)
     fun playbackInfoFetchEventFactory(
@@ -205,7 +196,6 @@ internal object EventFactoryModule {
         )
 
     @Provides
-    @Reusable
     @IntoMap
     @EventFactoryKey(UCPlaybackSession.Payload::class)
     fun ucPlaybackSessionEventFactory(
@@ -224,7 +214,6 @@ internal object EventFactoryModule {
         )
 
     @Provides
-    @Reusable
     @IntoMap
     @EventFactoryKey(AudioPlaybackSession.Payload::class)
     fun audioPlaybackSessionEventFactory(
@@ -243,7 +232,6 @@ internal object EventFactoryModule {
         )
 
     @Provides
-    @Reusable
     @IntoMap
     @EventFactoryKey(BroadcastPlaybackSession.Payload::class)
     fun broadcastPlaybackSessionEventFactory(
@@ -262,7 +250,6 @@ internal object EventFactoryModule {
         )
 
     @Provides
-    @Reusable
     @IntoMap
     @EventFactoryKey(UCPlaybackStatistics.Payload::class)
     fun ucPlaybackStatisticsEventFactory(
@@ -281,7 +268,6 @@ internal object EventFactoryModule {
         )
 
     @Provides
-    @Reusable
     @IntoMap
     @EventFactoryKey(VideoPlaybackSession.Payload::class)
     fun videoPlaybackSessionEventFactory(
@@ -300,7 +286,6 @@ internal object EventFactoryModule {
         )
 
     @Provides
-    @Reusable
     @IntoMap
     @EventFactoryKey(AudioPlaybackStatistics.Payload::class)
     fun audioPlaybackStatisticsEventFactory(
@@ -319,7 +304,6 @@ internal object EventFactoryModule {
         )
 
     @Provides
-    @Reusable
     @IntoMap
     @EventFactoryKey(BroadcastPlaybackStatistics.Payload::class)
     fun broadcastPlaybackStatisticsEventFactory(
@@ -338,7 +322,6 @@ internal object EventFactoryModule {
         )
 
     @Provides
-    @Reusable
     @IntoMap
     @EventFactoryKey(VideoPlaybackStatistics.Payload::class)
     fun videoPlaybackStatisticsEventFactory(
@@ -357,7 +340,6 @@ internal object EventFactoryModule {
         )
 
     @Provides
-    @Reusable
     @IntoMap
     @EventFactoryKey(NotStartedPlaybackStatistics.Payload::class)
     fun errorPlaybackStatisticsEventFactory(

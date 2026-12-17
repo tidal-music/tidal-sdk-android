@@ -1,19 +1,20 @@
 package com.tidal.sdk.eventproducer.di
 
 import com.tidal.sdk.eventproducer.network.service.SqsService
-import dagger.Module
-import dagger.Provides
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 import java.net.URI
-import javax.inject.Singleton
 import okhttp3.OkHttpClient
 import retrofit2.Converter
 import retrofit2.Retrofit
 
-@Module
+@BindingContainer
 internal class NetworkModule {
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun provideSqsService(
         tlConsumerUri: URI,
         okhttpClient: OkHttpClient,

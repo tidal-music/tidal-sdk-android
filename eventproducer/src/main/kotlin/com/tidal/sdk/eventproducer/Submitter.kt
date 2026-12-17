@@ -8,11 +8,12 @@ import com.tidal.sdk.eventproducer.model.MonitoringEventType
 import com.tidal.sdk.eventproducer.repository.EventsRepository
 import com.tidal.sdk.eventproducer.utils.EventSizeValidator
 import com.tidal.sdk.eventproducer.utils.HeadersUtils
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import java.util.*
-import javax.inject.Inject
-import javax.inject.Singleton
 
-@Singleton
+@SingleIn(AppScope::class)
 internal class Submitter
 @Inject
 constructor(

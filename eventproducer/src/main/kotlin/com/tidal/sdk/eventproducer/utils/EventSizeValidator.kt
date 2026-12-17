@@ -2,10 +2,8 @@ package com.tidal.sdk.eventproducer.utils
 
 import com.squareup.moshi.Moshi
 import com.tidal.sdk.eventproducer.model.Event
-import dagger.Reusable
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@Reusable
 internal class EventSizeValidator @Inject constructor(private val moshi: Moshi) {
 
     fun isEventSizeValid(event: Event): Boolean {

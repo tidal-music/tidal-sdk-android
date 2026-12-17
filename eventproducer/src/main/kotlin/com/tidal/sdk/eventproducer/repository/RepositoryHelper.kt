@@ -8,12 +8,13 @@ import com.tidal.sdk.eventproducer.model.Event
 import com.tidal.sdk.eventproducer.monitoring.MonitoringInfo
 import com.tidal.sdk.eventproducer.utils.DatabaseSizeChecker
 import com.tidal.sdk.eventproducer.utils.HeadersUtils
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import java.util.UUID
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.coroutines.runBlocking
 
-@Singleton
+@SingleIn(AppScope::class)
 internal class RepositoryHelper
 @Inject
 constructor(

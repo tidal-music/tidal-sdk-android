@@ -14,10 +14,11 @@ import com.tidal.sdk.eventproducer.network.service.SendMessageBatchResponse
 import com.tidal.sdk.eventproducer.network.service.SqsService
 import com.tidal.sdk.eventproducer.utils.SqsRequestParametersConverter
 import com.tidal.sdk.eventproducer.utils.safeRequest
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 internal class EventsRepository
 @Inject
 constructor(

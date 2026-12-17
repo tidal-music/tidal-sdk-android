@@ -10,26 +10,26 @@ import com.tidal.sdk.player.playbackengine.model.BufferConfiguration
 import com.tidal.sdk.player.playbackengine.player.renderer.PlayerRenderersFactory
 import com.tidal.sdk.player.playbackengine.player.renderer.audio.fallback.FallbackAudioRendererFactory
 import com.tidal.sdk.player.playbackengine.player.renderer.video.MediaCodecVideoRendererFactory
-import dagger.Module
-import dagger.Provides
-import dagger.Reusable
-import javax.inject.Named
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Named
+import dev.zacsweers.metro.Provides
 import kotlin.time.DurationUnit
 
-@Module
+@BindingContainer
 internal object RendererModule {
 
     @Provides
-    @Reusable
-    fun mediaCodecVideoRendererFactory(context: Context) = MediaCodecVideoRendererFactory(context)
+    fun mediaCodecVideoRendererFactory(context: Context): MediaCodecVideoRendererFactory =
+        MediaCodecVideoRendererFactory(context)
 
     @Provides
-    @Reusable
-    fun audioCapabilities(context: Context) = AudioCapabilities.getCapabilities(context)
+    fun audioCapabilities(context: Context): AudioCapabilities =
+        AudioCapabilities.getCapabilities(context)
 
     @Provides
-    @Reusable
-    fun defaultAudioTrackBufferSizeProvider(bufferConfiguration: BufferConfiguration) =
+    fun defaultAudioTrackBufferSizeProvider(
+        bufferConfiguration: BufferConfiguration
+    ): DefaultAudioTrackBufferSizeProvider =
         DefaultAudioTrackBufferSizeProvider.Builder()
             .setMinPcmBufferDurationUs(
                 bufferConfiguration.audioTrackBuffer.toInt(DurationUnit.MICROSECONDS)
@@ -39,7 +39,7 @@ internal object RendererModule {
             )
             .build()
 
-    @Provides @Reusable fun audioProcessors() = emptyArray<AudioProcessor>()
+    @Provides fun audioProcessors(): Array<AudioProcessor> = emptyArray<AudioProcessor>()
 
     @Provides
     @ExtendedExoPlayerComponent.Scoped
@@ -48,7 +48,7 @@ internal object RendererModule {
         audioProcessors: Array<AudioProcessor>,
         defaultAudioTrackBufferSizeProvider: DefaultAudioTrackBufferSizeProvider,
         @Named("enableFloatOutput") enableFloatOutput: Boolean,
-    ) =
+    ): DefaultAudioSink =
         DefaultAudioSink.Builder()
             .setAudioCapabilities(audioCapabilities)
             .setAudioProcessors(audioProcessors)
@@ -58,15 +58,14 @@ internal object RendererModule {
             .build()
 
     @Provides
-    @Reusable
     fun fallbackAudioRendererFactory(
         context: Context,
         defaultAudioSink: DefaultAudioSink,
         @Named("enableDecoderFallback") enableDecoderFallback: Boolean,
-    ) = FallbackAudioRendererFactory(context, defaultAudioSink, enableDecoderFallback)
+    ): FallbackAudioRendererFactory =
+        FallbackAudioRendererFactory(context, defaultAudioSink, enableDecoderFallback)
 
     @Provides
-    @Reusable
     @Suppress("SpreadOperator")
     fun renderersFactory(
         mediaCodecVideoRendererFactory: MediaCodecVideoRendererFactory,

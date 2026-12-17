@@ -8,30 +8,31 @@ import com.tidal.sdk.eventproducer.events.EventsLocalDataSource
 import com.tidal.sdk.eventproducer.model.EventsConfigProvider
 import com.tidal.sdk.eventproducer.monitoring.MonitoringLocalDataSource
 import com.tidal.sdk.eventproducer.utils.DatabaseSizeChecker
-import dagger.Module
-import dagger.Provides
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 
-@Module
+@BindingContainer
 internal class DatabaseModule {
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun provideEventsDatabase(context: Context): EventsDatabase =
         Room.databaseBuilder(context, EventsDatabase::class.java, EVENTS_DATABASE_NAME).build()
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun provideEventLocalDataSource(db: EventsDatabase): EventsLocalDataSource = db.eventDao()
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun provideMonitoringDataSource(db: EventsDatabase): MonitoringLocalDataSource {
         return db.monitoringDao()
     }
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun provideDatabaseSizeChecker(
         db: EventsDatabase,
         configProvider: EventsConfigProvider,

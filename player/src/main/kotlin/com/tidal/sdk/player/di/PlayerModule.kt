@@ -9,20 +9,17 @@ import com.tidal.sdk.player.common.model.Extra
 import com.tidal.sdk.player.commonandroid.Base64Codec
 import com.tidal.sdk.player.commonandroid.TrueTimeWrapper
 import com.tidal.sdk.player.serialization.ExtrasSerializationAdapter
-import dagger.Module
-import dagger.Provides
-import dagger.Reusable
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
 
-@Module
+@BindingContainer
 internal object PlayerModule {
 
     @Provides
-    @Reusable
     fun connectivityManager(context: Context): ConnectivityManager =
         context.getSystemService(ConnectivityManager::class.java)
 
     @Provides
-    @Reusable
     fun gson(): Gson {
         return GsonBuilder()
             .disableHtmlEscaping()
@@ -30,9 +27,9 @@ internal object PlayerModule {
             .create()
     }
 
-    @Provides @Reusable fun uuidWrapper() = UUIDWrapper()
+    @Provides fun uuidWrapper(): UUIDWrapper = UUIDWrapper()
 
-    @Provides @Reusable fun trueTimeWrapper() = TrueTimeWrapper()
+    @Provides fun trueTimeWrapper(): TrueTimeWrapper = TrueTimeWrapper()
 
-    @Provides @Reusable fun base64Codec() = Base64Codec()
+    @Provides fun base64Codec(): Base64Codec = Base64Codec()
 }

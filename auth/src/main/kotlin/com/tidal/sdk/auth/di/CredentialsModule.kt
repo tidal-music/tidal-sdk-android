@@ -8,29 +8,30 @@ import com.tidal.sdk.auth.util.RetryPolicy
 import com.tidal.sdk.auth.util.TimeProvider
 import com.tidal.sdk.auth.util.UpgradeTokenRetryPolicy
 import com.tidal.sdk.common.TidalMessage
-import dagger.Module
-import dagger.Provides
-import javax.inject.Named
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Named
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.sync.Mutex
 import retrofit2.Retrofit
 
-@Module
+@BindingContainer
 internal class CredentialsModule {
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     @Named("upgrade")
     fun provideUpgradeRetryPolicy(): RetryPolicy = UpgradeTokenRetryPolicy()
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun provideTokenService(retrofit: Retrofit): TokenService {
         return retrofit.create(TokenService::class.java)
     }
 
-    @Singleton
+    @SingleIn(AppScope::class)
     @Provides
     fun provideTokenRepository(
         authConfig: AuthConfig,
@@ -41,7 +42,7 @@ internal class CredentialsModule {
         @Named("upgrade") upgradeBackoffPolicy: RetryPolicy,
         mutex: Mutex,
         bus: MutableSharedFlow<TidalMessage>,
-    ) =
+    ): TokenRepository =
         TokenRepository(
             authConfig,
             timeProvider,

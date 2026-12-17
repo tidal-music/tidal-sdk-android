@@ -8,109 +8,103 @@ import com.tidal.sdk.player.auth.AuthorizationInterceptor
 import com.tidal.sdk.player.auth.DefaultAuthenticator
 import com.tidal.sdk.player.auth.RequestAuthorizationDelegate
 import com.tidal.sdk.player.interceptor.NonIntrusiveHttpLoggingInterceptor
-import dagger.Lazy
-import dagger.Module
-import dagger.Provides
-import dagger.Reusable
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Named
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.Qualifier
+import dev.zacsweers.metro.SingleIn
 import java.io.File
-import javax.inject.Named
-import javax.inject.Qualifier
-import javax.inject.Singleton
 import okhttp3.Cache
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 
-@Module
+@BindingContainer
 internal object NetworkModule {
 
     @Provides
-    @Reusable
     @Named("appSpecificCacheDir")
-    fun appSpecificCacheDir(context: Context) = context.cacheDir
+    fun appSpecificCacheDir(context: Context): File = context.cacheDir
 
     @Provides
-    @Reusable
     @Named("okHttpCacheDir")
-    fun okHttpCacheDir(@Named("appSpecificCacheDir") appSpecificCacheDir: File) =
+    fun okHttpCacheDir(@Named("appSpecificCacheDir") appSpecificCacheDir: File): File =
         File(appSpecificCacheDir, OKHTTP_CACHE_DIR)
 
     @Provides
-    @Reusable
-    fun cache(@Named("okHttpCacheDir") okHttpCacheDir: File) =
+    fun cache(@Named("okHttpCacheDir") okHttpCacheDir: File): Cache =
         Cache(okHttpCacheDir, OKHTTP_CACHE_SIZE)
 
     @Provides
-    @Reusable
-    fun endpointsRequiringCredentialLevels(@Named("apiEndpoint") apiEndpoint: String) =
+    fun endpointsRequiringCredentialLevels(
+        @Named("apiEndpoint") apiEndpoint: String
+    ): Map<String, Set<Credentials.Level>> =
         mapOf("${apiEndpoint}rt/connect" to setOf(Credentials.Level.USER))
 
     @Provides
-    @Reusable
     fun requestAuthorizationDelegate(
         endpointsRequiringCredentialLevels:
             @JvmSuppressWildcards
             Map<String, Set<Credentials.Level>>
-    ) = RequestAuthorizationDelegate(endpointsRequiringCredentialLevels)
+    ): RequestAuthorizationDelegate =
+        RequestAuthorizationDelegate(endpointsRequiringCredentialLevels)
 
     @Provides
-    @Reusable
     fun authorizationInterceptor(
         credentialsProvider: CredentialsProvider,
         requestAuthorizationDelegate: RequestAuthorizationDelegate,
-    ) = AuthorizationInterceptor(credentialsProvider, requestAuthorizationDelegate)
+    ): AuthorizationInterceptor =
+        AuthorizationInterceptor(credentialsProvider, requestAuthorizationDelegate)
 
     @Provides
-    @Reusable
     fun defaultAuthenticator(
         gson: Gson,
         credentialsProvider: CredentialsProvider,
         requestAuthorizationDelegate: RequestAuthorizationDelegate,
-    ) = DefaultAuthenticator(gson, credentialsProvider, requestAuthorizationDelegate)
+    ): DefaultAuthenticator =
+        DefaultAuthenticator(gson, credentialsProvider, requestAuthorizationDelegate)
 
     @Provides
-    @Reusable
     @Named("basicLevelHttpLoggingInterceptor")
-    fun basicLevelHttpLoggingInterceptor() =
+    fun basicLevelHttpLoggingInterceptor(): HttpLoggingInterceptor =
         HttpLoggingInterceptor().setLevel(HttpLoggingInterceptor.Level.BASIC)
 
     @Provides
-    @Reusable
     @Named("bodyLevelHttpLoggingInterceptor")
-    fun bodyLevelHttpLoggingInterceptor() =
+    fun bodyLevelHttpLoggingInterceptor(): HttpLoggingInterceptor =
         HttpLoggingInterceptor().setLevel(HttpLoggingInterceptor.Level.BODY)
 
     @Provides
-    @Reusable
     fun nonIntrusiveHttpLoggingInterceptor(
         @Named("basicLevelHttpLoggingInterceptor")
         basicLevelHttpLoggingInterceptor: HttpLoggingInterceptor,
         @Named("bodyLevelHttpLoggingInterceptor")
         bodyLevelHttpLoggingInterceptor: HttpLoggingInterceptor,
-    ) =
+    ): NonIntrusiveHttpLoggingInterceptor =
         NonIntrusiveHttpLoggingInterceptor(
             basicLevelHttpLoggingInterceptor,
             bodyLevelHttpLoggingInterceptor,
         )
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     @Local
     fun okHttpClient(
         okHttpClient: OkHttpClient,
         @Named("isDebuggable") isDebuggable: Boolean,
         httpLoggingInterceptor: Lazy<NonIntrusiveHttpLoggingInterceptor>,
-    ) =
+    ): OkHttpClient =
         okHttpClient
             .newBuilder()
             .apply {
                 if (isDebuggable) {
-                    addNetworkInterceptor(httpLoggingInterceptor.get())
+                    addNetworkInterceptor(httpLoggingInterceptor.value)
                 }
             }
             .build()
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     @LocalWithAuth
     fun okHttpClientWithAuth(
         @Local okHttpClient: OkHttpClient,
@@ -118,25 +112,25 @@ internal object NetworkModule {
         defaultAuthenticator: DefaultAuthenticator,
         @Named("isDebuggable") isDebuggable: Boolean,
         httpLoggingInterceptor: Lazy<NonIntrusiveHttpLoggingInterceptor>,
-    ) =
+    ): OkHttpClient =
         okHttpClient
             .newBuilder()
             .addInterceptor(authorizationInterceptor)
             .authenticator(defaultAuthenticator)
             .apply {
                 if (isDebuggable) {
-                    addNetworkInterceptor(httpLoggingInterceptor.get())
+                    addNetworkInterceptor(httpLoggingInterceptor.value)
                 }
             }
             .build()
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     @LocalWithCacheAndAuth
     fun okHttpClientWithCacheAndAuth(
         @LocalWithAuth okHttpClient: OkHttpClient,
         okHttpCache: Cache,
-    ) = okHttpClient.newBuilder().cache(okHttpCache).build()
+    ): OkHttpClient = okHttpClient.newBuilder().cache(okHttpCache).build()
 }
 
 private const val OKHTTP_CACHE_DIR = "okhttp"

@@ -13,14 +13,15 @@ import com.tidal.sdk.player.playbackengine.player.CacheProvider
 import com.tidal.sdk.player.streamingapi.StreamingApi
 import com.tidal.sdk.player.streamingapi.StreamingApiTimeoutConfig
 import com.tidal.sdk.player.streamingprivileges.StreamingPrivileges
-import dagger.BindsInstance
-import dagger.Component
-import javax.inject.Named
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.DependencyGraph
+import dev.zacsweers.metro.Named
+import dev.zacsweers.metro.Provides
 import okhttp3.OkHttpClient
 
-@Component(
-    modules =
+@DependencyGraph(
+    AppScope::class,
+    bindingContainers =
         [
             PlayerModule::class,
             EventReporterModule::class,
@@ -28,9 +29,8 @@ import okhttp3.OkHttpClient
             PlaybackEngineModule::class,
             StreamingApiModule::class,
             StreamingPrivilegesModule::class,
-        ]
+        ],
 )
-@Singleton
 internal interface PlayerComponent {
 
     val configuration: Configuration
@@ -38,30 +38,30 @@ internal interface PlayerComponent {
     val streamingApi: StreamingApi
     val streamingPrivileges: StreamingPrivileges
 
-    @Component.Factory
+    @DependencyGraph.Factory
     interface Factory {
 
         @Suppress("LongParameterList")
         fun create(
-            @BindsInstance context: Context,
-            @BindsInstance credentialsProvider: CredentialsProvider,
-            @BindsInstance eventSender: EventSender,
-            @BindsInstance @Named("enableDecoderFallback") enableDecoderFallback: Boolean,
-            @BindsInstance @Named("enableFloatOutput") enableFloatOutput: Boolean,
-            @BindsInstance @Named("enableCrossfade") enableCrossfade: Boolean,
-            @BindsInstance userClientIdSupplier: (() -> Int)?,
-            @BindsInstance version: String,
-            @BindsInstance bufferConfiguration: BufferConfiguration,
-            @BindsInstance assetTimeoutConfig: AssetTimeoutConfig,
-            @BindsInstance streamingApiTimeoutConfig: StreamingApiTimeoutConfig,
-            @BindsInstance cacheProvider: CacheProvider,
-            @BindsInstance @Named("isOfflineMode") isOfflineMode: Boolean,
-            @BindsInstance okHttpClient: OkHttpClient,
-            @BindsInstance @Named("isDebuggable") isDebuggable: Boolean,
-            @BindsInstance playbackPrivilegeProvider: PlaybackPrivilegeProvider,
-            @BindsInstance offlinePlayProvider: OfflinePlayProvider?,
-            @BindsInstance @Named("apiEndpoint") apiEndpoint: String,
-            @BindsInstance @Named("openApiEndpoint") openApiEndpoint: String,
+            @Provides context: Context,
+            @Provides credentialsProvider: CredentialsProvider,
+            @Provides eventSender: EventSender,
+            @Provides @Named("enableDecoderFallback") enableDecoderFallback: Boolean,
+            @Provides @Named("enableFloatOutput") enableFloatOutput: Boolean,
+            @Provides @Named("enableCrossfade") enableCrossfade: Boolean,
+            @Provides userClientIdSupplier: (() -> Int)?,
+            @Provides version: String,
+            @Provides bufferConfiguration: BufferConfiguration,
+            @Provides assetTimeoutConfig: AssetTimeoutConfig,
+            @Provides streamingApiTimeoutConfig: StreamingApiTimeoutConfig,
+            @Provides cacheProvider: CacheProvider,
+            @Provides @Named("isOfflineMode") isOfflineMode: Boolean,
+            @Provides okHttpClient: OkHttpClient,
+            @Provides @Named("isDebuggable") isDebuggable: Boolean,
+            @Provides playbackPrivilegeProvider: PlaybackPrivilegeProvider,
+            @Provides offlinePlayProvider: OfflinePlayProvider?,
+            @Provides @Named("apiEndpoint") apiEndpoint: String,
+            @Provides @Named("openApiEndpoint") openApiEndpoint: String,
         ): PlayerComponent
     }
 }

@@ -4,16 +4,16 @@ import android.content.Context
 import com.tidal.sdk.auth.CredentialsProvider
 import com.tidal.sdk.eventproducer.EventProducer
 import com.tidal.sdk.eventproducer.model.EventsConfigProvider
-import dagger.BindsInstance
-import dagger.Component
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.DependencyGraph
+import dev.zacsweers.metro.Provides
 import java.net.URI
-import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import okhttp3.OkHttpClient
 
-@Singleton
-@Component(
-    modules =
+@DependencyGraph(
+    AppScope::class,
+    bindingContainers =
         [
             DatabaseModule::class,
             EventProducerModule::class,
@@ -21,21 +21,21 @@ import okhttp3.OkHttpClient
             OkHttpModule::class,
             ConvertersModule::class,
             UtilsModule::class,
-        ]
+        ],
 )
 internal interface EventsComponent {
 
     fun inject(eventsSender: EventProducer)
 
-    @Component.Factory
+    @DependencyGraph.Factory
     interface Factory {
         fun create(
-            @BindsInstance context: Context,
-            @BindsInstance coroutineScope: CoroutineScope,
-            @BindsInstance credentialsProvider: CredentialsProvider,
-            @BindsInstance configProvider: EventsConfigProvider,
-            @BindsInstance tlConsumerUri: URI,
-            @BindsInstance okHttpClientCustomizer: (OkHttpClient.Builder) -> Unit,
+            @Provides context: Context,
+            @Provides coroutineScope: CoroutineScope,
+            @Provides credentialsProvider: CredentialsProvider,
+            @Provides configProvider: EventsConfigProvider,
+            @Provides tlConsumerUri: URI,
+            @Provides okHttpClientCustomizer: (OkHttpClient.Builder) -> Unit,
         ): EventsComponent
     }
 }

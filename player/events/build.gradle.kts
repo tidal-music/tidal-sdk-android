@@ -1,6 +1,6 @@
 plugins {
     alias(libs.plugins.tidal.android.library)
-    alias(libs.plugins.google.devtools.ksp)
+    alias(libs.plugins.metro)
     alias(libs.plugins.kotlin.plugin.serialization)
 }
 
@@ -19,7 +19,6 @@ dependencies {
     implementation(libs.gson)
     implementation(project(":player:common"))
     implementation(project(":player:common-android"))
-    implementation(libs.dagger)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.tidal.sdk.auth)
     implementation(libs.tidal.sdk.eventproducer)
@@ -32,6 +31,4 @@ dependencies {
     testImplementation(project(":player:testutil"))
 
     androidTestImplementation(project(":player:testutil"))
-
-    ksp(libs.dagger.compiler)
 }

@@ -11,56 +11,56 @@ import com.tidal.sdk.player.commonandroid.Base64Codec
 import com.tidal.sdk.player.commonandroid.TrueTimeWrapper
 import com.tidal.sdk.player.commonandroid.jwt.Base64JwtDecoder
 import com.tidal.sdk.player.events.ClientSupplier
+import com.tidal.sdk.player.events.EventReporter
 import com.tidal.sdk.player.events.EventReporterModuleRoot
 import com.tidal.sdk.player.events.UserSupplier
-import dagger.Module
-import dagger.Provides
-import dagger.Reusable
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import okhttp3.OkHttpClient
 
-@Module
+@BindingContainer
 internal object EventReporterModule {
 
     @Provides
-    @Reusable
-    fun base64JwtDecoder(base64Codec: Base64Codec) = Base64JwtDecoder(base64Codec)
+    fun base64JwtDecoder(base64Codec: Base64Codec): Base64JwtDecoder = Base64JwtDecoder(base64Codec)
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun userSupplier(
         base64JwtDecoder: Base64JwtDecoder,
         credentialsProvider: CredentialsProvider,
         userClientIdSupplier: (() -> Int)?,
-    ) = UserSupplier(base64JwtDecoder, credentialsProvider, userClientIdSupplier)
+    ): UserSupplier = UserSupplier(base64JwtDecoder, credentialsProvider, userClientIdSupplier)
 
     @Provides
-    @Reusable
     fun uiModeManager(context: Context): UiModeManager =
         context.getSystemService(UiModeManager::class.java)
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun clientSupplier(
         context: Context,
         uiModeManager: UiModeManager,
         base64JwtDecoder: Base64JwtDecoder,
         credentialsProvider: CredentialsProvider,
         version: String,
-    ) = ClientSupplier(context, uiModeManager, base64JwtDecoder, credentialsProvider, version)
+    ): ClientSupplier =
+        ClientSupplier(context, uiModeManager, base64JwtDecoder, credentialsProvider, version)
 
-    @Provides @Reusable fun coroutineDispatcher() = Dispatchers.Default
+    @Provides fun coroutineDispatcher(): CoroutineDispatcher = Dispatchers.Default
 
     @Provides
-    @Singleton
-    fun coroutineScope(coroutineDispatcher: CoroutineDispatcher) =
+    @SingleIn(AppScope::class)
+    fun coroutineScope(coroutineDispatcher: CoroutineDispatcher): CoroutineScope =
         CoroutineScope(coroutineDispatcher)
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun eventReporter(
         context: Context,
         connectivityManager: ConnectivityManager,
@@ -72,7 +72,7 @@ internal object EventReporterModule {
         trueTimeWrapper: TrueTimeWrapper,
         eventSender: EventSender,
         coroutineScope: CoroutineScope,
-    ) =
+    ): EventReporter =
         EventReporterModuleRoot(
                 context,
                 connectivityManager,

@@ -1,6 +1,6 @@
 plugins {
     alias(libs.plugins.tidal.android.library)
-    alias(libs.plugins.google.devtools.ksp)
+    alias(libs.plugins.metro)
 }
 
 android {
@@ -10,7 +10,6 @@ android {
 }
 
 dependencies {
-    compileOnly(libs.dagger)
     compileOnly(libs.androidx.annotations)
 
     implementation(libs.okhttp.okhttp)
@@ -27,6 +26,4 @@ dependencies {
 
     androidTestImplementation(libs.test.androidx.junit)
     androidTestImplementation(libs.test.androidx.espresso.core)
-
-    ksp(libs.dagger.compiler)
 }

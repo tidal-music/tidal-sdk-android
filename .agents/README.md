@@ -30,7 +30,7 @@ The same `.md` files drive local dev (`sq agents review` on a feature branch), C
 
 ## What's in `checks/`
 
-Rules ported from the TIDAL Android client's `.agents/checks/` and adapted to the SDK's reality (Kotlin 2.x, Dagger + KSP, JUnit 5 + mockito-kotlin, library modules instead of an Android app):
+Rules ported from the TIDAL Android client's `.agents/checks/` and adapted to the SDK's reality (Kotlin 2.x, Metro, JUnit 5 + mockito-kotlin, library modules instead of an Android app):
 
 ### Kotlin language-level (copied verbatim — generic enough to apply everywhere)
 
@@ -71,7 +71,7 @@ If a future SDK module grows enough UI surface to warrant its own architecture /
 These are SDK-wide overrides the source skills don't know about. Each check file restates the relevant ones in its own `## What NOT to flag`, but they're collected here so a reviewer can see the policy at a glance.
 
 - **Test framework**: JUnit 5 + mockito-kotlin + AssertJ-style assertions. Examples use `mock<T>()` / `whenever(...).thenReturn(...)` / `verify(...)`. Not MockK, not Truth.
-- **DI**: Dagger (`dagger.compiler` via KSP). Not Anvil, not Hilt.
+- **DI**: Metro (`dev.zacsweers.metro` compiler plugin). Not Dagger, Anvil or Hilt.
 - **Annotation processing**: KSP everywhere. Flag any new `kapt` usage per `android-build-tooling`.
 - **Coroutine scopes**: long-lived scopes are SDK-owned and injected; do not introduce `viewModelScope` in non-demo modules.
 - **`runBlocking`**: any new call site needs explicit human approval, even at framework boundaries. Pre-existing call sites are tolerated. See `android-coroutine-scopes`.

@@ -7,16 +7,13 @@ import com.tidal.sdk.player.streamingapi.playbackinfo.repository.PlaybackInfoRep
 import com.tidal.sdk.player.streamingapi.playbackinfo.repository.PlaybackInfoRepositoryDefault
 import com.tidal.sdk.tidalapi.generated.apis.TrackManifests
 import com.tidal.sdk.tidalapi.generated.apis.VideoManifests
-import dagger.Lazy
-import dagger.Module
-import dagger.Provides
-import dagger.Reusable
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
 
-@Module
+@BindingContainer
 internal object PlaybackInfoModule {
 
     @Provides
-    @Reusable
     fun providePlaybackInfoRepository(
         offlinePlaybackInfoProvider: OfflinePlaybackInfoProvider?,
         playbackInfoService: PlaybackInfoService,

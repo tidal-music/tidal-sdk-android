@@ -11,12 +11,10 @@ import com.tidal.sdk.player.streamingapi.DrmLicenseFactory
 import com.tidal.sdk.player.streamingapi.drm.api.DrmLicenseService
 import com.tidal.sdk.player.streamingapi.drm.api.DrmLicenseServiceStub
 import com.tidal.sdk.player.streamingapi.playbackinfo.mapper.ApiErrorMapper
-import dagger.Lazy
 import kotlinx.coroutines.runBlocking
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.jupiter.api.Test
 import org.mockito.kotlin.any
-import org.mockito.kotlin.doReturn
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.whenever
 import retrofit2.HttpException
@@ -27,7 +25,7 @@ internal class DrmLicenseRepositoryDefaultTest {
 
     private val drmLicenseService = DrmLicenseServiceStub()
 
-    private val apiErrorMapperLazy = { mock<ApiErrorMapper>() }
+    private val apiErrorMapperLazy = lazy { mock<ApiErrorMapper>() }
 
     private val drmLicenseRepository =
         DrmLicenseRepositoryDefault(drmLicenseService, apiErrorMapperLazy)
@@ -36,7 +34,7 @@ internal class DrmLicenseRepositoryDefaultTest {
     fun getDrmLicenseShouldThrowWhenUncaughtExceptionIsThrown() = runBlocking {
         val mockService = mock<DrmLicenseService>()
         val mockApiErrorMapper = mock<ApiErrorMapper>()
-        val mockLazy = mock<Lazy<ApiErrorMapper>> { on { get() } doReturn mockApiErrorMapper }
+        val mockLazy = lazyOf(mockApiErrorMapper)
 
         val repository = DrmLicenseRepositoryDefault(mockService, mockLazy)
 

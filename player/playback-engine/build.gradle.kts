@@ -1,6 +1,6 @@
 plugins {
     alias(libs.plugins.tidal.android.library)
-    alias(libs.plugins.google.devtools.ksp)
+    alias(libs.plugins.metro)
 }
 
 android {
@@ -13,9 +13,6 @@ android {
 }
 
 dependencies {
-    ksp(libs.dagger.compiler)
-    kspAndroidTest(libs.dagger.compiler)
-
     compileOnly(libs.androidx.annotations)
 
     implementation(project(":player:common"))
@@ -37,7 +34,6 @@ dependencies {
     implementation(libs.tidal.exoPlayer.dash)
     implementation(libs.tidal.exoPlayer.hls)
     implementation(libs.tidal.exoPlayer.extension.okhttp)
-    implementation(libs.dagger)
 
     testImplementation(libs.test.assertk)
     testImplementation(libs.test.mockito.kotlin)

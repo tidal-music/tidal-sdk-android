@@ -9,6 +9,7 @@ import com.tidal.sdk.player.commonandroid.Base64Codec
 import com.tidal.sdk.player.commonandroid.TrueTimeWrapper
 import com.tidal.sdk.player.events.EventReporter
 import com.tidal.sdk.player.offlineplay.OfflinePlayProvider
+import com.tidal.sdk.player.playbackengine.PlaybackEngine
 import com.tidal.sdk.player.playbackengine.PlaybackEngineModuleRoot
 import com.tidal.sdk.player.playbackengine.model.AssetTimeoutConfig
 import com.tidal.sdk.player.playbackengine.model.BufferConfiguration
@@ -17,27 +18,31 @@ import com.tidal.sdk.player.playbackengine.playbackprivilege.PlaybackPrivilegePr
 import com.tidal.sdk.player.playbackengine.player.CacheProvider
 import com.tidal.sdk.player.streamingapi.StreamingApi
 import com.tidal.sdk.player.streamingprivileges.StreamingPrivileges
-import dagger.Module
-import dagger.Provides
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Named
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 import java.io.File
-import javax.inject.Named
-import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableSharedFlow
 import okhttp3.OkHttpClient
 
-@Module
+@BindingContainer
 internal object PlaybackEngineModule {
 
-    @Provides @Singleton fun events() = MutableSharedFlow<Event>()
+    @Provides
+    @SingleIn(AppScope::class)
+    fun events(): MutableSharedFlow<Event> = MutableSharedFlow<Event>()
 
     @Provides
-    @Singleton
-    fun configuration(@Named("isOfflineMode") isOfflineMode: Boolean) = Configuration(isOfflineMode)
+    @SingleIn(AppScope::class)
+    fun configuration(@Named("isOfflineMode") isOfflineMode: Boolean): Configuration =
+        Configuration(isOfflineMode)
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun playbackEngine(
         context: Context,
         connectivityManager: ConnectivityManager,
@@ -63,7 +68,7 @@ internal object PlaybackEngineModule {
         base64Codec: Base64Codec,
         coroutineDispatcher: CoroutineDispatcher,
         coroutineScope: CoroutineScope,
-    ) =
+    ): PlaybackEngine =
         PlaybackEngineModuleRoot(
                 context,
                 connectivityManager,

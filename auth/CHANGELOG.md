@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+### Changed
+- Replace Dagger with Metro for internal dependency injection. The module no longer depends on Dagger, `javax.inject` or `jakarta.inject`, and now depends on the Metro runtime.
+
+### Removed
+- `AuthComponent` is now internal, and `TidalAuth.getInstance` no longer takes an `authComponent` argument. Callers that do not pass it need no change, but must recompile.
+
 ## [0.13.1] - 2026-12-16
 ### Security
 - Stop logging credential values at debug level. `Auth.setCredentials`, `Auth.finalizeLogin`, `Auth.initializeDeviceLogin`, device login polling and saving refreshed credentials now log only the user ID, whether a refresh token is present, or success/failure, instead of access tokens, refresh tokens, authorization codes or device codes. Opt-in OkHttp logging (`AuthConfig.logLevel`) is unchanged.

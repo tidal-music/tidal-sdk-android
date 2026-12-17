@@ -1,10 +1,11 @@
 package com.tidal.sdk.eventproducer.utils
 
 import com.tidal.sdk.eventproducer.model.Event
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 internal class SqsRequestParametersConverter
 @Inject
 constructor(private val mapConverter: MapConverter) {

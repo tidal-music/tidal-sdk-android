@@ -3,12 +3,12 @@ package com.tidal.sdk.player.playbackengine.player.di
 import android.os.Handler
 import com.tidal.sdk.player.playbackengine.player.ExtendedExoPlayer
 import com.tidal.sdk.player.playbackengine.player.ExtendedExoPlayerStateUpdateRunnable
-import dagger.Subcomponent
-import javax.inject.Qualifier
-import javax.inject.Scope
+import dev.zacsweers.metro.GraphExtension
+import dev.zacsweers.metro.Qualifier
+import dev.zacsweers.metro.Scope
 
-@Subcomponent(
-    modules =
+@GraphExtension(
+    bindingContainers =
         [
             ExtendedExoPlayerModule::class,
             MediaSourcererModule::class,
@@ -23,7 +23,7 @@ internal interface ExtendedExoPlayerComponent {
     val handler: Handler
     val stateUpdateRunnable: ExtendedExoPlayerStateUpdateRunnable
 
-    @Subcomponent.Factory
+    @GraphExtension.Factory
     interface Factory {
 
         fun create(): ExtendedExoPlayerComponent

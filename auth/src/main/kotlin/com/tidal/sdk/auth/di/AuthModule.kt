@@ -8,28 +8,31 @@ import com.tidal.sdk.auth.util.DefaultTimeProvider
 import com.tidal.sdk.auth.util.RetryPolicy
 import com.tidal.sdk.auth.util.TimeProvider
 import com.tidal.sdk.common.TidalMessage
-import dagger.Module
-import dagger.Provides
-import javax.inject.Named
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Named
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.flow.MutableSharedFlow
 
-@Module
+@BindingContainer
 internal class AuthModule {
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     @Named("default")
     fun provideRetryPolicy(): RetryPolicy = DefaultRetryPolicy()
 
-    @Provides @Singleton fun provideTimeProvider(): TimeProvider = DefaultTimeProvider()
+    @Provides
+    @SingleIn(AppScope::class)
+    fun provideTimeProvider(): TimeProvider = DefaultTimeProvider()
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun provideCredentialsBus(): MutableSharedFlow<TidalMessage> = MutableSharedFlow()
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     @JvmSuppressWildcards
     fun provideCredentialsProvider(
         bus: MutableSharedFlow<TidalMessage>,

@@ -3,7 +3,7 @@ package com.tidal.sdk.eventproducer.utils
 import android.os.Build
 import com.tidal.sdk.auth.CredentialsProvider
 import com.tidal.sdk.eventproducer.model.ConsentCategory
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import kotlinx.coroutines.runBlocking
 
 internal const val CONSENT_CATEGORY_KEY = "consent-category"

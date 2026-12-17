@@ -2,16 +2,14 @@ package com.tidal.sdk.player.playbackengine.di
 
 import com.tidal.sdk.player.playbackengine.player.ExtendedExoPlayerFactory
 import com.tidal.sdk.player.playbackengine.player.di.ExtendedExoPlayerComponent
-import dagger.Module
-import dagger.Provides
-import dagger.Reusable
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
 
-@Module(subcomponents = [ExtendedExoPlayerComponent::class])
+@BindingContainer
 internal object ExtendedExoPlayerFactoryModule {
 
     @Provides
-    @Reusable
     fun extendedExoPlayerFactory(
         extendedExoPlayerComponentFactory: ExtendedExoPlayerComponent.Factory
-    ) = ExtendedExoPlayerFactory(extendedExoPlayerComponentFactory)
+    ): ExtendedExoPlayerFactory = ExtendedExoPlayerFactory(extendedExoPlayerComponentFactory)
 }

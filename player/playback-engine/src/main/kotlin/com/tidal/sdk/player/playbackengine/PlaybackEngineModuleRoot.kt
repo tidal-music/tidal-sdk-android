@@ -8,7 +8,7 @@ import com.tidal.sdk.player.common.UUIDWrapper
 import com.tidal.sdk.player.commonandroid.Base64Codec
 import com.tidal.sdk.player.commonandroid.TrueTimeWrapper
 import com.tidal.sdk.player.events.EventReporter
-import com.tidal.sdk.player.playbackengine.di.DaggerExoPlayerPlaybackEngineComponent
+import com.tidal.sdk.player.playbackengine.di.ExoPlayerPlaybackEngineComponent
 import com.tidal.sdk.player.playbackengine.model.AssetTimeoutConfig
 import com.tidal.sdk.player.playbackengine.model.BufferConfiguration
 import com.tidal.sdk.player.playbackengine.model.Event
@@ -17,6 +17,7 @@ import com.tidal.sdk.player.playbackengine.playbackprivilege.PlaybackPrivilegePr
 import com.tidal.sdk.player.playbackengine.player.CacheProvider
 import com.tidal.sdk.player.streamingapi.StreamingApi
 import com.tidal.sdk.player.streamingprivileges.StreamingPrivileges
+import dev.zacsweers.metro.createGraphFactory
 import java.io.File
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -85,6 +86,8 @@ class PlaybackEngineModuleRoot(
 
     companion object {
 
-        private var componentFactoryF = { DaggerExoPlayerPlaybackEngineComponent.factory() }
+        private var componentFactoryF = {
+            createGraphFactory<ExoPlayerPlaybackEngineComponent.Factory>()
+        }
     }
 }

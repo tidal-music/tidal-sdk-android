@@ -28,40 +28,38 @@ import com.tidal.sdk.player.streamingprivileges.connection.websocketevents.OnWeb
 import com.tidal.sdk.player.streamingprivileges.connection.websocketevents.OnWebSocketMessage
 import com.tidal.sdk.player.streamingprivileges.connection.websocketevents.OnWebSocketOpen
 import com.tidal.sdk.player.streamingprivileges.messages.incoming.IncomingWebSocketMessageParser
-import dagger.Module
-import dagger.Provides
-import dagger.Reusable
-import javax.inject.Named
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Named
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
-@Module
+@BindingContainer
 internal object StreamingPrivilegesModule {
 
-    @Provides @Reusable fun requestBuilderFactory() = RequestBuilderFactory()
+    @Provides fun requestBuilderFactory(): RequestBuilderFactory = RequestBuilderFactory()
 
     @Provides
-    @Reusable
-    fun incomingWebSocketMessageParser(gson: Gson) = IncomingWebSocketMessageParser(gson)
+    fun incomingWebSocketMessageParser(gson: Gson): IncomingWebSocketMessageParser =
+        IncomingWebSocketMessageParser(gson)
 
     @Provides
-    @Reusable
-    fun webSocketConnectionRequestFactory(requestBuilderFactory: RequestBuilderFactory) =
-        WebSocketConnectionRequestFactory(requestBuilderFactory)
+    fun webSocketConnectionRequestFactory(
+        requestBuilderFactory: RequestBuilderFactory
+    ): WebSocketConnectionRequestFactory = WebSocketConnectionRequestFactory(requestBuilderFactory)
 
     @Provides
-    @Reusable
     fun gsonConverterFactory(gson: Gson): GsonConverterFactory = GsonConverterFactory.create(gson)
 
     @Provides
-    @Reusable
     fun retrofit(
         okHttpClient: OkHttpClient,
         gsonConverterFactory: GsonConverterFactory,
         @Named("apiEndpoint") apiEndpoint: String,
-    ) =
+    ): Retrofit =
         Retrofit.Builder()
             .client(okHttpClient)
             .baseUrl(apiEndpoint)
@@ -69,38 +67,37 @@ internal object StreamingPrivilegesModule {
             .build()!!
 
     @Provides
-    @Reusable
-    fun streamingPrivilegeService(retrofit: Retrofit) =
+    fun streamingPrivilegeService(retrofit: Retrofit): StreamingPrivilegesService =
         retrofit.create(StreamingPrivilegesService::class.java)!!
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun networkInteractionsLooper(): Looper =
         HandlerThread("StreamingPrivilegesNetworkInteractionsThread").let {
             it.start()
             it.looper
         }
 
-    @Provides @Reusable fun networkInteractionsHandler(looper: Looper) = Handler(looper)
+    @Provides fun networkInteractionsHandler(looper: Looper): Handler = Handler(looper)
 
-    @Provides @Reusable fun systemClockWrapper() = SystemClockWrapper()
+    @Provides fun systemClockWrapper(): SystemClockWrapper = SystemClockWrapper()
 
-    @Provides @Singleton fun mutableState() = MutableState()
+    @Provides @SingleIn(AppScope::class) fun mutableState(): MutableState = MutableState()
 
     @Provides
-    @Reusable
     fun streamingPrivilegesNetworkCallback(
         networkInteractionsHandler: Handler,
         connectRunnable: ConnectRunnable,
-    ) = StreamingPrivilegesNetworkCallback(networkInteractionsHandler, connectRunnable)
+    ): StreamingPrivilegesNetworkCallback =
+        StreamingPrivilegesNetworkCallback(networkInteractionsHandler, connectRunnable)
 
     @Provides
-    @Reusable
-    fun streamingPrivilegesEventDispatcher(networkInteractionsHandler: Handler) =
+    fun streamingPrivilegesEventDispatcher(
+        networkInteractionsHandler: Handler
+    ): StreamingPrivilegesEventDispatcher =
         StreamingPrivilegesEventDispatcher(networkInteractionsHandler)
 
     @Provides
-    @Reusable
     fun connectRunnable(
         networkInteractionsHandler: Handler,
         mutableState: MutableState,
@@ -120,7 +117,7 @@ internal object StreamingPrivilegesModule {
         registerDefaultNetworkCallbackRunnableFactory:
             RegisterDefaultNetworkCallbackRunnable.Factory, // ktlint-disable max-line-length
         // parameter-wrapping
-    ) =
+    ): ConnectRunnable =
         ConnectRunnable(
             networkInteractionsHandler,
             mutableState,
@@ -136,20 +133,21 @@ internal object StreamingPrivilegesModule {
         )
 
     @Provides
-    @Reusable
     fun disconnectRunnable(
         mutableState: MutableState,
         connectivityManager: ConnectivityManager,
         streamingPrivilegesNetworkCallback: StreamingPrivilegesNetworkCallback,
-    ) = DisconnectRunnable(mutableState, connectivityManager, streamingPrivilegesNetworkCallback)
+    ): DisconnectRunnable =
+        DisconnectRunnable(mutableState, connectivityManager, streamingPrivilegesNetworkCallback)
 
     @Provides
-    @Reusable
-    fun releaseRunnable(mutableState: MutableState, networkInteractionsHandler: Handler) =
-        ReleaseRunnable(mutableState, networkInteractionsHandler)
+    fun releaseRunnable(
+        mutableState: MutableState,
+        networkInteractionsHandler: Handler,
+    ): ReleaseRunnable = ReleaseRunnable(mutableState, networkInteractionsHandler)
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun streamingPrivileges(
         networkInteractionsHandler: Handler,
         releaseRunnable: ReleaseRunnable,
@@ -172,18 +170,18 @@ internal object StreamingPrivilegesModule {
         )
 
     @Provides
-    @Reusable
-    fun onWebSocketFailure(networkInteractionsHandler: Handler, connectRunnable: ConnectRunnable) =
-        OnWebSocketFailure(networkInteractionsHandler, connectRunnable)
+    fun onWebSocketFailure(
+        networkInteractionsHandler: Handler,
+        connectRunnable: ConnectRunnable,
+    ): OnWebSocketFailure = OnWebSocketFailure(networkInteractionsHandler, connectRunnable)
 
     @Provides
-    @Reusable
     fun onWebSocketMessage(
         networkInteractionsHandler: Handler,
         connectRunnable: ConnectRunnable,
         incomingWebSocketMessageParser: IncomingWebSocketMessageParser,
         streamingPrivilegesEventDispatcher: StreamingPrivilegesEventDispatcher,
-    ) =
+    ): OnWebSocketMessage =
         OnWebSocketMessage(
             networkInteractionsHandler,
             connectRunnable,
@@ -192,9 +190,8 @@ internal object StreamingPrivilegesModule {
         )
 
     @Provides
-    @Reusable
     fun onWebSocketOpen(
         connectedFactory: SocketConnectionState.Connected.Factory,
         streamingPrivilegesEventDispatcher: StreamingPrivilegesEventDispatcher,
-    ) = OnWebSocketOpen(connectedFactory, streamingPrivilegesEventDispatcher)
+    ): OnWebSocketOpen = OnWebSocketOpen(connectedFactory, streamingPrivilegesEventDispatcher)
 }

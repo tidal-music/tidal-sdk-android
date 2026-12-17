@@ -4,7 +4,7 @@ import android.content.SharedPreferences
 import androidx.security.crypto.EncryptedSharedPreferences
 import com.tidal.sdk.auth.model.Tokens
 import com.tidal.sdk.auth.storage.legacycredentials.LegacyCredentialsMigrator
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import kotlinx.serialization.decodeFromString as decode
 import kotlinx.serialization.encodeToString as encode
 import kotlinx.serialization.json.Json

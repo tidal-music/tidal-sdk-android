@@ -7,7 +7,7 @@ tools: [Bash, Read, Grep]
 
 ## Purpose
 
-The SDK uses KSP for annotation processing (Dagger components, Room compilers, Moshi codegen). The primary job of this rule is **catalog enforcement**: version-catalog entries (`gradle/libs.versions.toml`) give one place to bump a dependency across the SDK's modules; inline `"group:artifact:version"` strings in a build file sidestep that. The secondary check is a tripwire for new `kapt` usage — KSP is materially faster and is the established convention here, so introducing kapt for a processor that has a KSP implementation splits the build pipeline.
+The SDK uses KSP for annotation processing (Room compilers, Moshi codegen). The primary job of this rule is **catalog enforcement**: version-catalog entries (`gradle/libs.versions.toml`) give one place to bump a dependency across the SDK's modules; inline `"group:artifact:version"` strings in a build file sidestep that. The secondary check is a tripwire for new `kapt` usage — KSP is materially faster and is the established convention here, so introducing kapt for a processor that has a KSP implementation splits the build pipeline.
 
 ## Instructions
 
@@ -31,10 +31,10 @@ The SDK uses KSP for annotation processing (Dagger components, Room compilers, M
   ```kotlin
   // bad
   plugins { id("kotlin-kapt") }
-  dependencies { kapt(libs.dagger.compiler) }
+  dependencies { kapt(libs.room.compiler) }
   // good
   plugins { id("com.google.devtools.ksp") }
-  dependencies { ksp(libs.dagger.compiler) }
+  dependencies { ksp(libs.room.compiler) }
   ```
 - Inline dependency coordinate instead of catalog reference.
   ```kotlin

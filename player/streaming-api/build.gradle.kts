@@ -1,16 +1,13 @@
 plugins {
     alias(libs.plugins.tidal.android.library)
-    alias(libs.plugins.google.devtools.ksp)
+    alias(libs.plugins.metro)
 }
 
 android { namespace = "com.tidal.sdk.player.streamingapi" }
 
 dependencies {
-    ksp(libs.dagger.compiler)
-
     implementation(libs.androidx.annotations)
 
-    implementation(libs.dagger)
     implementation(libs.gson)
     implementation(libs.kotlinxCoroutinesCore)
     implementation(libs.okhttp.okhttp)

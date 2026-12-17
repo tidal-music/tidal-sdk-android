@@ -6,7 +6,8 @@ import com.google.gson.Gson
 import com.tidal.sdk.eventproducer.EventSender
 import com.tidal.sdk.player.common.UUIDWrapper
 import com.tidal.sdk.player.commonandroid.TrueTimeWrapper
-import com.tidal.sdk.player.events.di.DaggerDefaultEventReporterComponent
+import com.tidal.sdk.player.events.di.DefaultEventReporterComponent
+import dev.zacsweers.metro.createGraphFactory
 import kotlinx.coroutines.CoroutineScope
 import okhttp3.OkHttpClient
 
@@ -42,6 +43,8 @@ class EventReporterModuleRoot(
 
     companion object {
 
-        private var componentFactoryF = { DaggerDefaultEventReporterComponent.factory() }
+        private var componentFactoryF = {
+            createGraphFactory<DefaultEventReporterComponent.Factory>()
+        }
     }
 }
