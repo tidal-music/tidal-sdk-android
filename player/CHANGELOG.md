@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.82] - 2026-12-17
+
+### Fixed
+- Track and video manifest requests now use the TLS socket factory and trust manager of the `okHttpClient` passed to `Player`. Before, they used a separate default client, so an app that customizes TLS on that client, for example to prefer post-quantum key exchange, did not get that setup for manifest requests.
+
 ## [0.0.81] - 2026-12-14
 
 ### Security
