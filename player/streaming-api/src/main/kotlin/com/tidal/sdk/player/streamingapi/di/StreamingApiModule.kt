@@ -2,6 +2,7 @@ package com.tidal.sdk.player.streamingapi.di
 
 import com.google.gson.Gson
 import com.tidal.sdk.auth.CredentialsProvider
+import com.tidal.sdk.auth.network.NetworkLogLevel
 import com.tidal.sdk.player.common.model.ApiError
 import com.tidal.sdk.player.streamingapi.ManifestRetryPolicy
 import com.tidal.sdk.player.streamingapi.StreamingApi
@@ -19,6 +20,7 @@ import dagger.Provides
 import dagger.Reusable
 import java.io.File
 import javax.inject.Named
+import okhttp3.OkHttpClient
 import retrofit2.Converter
 import retrofit2.converter.gson.GsonConverterFactory
 
@@ -52,6 +54,7 @@ internal object StreamingApiModule {
     @Provides
     @Reusable
     fun provideTidalApiClient(
+        okHttpClient: OkHttpClient,
         credentialsProvider: CredentialsProvider,
         @Named("tidalApiCacheDir") cacheDir: File?,
         @Named("openApiEndpoint") openApiEndpoint: String,
@@ -59,7 +62,20 @@ internal object StreamingApiModule {
         TidalApiClient(
             credentialsProvider,
             baseUrl = openApiEndpoint,
-            retrofitProvider = RetrofitProvider(cacheDir, retryPolicy = ManifestRetryPolicy()),
+            retrofitProvider = manifestRetrofitProvider(okHttpClient, cacheDir),
+        )
+
+    /** Manifest requests use the TLS setup of the [OkHttpClient] the app passed to the player. */
+    internal fun manifestRetrofitProvider(okHttpClient: OkHttpClient, cacheDir: File?) =
+        RetrofitProvider(
+            cacheDir,
+            retryPolicy = ManifestRetryPolicy(),
+            logLevel = NetworkLogLevel.NONE,
+            okHttpClientCustomizer = { builder ->
+                okHttpClient.x509TrustManager?.let {
+                    builder.sslSocketFactory(okHttpClient.sslSocketFactory, it)
+                }
+            },
         )
 
     @Provides
