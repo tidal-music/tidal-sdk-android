@@ -41,7 +41,7 @@ data class SquareItemVariationsDeleteResource409ResponseBodyErrorsInner(
 
     /**
      * Values:
-     * CATALOG_VERSION_MISMATCH,CONFLICT,IDEMPOTENT_REQUEST_IN_PROGRESS,LAST_VARIATION,MISSING_ITEMS_SCOPE,unknown_default_open_api
+     * CATALOG_VERSION_MISMATCH,CONFLICT,IDEMPOTENT_REQUEST_IN_PROGRESS,IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH,LAST_VARIATION,MISSING_ITEMS_SCOPE,unknown_default_open_api
      */
     @Serializable(with = CodeSerializer::class)
     enum class Code(val value: kotlin.String) {
@@ -50,6 +50,8 @@ data class SquareItemVariationsDeleteResource409ResponseBodyErrorsInner(
         @SerialName(value = "CONFLICT") CONFLICT("CONFLICT"),
         @SerialName(value = "IDEMPOTENT_REQUEST_IN_PROGRESS")
         IDEMPOTENT_REQUEST_IN_PROGRESS("IDEMPOTENT_REQUEST_IN_PROGRESS"),
+        @SerialName(value = "IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH")
+        IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH("IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH"),
         @SerialName(value = "LAST_VARIATION") LAST_VARIATION("LAST_VARIATION"),
         @SerialName(value = "MISSING_ITEMS_SCOPE") MISSING_ITEMS_SCOPE("MISSING_ITEMS_SCOPE"),
         @SerialName(value = "unknown_default_open_api")

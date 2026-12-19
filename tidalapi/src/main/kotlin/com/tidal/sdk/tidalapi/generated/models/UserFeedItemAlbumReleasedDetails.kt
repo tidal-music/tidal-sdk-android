@@ -27,6 +27,9 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 /**
+ * An album was released. The item's actors are the album's artists, with the ones the listener
+ * follows first
+ *
  * @param activityType Type of activity represented by the group
  * @param releaseSource How the album was supplied to TIDAL
  */

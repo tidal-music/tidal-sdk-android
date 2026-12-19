@@ -41,7 +41,7 @@ data class PlaylistsItemsAddMultiDataRelationshipWithResponse409ResponseBodyErro
 
     /**
      * Values:
-     * DUPLICATE_ITEMS_IN_PLAYLIST,IDEMPOTENT_REQUEST_IN_PROGRESS,TOO_MANY_ITEMS_IN_PLAYLIST,unknown_default_open_api
+     * DUPLICATE_ITEMS_IN_PLAYLIST,IDEMPOTENT_REQUEST_IN_PROGRESS,IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH,QUOTA_EXCEEDED,unknown_default_open_api
      */
     @Serializable(with = CodeSerializer::class)
     enum class Code(val value: kotlin.String) {
@@ -49,8 +49,9 @@ data class PlaylistsItemsAddMultiDataRelationshipWithResponse409ResponseBodyErro
         DUPLICATE_ITEMS_IN_PLAYLIST("DUPLICATE_ITEMS_IN_PLAYLIST"),
         @SerialName(value = "IDEMPOTENT_REQUEST_IN_PROGRESS")
         IDEMPOTENT_REQUEST_IN_PROGRESS("IDEMPOTENT_REQUEST_IN_PROGRESS"),
-        @SerialName(value = "TOO_MANY_ITEMS_IN_PLAYLIST")
-        TOO_MANY_ITEMS_IN_PLAYLIST("TOO_MANY_ITEMS_IN_PLAYLIST"),
+        @SerialName(value = "IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH")
+        IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH("IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH"),
+        @SerialName(value = "QUOTA_EXCEEDED") QUOTA_EXCEEDED("QUOTA_EXCEEDED"),
         @SerialName(value = "unknown_default_open_api")
         unknown_default_open_api("unknown_default_open_api"),
     }
