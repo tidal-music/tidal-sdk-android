@@ -29,19 +29,6 @@ import retrofit2.http.*
 
 interface Playlists {
 
-    /** enum for parameter includeLinkage */
-    @Serializable
-    enum class IncludeLinkagePlaylistsGet(val value: kotlin.String) {
-        @SerialName(value = "collaboratorProfiles") collaboratorProfiles("collaboratorProfiles"),
-        @SerialName(value = "collaborators") collaborators("collaborators"),
-        @SerialName(value = "coverArt") coverArt("coverArt"),
-        @SerialName(value = "curators") curators("curators"),
-        @SerialName(value = "items") items("items"),
-        @SerialName(value = "ownerProfiles") ownerProfiles("ownerProfiles"),
-        @SerialName(value = "owners") owners("owners"),
-        @SerialName(value = "suggestedCoverArts") suggestedCoverArts("suggestedCoverArts"),
-    }
-
     /** enum for parameter sort */
     @Serializable
     enum class SortPlaylistsGet(val value: kotlin.String) {
@@ -57,22 +44,11 @@ interface Playlists {
      * GET playlists Get multiple playlists. Retrieves multiple playlists by available filters, or
      * without if applicable. Responses:
      * - 200: Successful response
-     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 400: `INVALID_REQUEST`: Invalid request
      * - 403: `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
-     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
-     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
-     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
      * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
      * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
-     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param countryCode ISO 3166-1 alpha-2 country code (optional)
      * @param filterCollaboratorsId User id. Also accepts &#x60;me&#x60;. (optional)
@@ -82,8 +58,9 @@ interface Playlists {
      * @param include Include related resources. Available relationships: collaboratorProfiles,
      *   collaborators, coverArt, curators, items, ownerProfiles, owners, suggestedCoverArts
      *   (optional)
-     * @param includeLinkage Comma-separated direct relationships to return as linkage only, without
-     *   related content. (optional)
+     * @param includeLinkage Return relationship linkage without related content. Available direct
+     *   relationships: collaboratorProfiles, collaborators, coverArt, curators, items,
+     *   ownerProfiles, owners, suggestedCoverArts (optional)
      * @param pageCursor Server-generated cursor value pointing a certain page of items. Optional,
      *   targets first page if not specified (optional)
      * @param replaceMedia Applies context-dependent replacements to media resource identifiers in
@@ -113,29 +90,18 @@ interface Playlists {
     /**
      * DELETE playlists/{id} Delete single playlist. Deletes existing playlist. Responses:
      * - 200: Successful response
-     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 400: `INVALID_REQUEST`: Invalid request
      * - 403: `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
-     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
-     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
      * - 409: `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in progress for this idempotency key
-     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
-     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
+     *   `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
      * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
      * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
-     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Playlist id
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
      *   caller repeats a key with the same method, path, query and payload, the original response
-     *   is replayed. If the request differs, a 422 error is returned. (optional)
+     *   is replayed. If the request differs, a 409 error is returned. (optional)
      * @return [MutationResponseDocument]
      */
     @DELETE("playlists/{id}")
@@ -144,46 +110,23 @@ interface Playlists {
         @Header("Idempotency-Key") idempotencyKey: kotlin.String? = null,
     ): Response<MutationResponseDocument>
 
-    /** enum for parameter includeLinkage */
-    @Serializable
-    enum class IncludeLinkagePlaylistsIdGet(val value: kotlin.String) {
-        @SerialName(value = "collaboratorProfiles") collaboratorProfiles("collaboratorProfiles"),
-        @SerialName(value = "collaborators") collaborators("collaborators"),
-        @SerialName(value = "coverArt") coverArt("coverArt"),
-        @SerialName(value = "curators") curators("curators"),
-        @SerialName(value = "items") items("items"),
-        @SerialName(value = "ownerProfiles") ownerProfiles("ownerProfiles"),
-        @SerialName(value = "owners") owners("owners"),
-        @SerialName(value = "suggestedCoverArts") suggestedCoverArts("suggestedCoverArts"),
-    }
-
     /**
      * GET playlists/{id} Get single playlist. Retrieves single playlist by id. Responses:
      * - 200: Successful response
-     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 400: `INVALID_REQUEST`: Invalid request
      * - 403: `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
-     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
-     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
-     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
      * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
      * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
-     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Playlist id
      * @param countryCode ISO 3166-1 alpha-2 country code (optional)
      * @param include Include related resources. Available relationships: collaboratorProfiles,
      *   collaborators, coverArt, curators, items, ownerProfiles, owners, suggestedCoverArts
      *   (optional)
-     * @param includeLinkage Comma-separated direct relationships to return as linkage only, without
-     *   related content. (optional)
+     * @param includeLinkage Return relationship linkage without related content. Available direct
+     *   relationships: collaboratorProfiles, collaborators, coverArt, curators, items,
+     *   ownerProfiles, owners, suggestedCoverArts (optional)
      * @param replaceMedia Applies context-dependent replacements to media resource identifiers in
      *   selected relationships without changing stored data. Paths are comma-separated and follow
      *   &#x60;include&#x60; syntax. Example: curators.albums (optional)
@@ -202,29 +145,18 @@ interface Playlists {
     /**
      * PATCH playlists/{id} Update single playlist. Updates existing playlist. Responses:
      * - 200: Successful response
-     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 400: `INVALID_REQUEST`: Invalid request
      * - 403: `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
-     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
-     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
      * - 409: `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in progress for this idempotency key
-     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
-     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
+     *   `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
      * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
      * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
-     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Playlist id
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
      *   caller repeats a key with the same method, path, query and payload, the original response
-     *   is replayed. If the request differs, a 422 error is returned. (optional)
+     *   is replayed. If the request differs, a 409 error is returned. (optional)
      * @param playlistsUpdateOperationPayload (optional)
      * @return [PlaylistsUpdateSingleResourceDataDocument]
      */
@@ -240,29 +172,18 @@ interface Playlists {
      * relationship (\&quot;to-many\&quot;). Deletes item(s) from collaboratorProfiles relationship.
      * Responses:
      * - 200: Successful response
-     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 400: `INVALID_REQUEST`: Invalid request
      * - 403: `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
-     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
-     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
      * - 409: `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in progress for this idempotency key
-     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
-     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
+     *   `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
      * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
      * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
-     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Playlist id
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
      *   caller repeats a key with the same method, path, query and payload, the original response
-     *   is replayed. If the request differs, a 422 error is returned. (optional)
+     *   is replayed. If the request differs, a 409 error is returned. (optional)
      * @param playlistsCollaboratorProfilesRelationshipRemoveOperationPayload (optional)
      * @return [MutationResponseDocument]
      */
@@ -285,26 +206,17 @@ interface Playlists {
      * GET playlists/{id}/relationships/collaboratorProfiles Get collaboratorProfiles relationship
      * (\&quot;to-many\&quot;). Deprecated. Use curators for attribution. Responses:
      * - 200: Successful response
-     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 400: `INVALID_REQUEST`: Invalid request
      * - 403: `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
-     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
-     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
-     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
      * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
      * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
-     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Playlist id
      * @param include Include related resources. Available relationships: collaboratorProfiles
      *   (optional)
+     * @param includeLinkage Return nested relationship linkage on included collaboratorProfiles
+     *   resources without related content. (optional)
      * @param pageCursor Server-generated cursor value pointing a certain page of items. Optional,
      *   targets first page if not specified (optional)
      * @return [PlaylistsCollaboratorProfilesMultiRelationshipDataDocument]
@@ -315,6 +227,7 @@ interface Playlists {
         @Path("id") id: kotlin.String,
         @Query("include")
         include: @JvmSuppressWildcards kotlin.collections.List<kotlin.String>? = null,
+        @Query("includeLinkage") includeLinkage: CSVParams? = null,
         @Query("page[cursor]") pageCursor: kotlin.String? = null,
     ): Response<PlaylistsCollaboratorProfilesMultiRelationshipDataDocument>
 
@@ -322,25 +235,16 @@ interface Playlists {
      * GET playlists/{id}/relationships/collaborators Get collaborators relationship
      * (\&quot;to-many\&quot;). Retrieves collaborators relationship. Responses:
      * - 200: Successful response
-     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 400: `INVALID_REQUEST`: Invalid request
      * - 403: `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
-     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
-     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
-     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
      * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
      * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
-     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Playlist id
      * @param include Include related resources. Available relationships: collaborators (optional)
+     * @param includeLinkage Return nested relationship linkage on included collaborators resources
+     *   without related content. (optional)
      * @param pageCursor Server-generated cursor value pointing a certain page of items. Optional,
      *   targets first page if not specified (optional)
      * @return [PlaylistsCollaboratorsMultiRelationshipDataDocument]
@@ -350,6 +254,7 @@ interface Playlists {
         @Path("id") id: kotlin.String,
         @Query("include")
         include: @JvmSuppressWildcards kotlin.collections.List<kotlin.String>? = null,
+        @Query("includeLinkage") includeLinkage: CSVParams? = null,
         @Query("page[cursor]") pageCursor: kotlin.String? = null,
     ): Response<PlaylistsCollaboratorsMultiRelationshipDataDocument>
 
@@ -357,26 +262,17 @@ interface Playlists {
      * GET playlists/{id}/relationships/coverArt Get coverArt relationship (\&quot;to-many\&quot;).
      * Retrieves coverArt relationship. Responses:
      * - 200: Successful response
-     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 400: `INVALID_REQUEST`: Invalid request
      * - 403: `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
-     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
-     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
-     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
      * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
      * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
-     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Playlist id
      * @param countryCode ISO 3166-1 alpha-2 country code (optional)
      * @param include Include related resources. Available relationships: coverArt (optional)
+     * @param includeLinkage Return nested relationship linkage on included coverArt resources
+     *   without related content. (optional)
      * @param pageCursor Server-generated cursor value pointing a certain page of items. Optional,
      *   targets first page if not specified (optional)
      * @return [PlaylistsCoverArtMultiRelationshipDataDocument]
@@ -387,6 +283,7 @@ interface Playlists {
         @Query("countryCode") countryCode: kotlin.String? = null,
         @Query("include")
         include: @JvmSuppressWildcards kotlin.collections.List<kotlin.String>? = null,
+        @Query("includeLinkage") includeLinkage: CSVParams? = null,
         @Query("page[cursor]") pageCursor: kotlin.String? = null,
     ): Response<PlaylistsCoverArtMultiRelationshipDataDocument>
 
@@ -396,29 +293,18 @@ interface Playlists {
      * artwork. Empty data clears the custom selection. Previously attached uploaded artwork is
      * soft-deleted unless system-managed. Returns an acknowledgement. Responses:
      * - 200: Successful response
-     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 400: `INVALID_REQUEST`: Invalid request
      * - 403: `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
-     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
-     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
      * - 409: `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in progress for this idempotency key
-     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
-     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
+     *   `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
      * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
      * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
-     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Playlist id
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
      *   caller repeats a key with the same method, path, query and payload, the original response
-     *   is replayed. If the request differs, a 422 error is returned. (optional)
+     *   is replayed. If the request differs, a 409 error is returned. (optional)
      * @param playlistsCoverArtRelationshipUpdateOperationPayload (optional)
      * @return [MutationResponseDocument]
      */
@@ -436,25 +322,16 @@ interface Playlists {
      * GET playlists/{id}/relationships/curators Get curators relationship (\&quot;to-many\&quot;).
      * Artist profiles credited for the playlist Responses:
      * - 200: Successful response
-     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 400: `INVALID_REQUEST`: Invalid request
      * - 403: `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
-     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
-     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
-     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
      * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
      * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
-     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Playlist id
      * @param include Include related resources. Available relationships: curators (optional)
+     * @param includeLinkage Return nested relationship linkage on included curators resources
+     *   without related content. (optional)
      * @param pageCursor Server-generated cursor value pointing a certain page of items. Optional,
      *   targets first page if not specified (optional)
      * @param replaceMedia Applies context-dependent replacements to media resource identifiers in
@@ -467,6 +344,7 @@ interface Playlists {
         @Path("id") id: kotlin.String,
         @Query("include")
         include: @JvmSuppressWildcards kotlin.collections.List<kotlin.String>? = null,
+        @Query("includeLinkage") includeLinkage: CSVParams? = null,
         @Query("page[cursor]") pageCursor: kotlin.String? = null,
         @Query("replaceMedia") replaceMedia: kotlin.String? = null,
     ): Response<PlaylistsCuratorsMultiRelationshipDataDocument>
@@ -475,29 +353,18 @@ interface Playlists {
      * DELETE playlists/{id}/relationships/items Delete from items relationship
      * (\&quot;to-many\&quot;). Deletes item(s) from items relationship. Responses:
      * - 200: Successful response
-     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 400: `INVALID_REQUEST`: Invalid request
      * - 403: `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
-     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
-     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
      * - 409: `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in progress for this idempotency key
-     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
-     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
+     *   `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
      * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
      * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
-     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Playlist id
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
      *   caller repeats a key with the same method, path, query and payload, the original response
-     *   is replayed. If the request differs, a 422 error is returned. (optional)
+     *   is replayed. If the request differs, a 409 error is returned. (optional)
      * @param playlistsItemsRelationshipRemoveOperationPayload (optional)
      * @return [MutationResponseDocument]
      */
@@ -532,28 +399,19 @@ interface Playlists {
      * GET playlists/{id}/relationships/items Get items relationship (\&quot;to-many\&quot;).
      * Retrieves items relationship. Responses:
      * - 200: Successful response
-     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 400: `INVALID_REQUEST`: Invalid request
      * - 403: `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
-     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
-     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
-     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
      * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
      * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
-     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Playlist id
      * @param countryCode ISO 3166-1 alpha-2 country code (optional)
      * @param filterSelfMatchesQuery Filter playlist items by a free-text query (e.g.
      *   &#x60;halo&#x60;) (optional)
      * @param include Include related resources. Available relationships: items (optional)
+     * @param includeLinkage Return nested relationship linkage on included items resources without
+     *   related content. (optional)
      * @param pageCursor Server-generated cursor value pointing a certain page of items. Optional,
      *   targets first page if not specified (optional)
      * @param replaceMedia Applies context-dependent replacements to media resource identifiers in
@@ -570,6 +428,7 @@ interface Playlists {
         @Query("filter[self][matchesQuery]") filterSelfMatchesQuery: kotlin.String? = null,
         @Query("include")
         include: @JvmSuppressWildcards kotlin.collections.List<kotlin.String>? = null,
+        @Query("includeLinkage") includeLinkage: CSVParams? = null,
         @Query("page[cursor]") pageCursor: kotlin.String? = null,
         @Query("replaceMedia") replaceMedia: kotlin.String? = null,
         @Query("sort") sort: @JvmSuppressWildcards kotlin.collections.List<kotlin.String>? = null,
@@ -582,29 +441,18 @@ interface Playlists {
      * their metadata and relative order; no items are added or removed. Empty data is rejected.
      * Returns an acknowledgement. Responses:
      * - 200: Successful response
-     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 400: `INVALID_REQUEST`: Invalid request
      * - 403: `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
-     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
-     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
      * - 409: `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in progress for this idempotency key
-     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
-     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
+     *   `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
      * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
      * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
-     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Playlist id
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
      *   caller repeats a key with the same method, path, query and payload, the original response
-     *   is replayed. If the request differs, a 422 error is returned. (optional)
+     *   is replayed. If the request differs, a 409 error is returned. (optional)
      * @param playlistsItemsRelationshipUpdateOperationPayload (optional)
      * @return [MutationResponseDocument]
      */
@@ -622,31 +470,20 @@ interface Playlists {
      * POST playlists/{id}/relationships/items Add to items relationship (\&quot;to-many\&quot;).
      * Adds item(s) to items relationship. Responses:
      * - 200: Successful response
-     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 400: `INVALID_REQUEST`: Invalid request
      * - 403: `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
-     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
-     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
      * - 409: `DUPLICATE_ITEMS_IN_PLAYLIST`: Playlist already contains one or more requested items
      *   `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in progress for this idempotency key
-     *   `TOO_MANY_ITEMS_IN_PLAYLIST`: Playlist item limit reached
-     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
-     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
+     *   `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
+     *   `QUOTA_EXCEEDED`: Quota exceeded
      * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
      * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
-     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Playlist id
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
      *   caller repeats a key with the same method, path, query and payload, the original response
-     *   is replayed. If the request differs, a 422 error is returned. (optional)
+     *   is replayed. If the request differs, a 409 error is returned. (optional)
      * @param playlistsItemsRelationshipAddOperationPayload (optional)
      * @return [PlaylistsItemsAddMultiRelationshipDataDocument]
      */
@@ -664,25 +501,16 @@ interface Playlists {
      * GET playlists/{id}/relationships/ownerProfiles Get ownerProfiles relationship
      * (\&quot;to-many\&quot;). Deprecated. Use curators for attribution. Responses:
      * - 200: Successful response
-     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 400: `INVALID_REQUEST`: Invalid request
      * - 403: `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
-     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
-     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
-     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
      * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
      * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
-     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Playlist id
      * @param include Include related resources. Available relationships: ownerProfiles (optional)
+     * @param includeLinkage Return nested relationship linkage on included ownerProfiles resources
+     *   without related content. (optional)
      * @param pageCursor Server-generated cursor value pointing a certain page of items. Optional,
      *   targets first page if not specified (optional)
      * @return [PlaylistsOwnerProfilesMultiRelationshipDataDocument]
@@ -693,6 +521,7 @@ interface Playlists {
         @Path("id") id: kotlin.String,
         @Query("include")
         include: @JvmSuppressWildcards kotlin.collections.List<kotlin.String>? = null,
+        @Query("includeLinkage") includeLinkage: CSVParams? = null,
         @Query("page[cursor]") pageCursor: kotlin.String? = null,
     ): Response<PlaylistsOwnerProfilesMultiRelationshipDataDocument>
 
@@ -700,25 +529,16 @@ interface Playlists {
      * GET playlists/{id}/relationships/owners Get owners relationship (\&quot;to-many\&quot;).
      * Retrieves owners relationship. Responses:
      * - 200: Successful response
-     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 400: `INVALID_REQUEST`: Invalid request
      * - 403: `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
-     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
-     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
-     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
      * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
      * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
-     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Playlist id
      * @param include Include related resources. Available relationships: owners (optional)
+     * @param includeLinkage Return nested relationship linkage on included owners resources without
+     *   related content. (optional)
      * @param pageCursor Server-generated cursor value pointing a certain page of items. Optional,
      *   targets first page if not specified (optional)
      * @return [PlaylistsOwnersMultiRelationshipDataDocument]
@@ -728,6 +548,7 @@ interface Playlists {
         @Path("id") id: kotlin.String,
         @Query("include")
         include: @JvmSuppressWildcards kotlin.collections.List<kotlin.String>? = null,
+        @Query("includeLinkage") includeLinkage: CSVParams? = null,
         @Query("page[cursor]") pageCursor: kotlin.String? = null,
     ): Response<PlaylistsOwnersMultiRelationshipDataDocument>
 
@@ -735,26 +556,17 @@ interface Playlists {
      * GET playlists/{id}/relationships/suggestedCoverArts Get suggestedCoverArts relationship
      * (\&quot;to-many\&quot;). Retrieves suggestedCoverArts relationship. Responses:
      * - 200: Successful response
-     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 400: `INVALID_REQUEST`: Invalid request
      * - 403: `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
-     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
-     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
-     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
      * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
      * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
-     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Playlist id
      * @param include Include related resources. Available relationships: suggestedCoverArts
      *   (optional)
+     * @param includeLinkage Return nested relationship linkage on included suggestedCoverArts
+     *   resources without related content. (optional)
      * @param pageCursor Server-generated cursor value pointing a certain page of items. Optional,
      *   targets first page if not specified (optional)
      * @return [PlaylistsSuggestedCoverArtsMultiRelationshipDataDocument]
@@ -764,34 +576,24 @@ interface Playlists {
         @Path("id") id: kotlin.String,
         @Query("include")
         include: @JvmSuppressWildcards kotlin.collections.List<kotlin.String>? = null,
+        @Query("includeLinkage") includeLinkage: CSVParams? = null,
         @Query("page[cursor]") pageCursor: kotlin.String? = null,
     ): Response<PlaylistsSuggestedCoverArtsMultiRelationshipDataDocument>
 
     /**
      * POST playlists Create single playlist. Creates a new playlist. Responses:
      * - 201: Successful response
-     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 400: `INVALID_REQUEST`: Invalid request
      * - 403: `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
-     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
-     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
      * - 409: `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in progress for this idempotency key
-     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
-     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
+     *   `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
      * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
      * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
-     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
      *   caller repeats a key with the same method, path, query and payload, the original response
-     *   is replayed. If the request differs, a 422 error is returned. (optional)
+     *   is replayed. If the request differs, a 409 error is returned. (optional)
      * @param playlistsCreateOperationPayload (optional)
      * @return [PlaylistsCreateSingleResourceDataDocument]
      */

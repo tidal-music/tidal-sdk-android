@@ -32,6 +32,10 @@ import kotlinx.serialization.encoding.Encoder
  * @param explicit Explicit content
  * @param mediaTags
  * @param numberOfItems Number of items in album
+ * @param numberOfTrackItems Total number of tracks in the album, independent of the entries
+ *   returned by the items relationship.
+ * @param numberOfVideoItems Total number of videos in the album, independent of the entries
+ *   returned by the items relationship.
  * @param numberOfVolumes Number of volumes
  * @param popularity Popularity (0.0 - 1.0)
  * @param title Album title
@@ -65,6 +69,12 @@ data class AlbumsAttributes(
 
     /* Number of items in album */
     @SerialName(value = "numberOfItems") val numberOfItems: kotlin.Int,
+
+    /* Total number of tracks in the album, independent of the entries returned by the items relationship. */
+    @SerialName(value = "numberOfTrackItems") val numberOfTrackItems: kotlin.Int,
+
+    /* Total number of videos in the album, independent of the entries returned by the items relationship. */
+    @SerialName(value = "numberOfVideoItems") val numberOfVideoItems: kotlin.Int,
 
     /* Number of volumes */
     @SerialName(value = "numberOfVolumes") val numberOfVolumes: kotlin.Int,

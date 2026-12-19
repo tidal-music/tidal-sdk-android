@@ -42,7 +42,7 @@ data class UserCollectionAlbumsItemsAddMultiDataRelationshipWithResponse409Respo
 
     /**
      * Values:
-     * DUPLICATE_ITEMS_IN_COLLECTION,IDEMPOTENT_REQUEST_IN_PROGRESS,TOO_MANY_ITEMS_IN_COLLECTION,unknown_default_open_api
+     * DUPLICATE_ITEMS_IN_COLLECTION,IDEMPOTENT_REQUEST_IN_PROGRESS,IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH,QUOTA_EXCEEDED,unknown_default_open_api
      */
     @Serializable(with = CodeSerializer::class)
     enum class Code(val value: kotlin.String) {
@@ -50,8 +50,9 @@ data class UserCollectionAlbumsItemsAddMultiDataRelationshipWithResponse409Respo
         DUPLICATE_ITEMS_IN_COLLECTION("DUPLICATE_ITEMS_IN_COLLECTION"),
         @SerialName(value = "IDEMPOTENT_REQUEST_IN_PROGRESS")
         IDEMPOTENT_REQUEST_IN_PROGRESS("IDEMPOTENT_REQUEST_IN_PROGRESS"),
-        @SerialName(value = "TOO_MANY_ITEMS_IN_COLLECTION")
-        TOO_MANY_ITEMS_IN_COLLECTION("TOO_MANY_ITEMS_IN_COLLECTION"),
+        @SerialName(value = "IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH")
+        IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH("IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH"),
+        @SerialName(value = "QUOTA_EXCEEDED") QUOTA_EXCEEDED("QUOTA_EXCEEDED"),
         @SerialName(value = "unknown_default_open_api")
         unknown_default_open_api("unknown_default_open_api"),
     }

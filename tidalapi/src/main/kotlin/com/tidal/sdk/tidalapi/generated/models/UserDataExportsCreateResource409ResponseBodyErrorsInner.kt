@@ -41,7 +41,7 @@ data class UserDataExportsCreateResource409ResponseBodyErrorsInner(
 
     /**
      * Values:
-     * DATA_EXPORT_REQUESTED_TOO_RECENTLY,DATA_EXPORT_REQUEST_IN_PROGRESS,IDEMPOTENT_REQUEST_IN_PROGRESS,unknown_default_open_api
+     * DATA_EXPORT_REQUESTED_TOO_RECENTLY,DATA_EXPORT_REQUEST_IN_PROGRESS,IDEMPOTENT_REQUEST_IN_PROGRESS,IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH,unknown_default_open_api
      */
     @Serializable(with = CodeSerializer::class)
     enum class Code(val value: kotlin.String) {
@@ -51,6 +51,8 @@ data class UserDataExportsCreateResource409ResponseBodyErrorsInner(
         DATA_EXPORT_REQUEST_IN_PROGRESS("DATA_EXPORT_REQUEST_IN_PROGRESS"),
         @SerialName(value = "IDEMPOTENT_REQUEST_IN_PROGRESS")
         IDEMPOTENT_REQUEST_IN_PROGRESS("IDEMPOTENT_REQUEST_IN_PROGRESS"),
+        @SerialName(value = "IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH")
+        IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH("IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH"),
         @SerialName(value = "unknown_default_open_api")
         unknown_default_open_api("unknown_default_open_api"),
     }

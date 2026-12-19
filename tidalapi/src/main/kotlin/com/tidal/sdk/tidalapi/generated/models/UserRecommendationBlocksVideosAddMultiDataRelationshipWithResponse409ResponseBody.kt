@@ -27,7 +27,5 @@ import kotlinx.serialization.Serializable
 data class UserRecommendationBlocksVideosAddMultiDataRelationshipWithResponse409ResponseBody(
     @SerialName(value = "errors")
     val errors:
-        kotlin.collections.List<
-            UserRecommendationBlocksArtistsAddMultiDataRelationshipWithResponse409ResponseBodyErrorsInner
-        >
+        kotlin.collections.List<AlbumsArtistsUpdateMultiDataRelationship409ResponseBodyErrorsInner>
 ) {}
