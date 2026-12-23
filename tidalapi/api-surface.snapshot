@@ -1,10 +1,10 @@
 # TIDAL API Surface Snapshot
-# Spec version: 2026.12.10.1 | Endpoints: 474 | Models: 1824
+# Spec version: 2026.12.22.1 | Endpoints: 474 | Models: 1770
 
 ## Endpoints
 
 GET /acceptedTerms
-  params: filter[owners.id]: array[string], filter[terms.isLatestVersion]?: array[string], filter[terms.termsType]: array[enum[DEVELOPER, UPLOAD_MARKETPLACE, MERCH_GUIDELINES, TIDAL_CONNECT_DEVELOPER]], include?: array[string], includeLinkage?: array[enum[owners, terms]]
+  params: filter[owners.id]: array[string], filter[terms.isLatestVersion]?: array[string], filter[terms.termsType]: array[enum[DEVELOPER, UPLOAD_MARKETPLACE, MERCH_GUIDELINES, TIDAL_CONNECT_DEVELOPER]], include?: array[string], includeLinkage?: array[string]
   returns: AcceptedTerms_Multi_Resource_Data_Document
 
 POST /acceptedTerms
@@ -12,7 +12,7 @@ POST /acceptedTerms
   returns: AcceptedTerms_Create_Single_Resource_Data_Document
 
 GET /acceptedTerms/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: AcceptedTerms_Owners_Multi_Relationship_Data_Document
 
 GET /acceptedTerms/{id}/relationships/terms
@@ -20,15 +20,15 @@ GET /acceptedTerms/{id}/relationships/terms
   returns: AcceptedTerms_Terms_Single_Relationship_Data_Document
 
 GET /albumStatistics/{id}
-  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[enum[owners]]
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string]
   returns: AlbumStatistics_Single_Resource_Data_Document
 
 GET /albumStatistics/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: AlbumStatistics_Owners_Multi_Relationship_Data_Document
 
 GET /albums
-  params: countryCode?: string, filter[barcodeId]?: array[string], filter[id]?: array[string], filter[owners.id]?: array[string], include?: array[string], includeLinkage?: array[enum[albumStatistics, artists, coverArt, genres, items, location, owners, priceConfig, providers, replacement, shares, similarAlbums, suggestedCoverArts, usageRules]], page[cursor]?: string, replaceMedia?: string, shareCode?: string, sort?: array[enum[createdAt, -createdAt, title, -title]]
+  params: countryCode?: string, filter[barcodeId]?: array[string], filter[id]?: array[string], filter[owners.id]?: array[string], include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string, sort?: array[enum[createdAt, -createdAt, title, -title]]
   returns: Albums_Multi_Resource_Data_Document
 
 POST /albums
@@ -36,7 +36,7 @@ POST /albums
   returns: Albums_Create_Single_Resource_Data_Document
 
 GET /albums/{id}
-  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[enum[albumStatistics, artists, coverArt, genres, items, location, owners, priceConfig, providers, replacement, shares, similarAlbums, suggestedCoverArts, usageRules]], replaceMedia?: string, shareCode?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string, shareCode?: string
   returns: Albums_Single_Resource_Data_Document
 
 PATCH /albums/{id}
@@ -48,11 +48,11 @@ DELETE /albums/{id}
   returns: Mutation_Response_Document
 
 GET /albums/{id}/relationships/albumStatistics
-  params: id: string, include?: array[string], shareCode?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], shareCode?: string
   returns: Albums_AlbumStatistics_Single_Relationship_Data_Document
 
 GET /albums/{id}/relationships/artists
-  params: countryCode?: string, id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string
   returns: Albums_Artists_Multi_Relationship_Data_Document
 
 PATCH /albums/{id}/relationships/artists
@@ -60,7 +60,7 @@ PATCH /albums/{id}/relationships/artists
   returns: Mutation_Response_Document
 
 GET /albums/{id}/relationships/coverArt
-  params: countryCode?: string, id: string, include?: array[string], page[cursor]?: string, shareCode?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, shareCode?: string
   returns: Albums_CoverArt_Multi_Relationship_Data_Document
 
 PATCH /albums/{id}/relationships/coverArt
@@ -72,7 +72,7 @@ GET /albums/{id}/relationships/genres
   returns: Albums_Genres_Multi_Relationship_Data_Document
 
 GET /albums/{id}/relationships/items
-  params: countryCode?: string, id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string
   returns: Albums_Items_Multi_Relationship_Data_Document
 
 PATCH /albums/{id}/relationships/items
@@ -80,11 +80,11 @@ PATCH /albums/{id}/relationships/items
   returns: Mutation_Response_Document
 
 GET /albums/{id}/relationships/location
-  params: id: string, include?: array[string], replaceMedia?: string, shareCode?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string, shareCode?: string
   returns: Albums_Location_Single_Relationship_Data_Document
 
 GET /albums/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string, shareCode?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, shareCode?: string
   returns: Albums_Owners_Multi_Relationship_Data_Document
 
 GET /albums/{id}/relationships/priceConfig
@@ -96,19 +96,19 @@ GET /albums/{id}/relationships/providers
   returns: Albums_Providers_Multi_Relationship_Data_Document
 
 GET /albums/{id}/relationships/replacement
-  params: countryCode?: string, id: string, include?: array[string], replaceMedia?: string, shareCode?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string, shareCode?: string
   returns: Albums_Replacement_Single_Relationship_Data_Document
 
 GET /albums/{id}/relationships/shares
-  params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string
   returns: Albums_Shares_Multi_Relationship_Data_Document
 
 GET /albums/{id}/relationships/similarAlbums
-  params: countryCode?: string, id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string
   returns: Albums_SimilarAlbums_Multi_Relationship_Data_Document
 
 GET /albums/{id}/relationships/suggestedCoverArts
-  params: id: string, include?: array[string], page[cursor]?: string, shareCode?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, shareCode?: string
   returns: Albums_SuggestedCoverArts_Multi_Relationship_Data_Document
 
 GET /albums/{id}/relationships/usageRules
@@ -120,7 +120,7 @@ POST /appreciations
   returns: Mutation_Response_Document
 
 GET /artistBiographies/{id}
-  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[enum[owners]]
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string]
   returns: ArtistBiographies_Single_Resource_Data_Document
 
 PATCH /artistBiographies/{id}
@@ -128,7 +128,7 @@ PATCH /artistBiographies/{id}
   returns: Mutation_Response_Document
 
 GET /artistBiographies/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: ArtistBiographies_Owners_Multi_Relationship_Data_Document
 
 GET /artistClaimStatuses
@@ -136,7 +136,7 @@ GET /artistClaimStatuses
   returns: ArtistClaimStatuses_Multi_Resource_Data_Document
 
 GET /artistClaims
-  params: filter[owners.id]: array[string], include?: array[string], includeLinkage?: array[enum[acceptedArtists, owners, recommendedArtists]], replaceMedia?: string
+  params: filter[owners.id]: array[string], include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: ArtistClaims_Multi_Resource_Data_Document
 
 POST /artistClaims
@@ -144,7 +144,7 @@ POST /artistClaims
   returns: ArtistClaims_Create_Single_Resource_Data_Document
 
 GET /artistClaims/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[acceptedArtists, owners, recommendedArtists]], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: ArtistClaims_Single_Resource_Data_Document
 
 PATCH /artistClaims/{id}
@@ -156,7 +156,7 @@ DELETE /artistClaims/{id}
   returns: Mutation_Response_Document
 
 GET /artistClaims/{id}/relationships/acceptedArtists
-  params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: ArtistClaims_AcceptedArtists_Multi_Relationship_Data_Document
 
 PATCH /artistClaims/{id}/relationships/acceptedArtists
@@ -164,11 +164,11 @@ PATCH /artistClaims/{id}/relationships/acceptedArtists
   returns: Mutation_Response_Document
 
 GET /artistClaims/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: ArtistClaims_Owners_Multi_Relationship_Data_Document
 
 GET /artistClaims/{id}/relationships/recommendedArtists
-  params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: ArtistClaims_RecommendedArtists_Multi_Relationship_Data_Document
 
 GET /artistRoles/{id}
@@ -176,31 +176,31 @@ GET /artistRoles/{id}
   returns: ArtistRoles_Single_Resource_Data_Document
 
 GET /artistSalesStatistics
-  params: filter[artist.id]: array[string], include?: array[string], includeLinkage?: array[enum[artist, topSellers]], replaceMedia?: string
+  params: filter[artist.id]: array[string], include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: ArtistSalesStatistics_Multi_Resource_Data_Document
 
 GET /artistSalesStatistics/{id}/relationships/artist
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: ArtistSalesStatistics_Artist_Single_Relationship_Data_Document
 
 GET /artistSalesStatistics/{id}/relationships/topSellers
-  params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: ArtistSalesStatistics_TopSellers_Multi_Relationship_Data_Document
 
 GET /artistStreamsStatistics
-  params: filter[artist.id]: array[string], include?: array[string], includeLinkage?: array[enum[artist, topTracks]], replaceMedia?: string
+  params: filter[artist.id]: array[string], include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: ArtistStreamsStatistics_Multi_Resource_Data_Document
 
 GET /artistStreamsStatistics/{id}/relationships/artist
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: ArtistStreamsStatistics_Artist_Single_Relationship_Data_Document
 
 GET /artistStreamsStatistics/{id}/relationships/topTracks
-  params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: ArtistStreamsStatistics_TopTracks_Multi_Relationship_Data_Document
 
 GET /artists
-  params: countryCode?: string, filter[handle]?: array[string], filter[id]?: array[string], filter[owners.id]?: array[string], include?: array[string], includeLinkage?: array[enum[albums, bannerArt, biography, claimStatus, followers, following, logoArt, owners, profileArt, radio, roles, similarArtists, trackProviders, tracks, videos]], replaceMedia?: string
+  params: countryCode?: string, filter[handle]?: array[string], filter[id]?: array[string], filter[owners.id]?: array[string], include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: Artists_Multi_Resource_Data_Document
 
 POST /artists
@@ -208,7 +208,7 @@ POST /artists
   returns: Mutation_Response_Document
 
 GET /artists/{id}
-  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[enum[albums, bannerArt, biography, claimStatus, followers, following, logoArt, owners, profileArt, radio, roles, similarArtists, trackProviders, tracks, videos]], replaceMedia?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: Artists_Single_Resource_Data_Document
 
 PATCH /artists/{id}
@@ -216,11 +216,11 @@ PATCH /artists/{id}
   returns: Mutation_Response_Document
 
 GET /artists/{id}/relationships/albums
-  params: countryCode?: string, id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: Artists_Albums_Multi_Relationship_Data_Document
 
 GET /artists/{id}/relationships/bannerArt
-  params: countryCode?: string, id: string, include?: array[string], page[cursor]?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: Artists_BannerArt_Multi_Relationship_Data_Document
 
 PATCH /artists/{id}/relationships/bannerArt
@@ -228,7 +228,7 @@ PATCH /artists/{id}/relationships/bannerArt
   returns: Mutation_Response_Document
 
 GET /artists/{id}/relationships/biography
-  params: countryCode?: string, id: string, include?: array[string]
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string]
   returns: Artists_Biography_Single_Relationship_Data_Document
 
 GET /artists/{id}/relationships/claimStatus
@@ -236,11 +236,11 @@ GET /artists/{id}/relationships/claimStatus
   returns: Artists_ClaimStatus_Single_Relationship_Data_Document
 
 GET /artists/{id}/relationships/followers
-  params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string, viewerContext?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string, viewerContext?: string
   returns: Artists_Followers_Multi_Relationship_Data_Document
 
 GET /artists/{id}/relationships/following
-  params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string, viewerContext?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string, viewerContext?: string
   returns: Artists_Following_Multi_Relationship_Data_Document
 
 POST /artists/{id}/relationships/following
@@ -252,7 +252,7 @@ DELETE /artists/{id}/relationships/following
   returns: Mutation_Response_Document
 
 GET /artists/{id}/relationships/logoArt
-  params: countryCode?: string, id: string, include?: array[string], page[cursor]?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: Artists_LogoArt_Multi_Relationship_Data_Document
 
 PATCH /artists/{id}/relationships/logoArt
@@ -260,11 +260,11 @@ PATCH /artists/{id}/relationships/logoArt
   returns: Mutation_Response_Document
 
 GET /artists/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: Artists_Owners_Multi_Relationship_Data_Document
 
 GET /artists/{id}/relationships/profileArt
-  params: countryCode?: string, id: string, include?: array[string], page[cursor]?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: Artists_ProfileArt_Multi_Relationship_Data_Document
 
 PATCH /artists/{id}/relationships/profileArt
@@ -272,7 +272,7 @@ PATCH /artists/{id}/relationships/profileArt
   returns: Mutation_Response_Document
 
 GET /artists/{id}/relationships/radio
-  params: countryCode?: string, id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: Artists_Radio_Multi_Relationship_Data_Document
 
 GET /artists/{id}/relationships/roles
@@ -280,7 +280,7 @@ GET /artists/{id}/relationships/roles
   returns: Artists_Roles_Multi_Relationship_Data_Document
 
 GET /artists/{id}/relationships/similarArtists
-  params: countryCode?: string, id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: Artists_SimilarArtists_Multi_Relationship_Data_Document
 
 GET /artists/{id}/relationships/trackProviders
@@ -288,31 +288,31 @@ GET /artists/{id}/relationships/trackProviders
   returns: Artists_TrackProviders_Multi_Relationship_Data_Document
 
 GET /artists/{id}/relationships/tracks
-  params: collapseBy: enum[FINGERPRINT, NONE], countryCode?: string, id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
+  params: collapseBy: enum[FINGERPRINT, NONE], countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: Artists_Tracks_Multi_Relationship_Data_Document
 
 GET /artists/{id}/relationships/videos
-  params: countryCode?: string, id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: Artists_Videos_Multi_Relationship_Data_Document
 
 GET /artworkLibraries
-  params: filter[name]: array[string], include?: array[string], includeLinkage?: array[enum[artworks, randomArtwork]]
+  params: filter[name]: array[string], include?: array[string], includeLinkage?: array[string]
   returns: ArtworkLibraries_Multi_Resource_Data_Document
 
 GET /artworkLibraries/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[artworks, randomArtwork]]
+  params: id: string, include?: array[string], includeLinkage?: array[string]
   returns: ArtworkLibraries_Single_Resource_Data_Document
 
 GET /artworkLibraries/{id}/relationships/artworks
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: ArtworkLibraries_Artworks_Multi_Relationship_Data_Document
 
 GET /artworkLibraries/{id}/relationships/randomArtwork
-  params: id: string, include?: array[string]
+  params: id: string, include?: array[string], includeLinkage?: array[string]
   returns: ArtworkLibraries_RandomArtwork_Single_Relationship_Data_Document
 
 GET /artworks
-  params: countryCode?: string, filter[id]: array[string], include?: array[string], includeLinkage?: array[enum[owners]]
+  params: countryCode?: string, filter[id]: array[string], include?: array[string], includeLinkage?: array[string]
   returns: Artworks_Multi_Resource_Data_Document
 
 POST /artworks
@@ -320,15 +320,15 @@ POST /artworks
   returns: Artworks_Create_Single_Resource_Data_Document
 
 GET /artworks/{id}
-  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[enum[owners]]
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string]
   returns: Artworks_Single_Resource_Data_Document
 
 GET /artworks/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: Artworks_Owners_Multi_Relationship_Data_Document
 
 GET /catalogSubscriptionProducts
-  params: countryCode: string, include?: array[string], includeLinkage?: array[enum[priceConfigurations]]
+  params: countryCode: string, include?: array[string], includeLinkage?: array[string]
   returns: CatalogSubscriptionProducts_Multi_Resource_Data_Document
 
 GET /catalogSubscriptionProducts/{id}/relationships/priceConfigurations
@@ -340,15 +340,15 @@ POST /clientCertificates
   returns: ClientCertificates_Create_Single_Resource_Data_Document
 
 GET /clientCertificates/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[owners]]
+  params: id: string, include?: array[string], includeLinkage?: array[string]
   returns: ClientCertificates_Single_Resource_Data_Document
 
 GET /clientCertificates/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: ClientCertificates_Owners_Multi_Relationship_Data_Document
 
 GET /clients
-  params: filter[owners.id]: array[string], include?: array[string], includeLinkage?: array[enum[certificates, owners]]
+  params: filter[owners.id]: array[string], include?: array[string], includeLinkage?: array[string]
   returns: Clients_Multi_Resource_Data_Document
 
 POST /clients
@@ -356,7 +356,7 @@ POST /clients
   returns: Clients_Create_Single_Resource_Data_Document
 
 GET /clients/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[certificates, owners]]
+  params: id: string, include?: array[string], includeLinkage?: array[string]
   returns: Clients_Single_Resource_Data_Document
 
 PATCH /clients/{id}
@@ -368,11 +368,11 @@ DELETE /clients/{id}
   returns: Mutation_Response_Document
 
 GET /clients/{id}/relationships/certificates
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: Clients_Certificates_Multi_Relationship_Data_Document
 
 GET /clients/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: Clients_Owners_Multi_Relationship_Data_Document
 
 POST /collaborationInviteRedemptions
@@ -380,7 +380,7 @@ POST /collaborationInviteRedemptions
   returns: CollaborationInviteRedemptions_Create_Single_Resource_Data_Document
 
 GET /collaborationInvites
-  params: filter[code]: array[string], include?: array[string], includeLinkage?: array[enum[owners, subject]], replaceMedia?: string
+  params: filter[code]: array[string], include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: CollaborationInvites_Multi_Resource_Data_Document
 
 POST /collaborationInvites
@@ -388,7 +388,7 @@ POST /collaborationInvites
   returns: CollaborationInvites_Create_Single_Resource_Data_Document
 
 GET /collaborationInvites/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[owners, subject]], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: CollaborationInvites_Single_Resource_Data_Document
 
 DELETE /collaborationInvites/{id}
@@ -396,23 +396,23 @@ DELETE /collaborationInvites/{id}
   returns: Mutation_Response_Document
 
 GET /collaborationInvites/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: CollaborationInvites_Owners_Multi_Relationship_Data_Document
 
 GET /collaborationInvites/{id}/relationships/subject
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: CollaborationInvites_Subject_Single_Relationship_Data_Document
 
 GET /commentSummaries
-  params: countryCode?: string, filter[subject]: array[string], include?: array[string], includeLinkage?: array[enum[subject]], replaceMedia?: string, shareCode?: string
+  params: countryCode?: string, filter[subject]: array[string], include?: array[string], includeLinkage?: array[string], replaceMedia?: string, shareCode?: string
   returns: CommentSummaries_Multi_Resource_Data_Document
 
 GET /commentSummaries/{id}/relationships/subject
-  params: id: string, include?: array[string], replaceMedia?: string, shareCode?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string, shareCode?: string
   returns: CommentSummaries_Subject_Single_Relationship_Data_Document
 
 GET /comments
-  params: filter[subject]: string, include?: array[string], includeLinkage?: array[enum[author, commentSummary, owners, reactionSummary, rootSubject, subject]], page[cursor]?: string, replaceMedia?: string, sort?: array[enum[createdAt, -createdAt]]
+  params: filter[subject]: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string, sort?: array[enum[createdAt, -createdAt]]
   returns: Comments_Multi_Resource_Data_Document
 
 POST /comments
@@ -420,7 +420,7 @@ POST /comments
   returns: Comments_Create_Single_Resource_Data_Document
 
 GET /comments/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[author, commentSummary, owners, reactionSummary, rootSubject, subject]], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: Comments_Single_Resource_Data_Document
 
 PATCH /comments/{id}
@@ -432,31 +432,31 @@ DELETE /comments/{id}
   returns: Mutation_Response_Document
 
 GET /comments/{id}/relationships/author
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: Comments_Author_Single_Relationship_Data_Document
 
 GET /comments/{id}/relationships/commentSummary
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: Comments_CommentSummary_Single_Relationship_Data_Document
 
 GET /comments/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: Comments_Owners_Multi_Relationship_Data_Document
 
 GET /comments/{id}/relationships/reactionSummary
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: Comments_ReactionSummary_Single_Relationship_Data_Document
 
 GET /comments/{id}/relationships/rootSubject
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: Comments_RootSubject_Single_Relationship_Data_Document
 
 GET /comments/{id}/relationships/subject
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: Comments_Subject_Single_Relationship_Data_Document
 
 GET /contentClaims
-  params: filter[owners.id]: array[string], include?: array[string], includeLinkage?: array[enum[claimedResource, claimingArtist, owners]], replaceMedia?: string
+  params: filter[owners.id]: array[string], include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: ContentClaims_Multi_Resource_Data_Document
 
 POST /contentClaims
@@ -464,27 +464,27 @@ POST /contentClaims
   returns: ContentClaims_Create_Single_Resource_Data_Document
 
 GET /contentClaims/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[claimedResource, claimingArtist, owners]], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: ContentClaims_Single_Resource_Data_Document
 
 GET /contentClaims/{id}/relationships/claimedResource
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: ContentClaims_ClaimedResource_Single_Relationship_Data_Document
 
 GET /contentClaims/{id}/relationships/claimingArtist
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: ContentClaims_ClaimingArtist_Single_Relationship_Data_Document
 
 GET /contentClaims/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: ContentClaims_Owners_Multi_Relationship_Data_Document
 
 GET /credits/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[artist, category]], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: Credits_Single_Resource_Data_Document
 
 GET /credits/{id}/relationships/artist
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: Credits_Artist_Single_Relationship_Data_Document
 
 GET /credits/{id}/relationships/category
@@ -492,63 +492,63 @@ GET /credits/{id}/relationships/category
   returns: Credits_Category_Single_Relationship_Data_Document
 
 GET /downloads
-  params: filter[id]: array[string], include?: array[string], includeLinkage?: array[enum[owners]]
+  params: filter[id]: array[string], include?: array[string], includeLinkage?: array[string]
   returns: Downloads_Multi_Resource_Data_Document
 
 GET /downloads/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[owners]]
+  params: id: string, include?: array[string], includeLinkage?: array[string]
   returns: Downloads_Single_Resource_Data_Document
 
 GET /downloads/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: Downloads_Owners_Multi_Relationship_Data_Document
 
 GET /dspSharingLinks
-  params: filter[subject.id]?: array[string], filter[subject.type]?: array[enum[tracks, albums, artists]], filter[subject]?: string, include?: array[string], includeLinkage?: array[enum[subject]], replaceMedia?: string
+  params: filter[subject.id]?: array[string], filter[subject.type]?: array[enum[tracks, albums, artists]], filter[subject]?: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: DspSharingLinks_Multi_Resource_Data_Document
 
 GET /dspSharingLinks/{id}/relationships/subject
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: DspSharingLinks_Subject_Single_Relationship_Data_Document
 
 GET /dynamicModules
-  params: clientVersion: string, countryCode?: string, deviceType: enum[BROWSER, CAR, DESKTOP, PHONE, TABLET, TV], filter[id]: array[string], include?: array[string], includeLinkage?: array[enum[items, seedItem]], locale?: string, refreshSeed?: string, replaceMedia?: string, systemType: enum[ANDROID, DESKTOP, TESLA, IOS, WEB]
+  params: clientVersion: string, countryCode?: string, deviceType: enum[BROWSER, CAR, DESKTOP, PHONE, TABLET, TV], filter[id]: array[string], include?: array[string], includeLinkage?: array[string], locale?: string, refreshSeed?: string, replaceMedia?: string, systemType: enum[ANDROID, DESKTOP, TESLA, IOS, WEB]
   returns: DynamicModules_Multi_Resource_Data_Document
 
 GET /dynamicModules/{id}
-  params: clientVersion: string, countryCode?: string, deviceType: enum[BROWSER, CAR, DESKTOP, PHONE, TABLET, TV], id: string, include?: array[string], includeLinkage?: array[enum[items, seedItem]], locale?: string, refreshSeed?: string, replaceMedia?: string, systemType: enum[ANDROID, DESKTOP, TESLA, IOS, WEB]
+  params: clientVersion: string, countryCode?: string, deviceType: enum[BROWSER, CAR, DESKTOP, PHONE, TABLET, TV], id: string, include?: array[string], includeLinkage?: array[string], locale?: string, refreshSeed?: string, replaceMedia?: string, systemType: enum[ANDROID, DESKTOP, TESLA, IOS, WEB]
   returns: DynamicModules_Single_Resource_Data_Document
 
 GET /dynamicModules/{id}/relationships/items
-  params: clientVersion: string, countryCode?: string, deviceType: enum[BROWSER, CAR, DESKTOP, PHONE, TABLET, TV], id: string, include?: array[string], locale?: string, page[cursor]?: string, refreshSeed?: string, replaceMedia?: string, systemType: enum[ANDROID, DESKTOP, TESLA, IOS, WEB]
+  params: clientVersion: string, countryCode?: string, deviceType: enum[BROWSER, CAR, DESKTOP, PHONE, TABLET, TV], id: string, include?: array[string], includeLinkage?: array[string], locale?: string, page[cursor]?: string, refreshSeed?: string, replaceMedia?: string, systemType: enum[ANDROID, DESKTOP, TESLA, IOS, WEB]
   returns: DynamicModules_Items_Multi_Relationship_Data_Document
 
 GET /dynamicModules/{id}/relationships/seedItem
-  params: clientVersion: string, countryCode?: string, deviceType: enum[BROWSER, CAR, DESKTOP, PHONE, TABLET, TV], id: string, include?: array[string], locale?: string, refreshSeed?: string, replaceMedia?: string, systemType: enum[ANDROID, DESKTOP, TESLA, IOS, WEB]
+  params: clientVersion: string, countryCode?: string, deviceType: enum[BROWSER, CAR, DESKTOP, PHONE, TABLET, TV], id: string, include?: array[string], includeLinkage?: array[string], locale?: string, refreshSeed?: string, replaceMedia?: string, systemType: enum[ANDROID, DESKTOP, TESLA, IOS, WEB]
   returns: DynamicModules_SeedItem_Single_Relationship_Data_Document
 
 GET /dynamicPages
-  params: clientVersion: string, countryCode?: string, deviceType: enum[BROWSER, CAR, DESKTOP, PHONE, TABLET, TV], filter[pageType]: array[enum[HOME, HOME_STATIC, HOME_UPLOADS, HOME_EDITORIAL, HOME_FREE, STUDIO_HOME, ARTIST, ALBUM, PLAYLIST, TRACK, VIDEO]], filter[subject]?: string, include?: array[string], includeLinkage?: array[enum[modules, subject]], locale?: string, refreshSeed?: string, replaceMedia?: string, systemType: enum[ANDROID, DESKTOP, TESLA, IOS, WEB]
+  params: clientVersion: string, countryCode?: string, deviceType: enum[BROWSER, CAR, DESKTOP, PHONE, TABLET, TV], filter[pageType]: array[enum[HOME, HOME_STATIC, HOME_UPLOADS, HOME_EDITORIAL, HOME_FREE, STUDIO_HOME, ARTIST, ALBUM, PLAYLIST, TRACK, VIDEO]], filter[subject]?: string, include?: array[string], includeLinkage?: array[string], locale?: string, refreshSeed?: string, replaceMedia?: string, systemType: enum[ANDROID, DESKTOP, TESLA, IOS, WEB]
   returns: DynamicPages_Multi_Resource_Data_Document
 
 GET /dynamicPages/{id}/relationships/modules
-  params: clientVersion: string, countryCode?: string, deviceType: enum[BROWSER, CAR, DESKTOP, PHONE, TABLET, TV], id: string, include?: array[string], locale?: string, page[cursor]?: string, refreshSeed?: string, replaceMedia?: string, systemType: enum[ANDROID, DESKTOP, TESLA, IOS, WEB]
+  params: clientVersion: string, countryCode?: string, deviceType: enum[BROWSER, CAR, DESKTOP, PHONE, TABLET, TV], id: string, include?: array[string], includeLinkage?: array[string], locale?: string, page[cursor]?: string, refreshSeed?: string, replaceMedia?: string, systemType: enum[ANDROID, DESKTOP, TESLA, IOS, WEB]
   returns: DynamicPages_Modules_Multi_Relationship_Data_Document
 
 GET /dynamicPages/{id}/relationships/subject
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: DynamicPages_Subject_Single_Relationship_Data_Document
 
 GET /editorialPromotions/{id}/relationships/coverArt
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: EditorialPromotions_CoverArt_Multi_Relationship_Data_Document
 
 GET /editorialPromotions/{id}/relationships/subject
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: EditorialPromotions_Subject_Single_Relationship_Data_Document
 
 GET /folderItems
-  params: filter[parent.id]?: string, filter[parent.isRoot]?: string, filter[parent.owners.id]?: string, filter[self][matchesQuery]?: string, filter[subject.albums:published]?: string, filter[subject.owners.id]?: string, filter[subject.owners.id][ne]?: string, include?: array[string], includeLinkage?: array[enum[breadcrumb, owners, parent, sharingSummary, subject]], page[cursor]?: string, replaceMedia?: string, shareCode?: string
+  params: filter[parent.id]?: string, filter[parent.isRoot]?: string, filter[parent.owners.id]?: string, filter[self][matchesQuery]?: string, filter[subject.albums:published]?: string, filter[subject.owners.id]?: string, filter[subject.owners.id][ne]?: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string
   returns: FolderItems_Multi_Resource_Data_Document
 
 POST /folderItems
@@ -556,7 +556,7 @@ POST /folderItems
   returns: FolderItems_Create_Single_Resource_Data_Document
 
 GET /folderItems/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[breadcrumb, owners, parent, sharingSummary, subject]], replaceMedia?: string, shareCode?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string, shareCode?: string
   returns: FolderItems_Single_Resource_Data_Document
 
 DELETE /folderItems/{id}
@@ -564,15 +564,15 @@ DELETE /folderItems/{id}
   returns: Mutation_Response_Document
 
 GET /folderItems/{id}/relationships/breadcrumb
-  params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string
   returns: FolderItems_Breadcrumb_Multi_Relationship_Data_Document
 
 GET /folderItems/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string, shareCode?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, shareCode?: string
   returns: FolderItems_Owners_Multi_Relationship_Data_Document
 
 GET /folderItems/{id}/relationships/parent
-  params: id: string, include?: array[string], replaceMedia?: string, shareCode?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string, shareCode?: string
   returns: FolderItems_Parent_Single_Relationship_Data_Document
 
 PATCH /folderItems/{id}/relationships/parent
@@ -580,15 +580,15 @@ PATCH /folderItems/{id}/relationships/parent
   returns: FolderItems_Parent_Update_Single_Relationship_Data_Document
 
 GET /folderItems/{id}/relationships/sharingSummary
-  params: id: string, include?: array[string], replaceMedia?: string, shareCode?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string, shareCode?: string
   returns: FolderItems_SharingSummary_Single_Relationship_Data_Document
 
 GET /folderItems/{id}/relationships/subject
-  params: id: string, include?: array[string], replaceMedia?: string, shareCode?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string, shareCode?: string
   returns: FolderItems_Subject_Single_Relationship_Data_Document
 
 GET /folders
-  params: filter[id]: array[string], include?: array[string], includeLinkage?: array[enum[children, location, owners, parent, preview]], replaceMedia?: string, shareCode?: string
+  params: filter[id]: array[string], include?: array[string], includeLinkage?: array[string], replaceMedia?: string, shareCode?: string
   returns: Folders_Multi_Resource_Data_Document
 
 POST /folders
@@ -596,7 +596,7 @@ POST /folders
   returns: Folders_Create_Single_Resource_Data_Document
 
 GET /folders/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[children, location, owners, parent, preview]], replaceMedia?: string, shareCode?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string, shareCode?: string
   returns: Folders_Single_Resource_Data_Document
 
 PATCH /folders/{id}
@@ -608,23 +608,23 @@ DELETE /folders/{id}
   returns: Mutation_Response_Document
 
 GET /folders/{id}/relationships/children
-  params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string
   returns: Folders_Children_Multi_Relationship_Data_Document
 
 GET /folders/{id}/relationships/location
-  params: id: string, include?: array[string], replaceMedia?: string, shareCode?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string, shareCode?: string
   returns: Folders_Location_Single_Relationship_Data_Document
 
 GET /folders/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string, shareCode?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, shareCode?: string
   returns: Folders_Owners_Multi_Relationship_Data_Document
 
 GET /folders/{id}/relationships/parent
-  params: id: string, include?: array[string], replaceMedia?: string, shareCode?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string, shareCode?: string
   returns: Folders_Parent_Single_Relationship_Data_Document
 
 GET /folders/{id}/relationships/preview
-  params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string
   returns: Folders_Preview_Multi_Relationship_Data_Document
 
 GET /genres
@@ -644,7 +644,7 @@ GET /groups/{id}
   returns: Groups_Single_Resource_Data_Document
 
 GET /installations
-  params: filter[clientProvidedInstallationId]?: array[string], filter[owners.id]?: array[string], include?: array[string], includeLinkage?: array[enum[offlineInventory, owners]], page[cursor]?: string, replaceMedia?: string
+  params: filter[clientProvidedInstallationId]?: array[string], filter[owners.id]?: array[string], include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: Installations_Multi_Resource_Data_Document
 
 POST /installations
@@ -652,11 +652,11 @@ POST /installations
   returns: Installations_Create_Single_Resource_Data_Document
 
 GET /installations/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[offlineInventory, owners]], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: Installations_Single_Resource_Data_Document
 
 GET /installations/{id}/relationships/offlineInventory
-  params: filter[clientStorageState]?: array[enum[PENDING, STORED, FAILED]], filter[id]?: array[string], filter[type]: array[enum[tracks, videos, albums, playlists, userCollectionTracks]], id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
+  params: filter[clientStorageState]?: array[enum[PENDING, STORED, FAILED]], filter[id]?: array[string], filter[type]: array[enum[tracks, videos, albums, playlists, userCollectionTracks]], id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: Installations_OfflineInventory_Multi_Relationship_Data_Document
 
 POST /installations/{id}/relationships/offlineInventory
@@ -668,7 +668,7 @@ DELETE /installations/{id}/relationships/offlineInventory
   returns: Mutation_Response_Document
 
 GET /installations/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: Installations_Owners_Multi_Relationship_Data_Document
 
 POST /lyrics
@@ -676,7 +676,7 @@ POST /lyrics
   returns: Lyrics_Create_Single_Resource_Data_Document
 
 GET /lyrics/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[owners, track]], replaceMedia?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: Lyrics_Single_Resource_Data_Document
 
 PATCH /lyrics/{id}
@@ -688,11 +688,11 @@ DELETE /lyrics/{id}
   returns: Mutation_Response_Document
 
 GET /lyrics/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: Lyrics_Owners_Multi_Relationship_Data_Document
 
 GET /lyrics/{id}/relationships/track
-  params: countryCode?: string, id: string, include?: array[string], replaceMedia?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: Lyrics_Track_Single_Relationship_Data_Document
 
 POST /manualArtistClaims
@@ -700,11 +700,11 @@ POST /manualArtistClaims
   returns: ManualArtistClaims_Create_Single_Resource_Data_Document
 
 GET /offlineTasks
-  params: filter[installation.id]: array[string], include?: array[string], includeLinkage?: array[enum[collection, item, owners]], page[cursor]?: string, replaceMedia?: string
+  params: filter[installation.id]: array[string], include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: OfflineTasks_Multi_Resource_Data_Document
 
 GET /offlineTasks/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[collection, item, owners]], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: OfflineTasks_Single_Resource_Data_Document
 
 PATCH /offlineTasks/{id}
@@ -712,15 +712,15 @@ PATCH /offlineTasks/{id}
   returns: Mutation_Response_Document
 
 GET /offlineTasks/{id}/relationships/collection
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: OfflineTasks_Collection_Single_Relationship_Data_Document
 
 GET /offlineTasks/{id}/relationships/item
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: OfflineTasks_Item_Single_Relationship_Data_Document
 
 GET /offlineTasks/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: OfflineTasks_Owners_Multi_Relationship_Data_Document
 
 POST /operations
@@ -728,7 +728,7 @@ POST /operations
   returns: Atomic_Operations_Response
 
 GET /playQueues
-  params: filter[owners.id]: array[string], include?: array[string], includeLinkage?: array[enum[changeEventStream, current, future, owners, past]], page[cursor]?: string, replaceMedia?: string
+  params: filter[owners.id]: array[string], include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: PlayQueues_Multi_Resource_Data_Document
 
 POST /playQueues
@@ -736,7 +736,7 @@ POST /playQueues
   returns: PlayQueues_Create_Single_Resource_Data_Document
 
 GET /playQueues/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[changeEventStream, current, future, owners, past]], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: PlayQueues_Single_Resource_Data_Document
 
 PATCH /playQueues/{id}
@@ -752,7 +752,7 @@ GET /playQueues/{id}/relationships/changeEventStream
   returns: PlayQueues_ChangeEventStream_Single_Relationship_Data_Document
 
 GET /playQueues/{id}/relationships/current
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: PlayQueues_Current_Single_Relationship_Data_Document
 
 PATCH /playQueues/{id}/relationships/current
@@ -760,7 +760,7 @@ PATCH /playQueues/{id}/relationships/current
   returns: PlayQueues_Current_Update_Single_Relationship_Data_Document
 
 GET /playQueues/{id}/relationships/future
-  params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: PlayQueues_Future_Multi_Relationship_Data_Document
 
 POST /playQueues/{id}/relationships/future
@@ -776,15 +776,15 @@ DELETE /playQueues/{id}/relationships/future
   returns: Mutation_Response_Document
 
 GET /playQueues/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: PlayQueues_Owners_Multi_Relationship_Data_Document
 
 GET /playQueues/{id}/relationships/past
-  params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: PlayQueues_Past_Multi_Relationship_Data_Document
 
 GET /playlistGenerationSchedules
-  params: filter[playlist.id]: array[string], include?: array[string], includeLinkage?: array[enum[playlist]], replaceMedia?: string
+  params: filter[playlist.id]: array[string], include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: PlaylistGenerationSchedules_Multi_Resource_Data_Document
 
 POST /playlistGenerationSchedules
@@ -792,7 +792,7 @@ POST /playlistGenerationSchedules
   returns: PlaylistGenerationSchedules_Create_Single_Resource_Data_Document
 
 GET /playlistGenerationSchedules/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[playlist]], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: PlaylistGenerationSchedules_Single_Resource_Data_Document
 
 PATCH /playlistGenerationSchedules/{id}
@@ -804,11 +804,11 @@ DELETE /playlistGenerationSchedules/{id}
   returns: Mutation_Response_Document
 
 GET /playlistGenerationSchedules/{id}/relationships/playlist
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: PlaylistGenerationSchedules_Playlist_Single_Relationship_Data_Document
 
 GET /playlistGenerations
-  params: filter[playlist.id]: array[string], generationView?: enum[CURRENT, LATEST], include?: array[string], includeLinkage?: array[enum[baseGeneration, playlist, trackPreferences]], replaceMedia?: string
+  params: filter[playlist.id]: array[string], generationView?: enum[CURRENT, LATEST], include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: PlaylistGenerations_Multi_Resource_Data_Document
 
 POST /playlistGenerations
@@ -816,19 +816,19 @@ POST /playlistGenerations
   returns: PlaylistGenerations_Create_Single_Resource_Data_Document
 
 GET /playlistGenerations/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[baseGeneration, playlist, trackPreferences]], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: PlaylistGenerations_Single_Resource_Data_Document
 
 GET /playlistGenerations/{id}/relationships/baseGeneration
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: PlaylistGenerations_BaseGeneration_Single_Relationship_Data_Document
 
 GET /playlistGenerations/{id}/relationships/playlist
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: PlaylistGenerations_Playlist_Single_Relationship_Data_Document
 
 GET /playlistGenerations/{id}/relationships/trackPreferences
-  params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: PlaylistGenerations_TrackPreferences_Multi_Relationship_Data_Document
 
 POST /playlistGenerations/{id}/relationships/trackPreferences
@@ -844,7 +844,7 @@ DELETE /playlistGenerations/{id}/relationships/trackPreferences
   returns: Mutation_Response_Document
 
 GET /playlists
-  params: countryCode?: string, filter[collaborators.id]?: array[string], filter[id]?: array[string], filter[owners.id]?: array[string], include?: array[string], includeLinkage?: array[enum[collaboratorProfiles, collaborators, coverArt, curators, items, ownerProfiles, owners, suggestedCoverArts]], page[cursor]?: string, replaceMedia?: string, sort?: array[enum[createdAt, -createdAt, lastModifiedAt, -lastModifiedAt, name, -name]]
+  params: countryCode?: string, filter[collaborators.id]?: array[string], filter[id]?: array[string], filter[owners.id]?: array[string], include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string, sort?: array[enum[createdAt, -createdAt, lastModifiedAt, -lastModifiedAt, name, -name]]
   returns: Playlists_Multi_Resource_Data_Document
 
 POST /playlists
@@ -852,7 +852,7 @@ POST /playlists
   returns: Playlists_Create_Single_Resource_Data_Document
 
 GET /playlists/{id}
-  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[enum[collaboratorProfiles, collaborators, coverArt, curators, items, ownerProfiles, owners, suggestedCoverArts]], replaceMedia?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: Playlists_Single_Resource_Data_Document
 
 PATCH /playlists/{id}
@@ -864,7 +864,7 @@ DELETE /playlists/{id}
   returns: Mutation_Response_Document
 
 GET /playlists/{id}/relationships/collaboratorProfiles
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: Playlists_CollaboratorProfiles_Multi_Relationship_Data_Document
 
 DELETE /playlists/{id}/relationships/collaboratorProfiles
@@ -872,11 +872,11 @@ DELETE /playlists/{id}/relationships/collaboratorProfiles
   returns: Mutation_Response_Document
 
 GET /playlists/{id}/relationships/collaborators
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: Playlists_Collaborators_Multi_Relationship_Data_Document
 
 GET /playlists/{id}/relationships/coverArt
-  params: countryCode?: string, id: string, include?: array[string], page[cursor]?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: Playlists_CoverArt_Multi_Relationship_Data_Document
 
 PATCH /playlists/{id}/relationships/coverArt
@@ -884,11 +884,11 @@ PATCH /playlists/{id}/relationships/coverArt
   returns: Mutation_Response_Document
 
 GET /playlists/{id}/relationships/curators
-  params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: Playlists_Curators_Multi_Relationship_Data_Document
 
 GET /playlists/{id}/relationships/items
-  params: countryCode?: string, filter[self][matchesQuery]?: string, id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string, sort?: array[enum[addedAt, -addedAt, albums.title, -albums.title, artists.name, -artists.name, duration, -duration, itemIndex, -itemIndex, title, -title]]
+  params: countryCode?: string, filter[self][matchesQuery]?: string, id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string, sort?: array[enum[addedAt, -addedAt, albums.title, -albums.title, artists.name, -artists.name, duration, -duration, itemIndex, -itemIndex, title, -title]]
   returns: Playlists_Items_Multi_Relationship_Data_Document
 
 POST /playlists/{id}/relationships/items
@@ -904,15 +904,15 @@ DELETE /playlists/{id}/relationships/items
   returns: Mutation_Response_Document
 
 GET /playlists/{id}/relationships/ownerProfiles
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: Playlists_OwnerProfiles_Multi_Relationship_Data_Document
 
 GET /playlists/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: Playlists_Owners_Multi_Relationship_Data_Document
 
 GET /playlists/{id}/relationships/suggestedCoverArts
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: Playlists_SuggestedCoverArts_Multi_Relationship_Data_Document
 
 GET /priceConfigurations
@@ -928,11 +928,11 @@ GET /priceConfigurations/{id}
   returns: PriceConfigurations_Single_Resource_Data_Document
 
 GET /providerOwners
-  params: filter[owners.id]: array[string], include?: array[string], includeLinkage?: array[enum[owners, provider]]
+  params: filter[owners.id]: array[string], include?: array[string], includeLinkage?: array[string]
   returns: ProviderOwners_Multi_Resource_Data_Document
 
 GET /providerOwners/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: ProviderOwners_Owners_Multi_Relationship_Data_Document
 
 GET /providerOwners/{id}/relationships/provider
@@ -940,7 +940,7 @@ GET /providerOwners/{id}/relationships/provider
   returns: ProviderOwners_Provider_Single_Relationship_Data_Document
 
 GET /providerProductInfos
-  params: countryCode?: string, filter[barcodeId]?: array[string], filter[grid]?: array[string], filter[provider.id]: array[string], include?: array[string], includeLinkage?: array[enum[provider, subject]], replaceMedia?: string
+  params: countryCode?: string, filter[barcodeId]?: array[string], filter[grid]?: array[string], filter[provider.id]: array[string], include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: ProviderProductInfos_Multi_Resource_Data_Document
 
 GET /providerProductInfos/{id}/relationships/provider
@@ -948,7 +948,7 @@ GET /providerProductInfos/{id}/relationships/provider
   returns: ProviderProductInfos_Provider_Single_Relationship_Data_Document
 
 GET /providerProductInfos/{id}/relationships/subject
-  params: countryCode?: string, id: string, include?: array[string], replaceMedia?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: ProviderProductInfos_Subject_Single_Relationship_Data_Document
 
 GET /providers/{id}
@@ -956,27 +956,27 @@ GET /providers/{id}
   returns: Providers_Single_Resource_Data_Document
 
 GET /purchases
-  params: filter[owners.id]: array[string], filter[subject.type]: array[enum[albums, tracks]], include?: array[string], includeLinkage?: array[enum[owners, subject]], page[cursor]?: string, replaceMedia?: string
+  params: filter[owners.id]: array[string], filter[subject.type]: array[enum[albums, tracks]], include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: Purchases_Multi_Resource_Data_Document
 
 GET /purchases/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: Purchases_Owners_Multi_Relationship_Data_Document
 
 GET /purchases/{id}/relationships/subject
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: Purchases_Subject_Single_Relationship_Data_Document
 
 GET /reactionSummaries
-  params: countryCode?: string, filter[subject]: array[string], include?: array[string], includeLinkage?: array[enum[subject]], replaceMedia?: string, shareCode?: string
+  params: countryCode?: string, filter[subject]: array[string], include?: array[string], includeLinkage?: array[string], replaceMedia?: string, shareCode?: string
   returns: ReactionSummaries_Multi_Resource_Data_Document
 
 GET /reactionSummaries/{id}/relationships/subject
-  params: id: string, include?: array[string], replaceMedia?: string, shareCode?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string, shareCode?: string
   returns: ReactionSummaries_Subject_Single_Relationship_Data_Document
 
 GET /reactions
-  params: filter[emoji]?: array[string], filter[subject]: string, include?: array[string], includeLinkage?: array[enum[author, owners, subject]], page[cursor]?: string, replaceMedia?: string
+  params: filter[emoji]?: array[string], filter[subject]: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: Reactions_Multi_Resource_Data_Document
 
 POST /reactions
@@ -988,19 +988,19 @@ DELETE /reactions/{id}
   returns: Mutation_Response_Document
 
 GET /reactions/{id}/relationships/author
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: Reactions_Author_Single_Relationship_Data_Document
 
 GET /reactions/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: Reactions_Owners_Multi_Relationship_Data_Document
 
 GET /reactions/{id}/relationships/subject
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: Reactions_Subject_Single_Relationship_Data_Document
 
 GET /resourceGrantInvitations
-  params: filter[code]?: string, filter[self][appliesTo]?: string, filter[subject]?: string, include?: array[string], includeLinkage?: array[enum[owners, previewGrant, subject]], page[cursor]?: string, replaceMedia?: string
+  params: filter[code]?: string, filter[self][appliesTo]?: string, filter[subject]?: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: ResourceGrantInvitations_Multi_Resource_Data_Document
 
 POST /resourceGrantInvitations
@@ -1008,7 +1008,7 @@ POST /resourceGrantInvitations
   returns: ResourceGrantInvitations_Create_Single_Resource_Data_Document
 
 GET /resourceGrantInvitations/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[owners, previewGrant, subject]], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: ResourceGrantInvitations_Single_Resource_Data_Document
 
 DELETE /resourceGrantInvitations/{id}
@@ -1016,19 +1016,19 @@ DELETE /resourceGrantInvitations/{id}
   returns: Mutation_Response_Document
 
 GET /resourceGrantInvitations/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: ResourceGrantInvitations_Owners_Multi_Relationship_Data_Document
 
 GET /resourceGrantInvitations/{id}/relationships/previewGrant
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: ResourceGrantInvitations_PreviewGrant_Single_Relationship_Data_Document
 
 GET /resourceGrantInvitations/{id}/relationships/subject
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: ResourceGrantInvitations_Subject_Single_Relationship_Data_Document
 
 GET /resourceGrants
-  params: filter[grantee]?: string, filter[role]?: enum[VIEWER, COLLABORATOR, OWNER], filter[self][appliesTo]?: string, filter[subject]?: string, include?: array[string], includeLinkage?: array[enum[grantee, invitation, subject]], page[cursor]?: string, replaceMedia?: string
+  params: filter[grantee]?: string, filter[role]?: enum[VIEWER, COLLABORATOR, OWNER], filter[self][appliesTo]?: string, filter[subject]?: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: ResourceGrants_Multi_Resource_Data_Document
 
 POST /resourceGrants
@@ -1036,7 +1036,7 @@ POST /resourceGrants
   returns: ResourceGrants_Create_Single_Resource_Data_Document
 
 GET /resourceGrants/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[grantee, invitation, subject]], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: ResourceGrants_Single_Resource_Data_Document
 
 PATCH /resourceGrants/{id}
@@ -1048,15 +1048,15 @@ DELETE /resourceGrants/{id}
   returns: Mutation_Response_Document
 
 GET /resourceGrants/{id}/relationships/grantee
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: ResourceGrants_Grantee_Single_Relationship_Data_Document
 
 GET /resourceGrants/{id}/relationships/invitation
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: ResourceGrants_Invitation_Single_Relationship_Data_Document
 
 GET /resourceGrants/{id}/relationships/subject
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: ResourceGrants_Subject_Single_Relationship_Data_Document
 
 POST /savedShares
@@ -1072,39 +1072,39 @@ DELETE /searchHistoryEntries/{id}
   returns: Mutation_Response_Document
 
 GET /searchResults
-  params: clientVersion?: string, countryCode?: string, deviceType?: enum[BROWSER, CAR, DESKTOP, PHONE, TABLET, TV], explicitFilter?: enum[INCLUDE, EXCLUDE], filter[query]: string, include?: array[string], includeLinkage?: array[enum[albums, artists, playlists, topHits, tracks, videos]], replaceMedia?: string, systemType?: enum[ANDROID, DESKTOP, TESLA, IOS, WEB]
+  params: clientVersion?: string, countryCode?: string, deviceType?: enum[BROWSER, CAR, DESKTOP, PHONE, TABLET, TV], explicitFilter?: enum[INCLUDE, EXCLUDE], filter[query]: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string, systemType?: enum[ANDROID, DESKTOP, TESLA, IOS, WEB]
   returns: SearchResults_Multi_Resource_Data_Document
 
 GET /searchResults/{id}/relationships/albums
-  params: clientVersion?: string, countryCode?: string, deviceType?: enum[BROWSER, CAR, DESKTOP, PHONE, TABLET, TV], explicitFilter?: enum[INCLUDE, EXCLUDE], id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string, systemType?: enum[ANDROID, DESKTOP, TESLA, IOS, WEB]
+  params: clientVersion?: string, countryCode?: string, deviceType?: enum[BROWSER, CAR, DESKTOP, PHONE, TABLET, TV], explicitFilter?: enum[INCLUDE, EXCLUDE], id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string, systemType?: enum[ANDROID, DESKTOP, TESLA, IOS, WEB]
   returns: SearchResults_Albums_Multi_Relationship_Data_Document
 
 GET /searchResults/{id}/relationships/artists
-  params: clientVersion?: string, countryCode?: string, deviceType?: enum[BROWSER, CAR, DESKTOP, PHONE, TABLET, TV], explicitFilter?: enum[INCLUDE, EXCLUDE], id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string, systemType?: enum[ANDROID, DESKTOP, TESLA, IOS, WEB]
+  params: clientVersion?: string, countryCode?: string, deviceType?: enum[BROWSER, CAR, DESKTOP, PHONE, TABLET, TV], explicitFilter?: enum[INCLUDE, EXCLUDE], id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string, systemType?: enum[ANDROID, DESKTOP, TESLA, IOS, WEB]
   returns: SearchResults_Artists_Multi_Relationship_Data_Document
 
 GET /searchResults/{id}/relationships/playlists
-  params: clientVersion?: string, countryCode?: string, deviceType?: enum[BROWSER, CAR, DESKTOP, PHONE, TABLET, TV], explicitFilter?: enum[INCLUDE, EXCLUDE], id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string, systemType?: enum[ANDROID, DESKTOP, TESLA, IOS, WEB]
+  params: clientVersion?: string, countryCode?: string, deviceType?: enum[BROWSER, CAR, DESKTOP, PHONE, TABLET, TV], explicitFilter?: enum[INCLUDE, EXCLUDE], id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string, systemType?: enum[ANDROID, DESKTOP, TESLA, IOS, WEB]
   returns: SearchResults_Playlists_Multi_Relationship_Data_Document
 
 GET /searchResults/{id}/relationships/topHits
-  params: clientVersion?: string, countryCode?: string, deviceType?: enum[BROWSER, CAR, DESKTOP, PHONE, TABLET, TV], explicitFilter?: enum[INCLUDE, EXCLUDE], id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string, systemType?: enum[ANDROID, DESKTOP, TESLA, IOS, WEB]
+  params: clientVersion?: string, countryCode?: string, deviceType?: enum[BROWSER, CAR, DESKTOP, PHONE, TABLET, TV], explicitFilter?: enum[INCLUDE, EXCLUDE], id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string, systemType?: enum[ANDROID, DESKTOP, TESLA, IOS, WEB]
   returns: SearchResults_TopHits_Multi_Relationship_Data_Document
 
 GET /searchResults/{id}/relationships/tracks
-  params: clientVersion?: string, countryCode?: string, deviceType?: enum[BROWSER, CAR, DESKTOP, PHONE, TABLET, TV], explicitFilter?: enum[INCLUDE, EXCLUDE], id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string, systemType?: enum[ANDROID, DESKTOP, TESLA, IOS, WEB]
+  params: clientVersion?: string, countryCode?: string, deviceType?: enum[BROWSER, CAR, DESKTOP, PHONE, TABLET, TV], explicitFilter?: enum[INCLUDE, EXCLUDE], id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string, systemType?: enum[ANDROID, DESKTOP, TESLA, IOS, WEB]
   returns: SearchResults_Tracks_Multi_Relationship_Data_Document
 
 GET /searchResults/{id}/relationships/videos
-  params: clientVersion?: string, countryCode?: string, deviceType?: enum[BROWSER, CAR, DESKTOP, PHONE, TABLET, TV], explicitFilter?: enum[INCLUDE, EXCLUDE], id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string, systemType?: enum[ANDROID, DESKTOP, TESLA, IOS, WEB]
+  params: clientVersion?: string, countryCode?: string, deviceType?: enum[BROWSER, CAR, DESKTOP, PHONE, TABLET, TV], explicitFilter?: enum[INCLUDE, EXCLUDE], id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string, systemType?: enum[ANDROID, DESKTOP, TESLA, IOS, WEB]
   returns: SearchResults_Videos_Multi_Relationship_Data_Document
 
 GET /searchSuggestions
-  params: countryCode?: string, explicitFilter?: enum[INCLUDE, EXCLUDE], filter[query]: string, include?: array[string], includeLinkage?: array[enum[directHits, history]], replaceMedia?: string
+  params: countryCode?: string, explicitFilter?: enum[INCLUDE, EXCLUDE], filter[query]: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: SearchSuggestions_Multi_Resource_Data_Document
 
 GET /searchSuggestions/{id}/relationships/directHits
-  params: countryCode?: string, explicitFilter?: enum[INCLUDE, EXCLUDE], id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
+  params: countryCode?: string, explicitFilter?: enum[INCLUDE, EXCLUDE], id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: SearchSuggestions_DirectHits_Multi_Relationship_Data_Document
 
 GET /searchSuggestions/{id}/relationships/history
@@ -1112,7 +1112,7 @@ GET /searchSuggestions/{id}/relationships/history
   returns: SearchSuggestions_History_Multi_Relationship_Data_Document
 
 GET /shares
-  params: filter[code]?: array[string], filter[self][appliesTo]?: string, include?: array[string], includeLinkage?: array[enum[owners, sharedResources]], page[cursor]?: string, replaceMedia?: string
+  params: filter[code]?: array[string], filter[self][appliesTo]?: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: Shares_Multi_Resource_Data_Document
 
 POST /shares
@@ -1120,7 +1120,7 @@ POST /shares
   returns: Shares_Create_Single_Resource_Data_Document
 
 GET /shares/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[owners, sharedResources]], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: Shares_Single_Resource_Data_Document
 
 PATCH /shares/{id}
@@ -1132,19 +1132,19 @@ DELETE /shares/{id}
   returns: Mutation_Response_Document
 
 GET /shares/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: Shares_Owners_Multi_Relationship_Data_Document
 
 GET /shares/{id}/relationships/sharedResources
-  params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: Shares_SharedResources_Multi_Relationship_Data_Document
 
 GET /sharingSummaries
-  params: filter[subject]: array[string], include?: array[string], includeLinkage?: array[enum[subject]], replaceMedia?: string
+  params: filter[subject]: array[string], include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: SharingSummaries_Multi_Resource_Data_Document
 
 GET /sharingSummaries/{id}/relationships/subject
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: SharingSummaries_Subject_Single_Relationship_Data_Document
 
 POST /squareConnections
@@ -1152,11 +1152,11 @@ POST /squareConnections
   returns: SquareConnections_Create_Single_Resource_Data_Document
 
 GET /squareConnections/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[selectedSite, sites]]
+  params: id: string, include?: array[string], includeLinkage?: array[string]
   returns: SquareConnections_Single_Resource_Data_Document
 
 GET /squareConnections/{id}/relationships/selectedSite
-  params: id: string, include?: array[string]
+  params: id: string, include?: array[string], includeLinkage?: array[string]
   returns: SquareConnections_SelectedSite_Single_Relationship_Data_Document
 
 PATCH /squareConnections/{id}/relationships/selectedSite
@@ -1164,7 +1164,7 @@ PATCH /squareConnections/{id}/relationships/selectedSite
   returns: SquareConnections_SelectedSite_Update_Single_Relationship_Data_Document
 
 GET /squareConnections/{id}/relationships/sites
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: SquareConnections_Sites_Multi_Relationship_Data_Document
 
 POST /squareItemVariationPhysicalCounts
@@ -1176,7 +1176,7 @@ POST /squareItemVariations
   returns: SquareItemVariations_Create_Single_Resource_Data_Document
 
 GET /squareItemVariations/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[artworks, owners]]
+  params: id: string, include?: array[string], includeLinkage?: array[string]
   returns: SquareItemVariations_Single_Resource_Data_Document
 
 PATCH /squareItemVariations/{id}
@@ -1188,7 +1188,7 @@ DELETE /squareItemVariations/{id}
   returns: Mutation_Response_Document
 
 GET /squareItemVariations/{id}/relationships/artworks
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: SquareItemVariations_Artworks_Multi_Relationship_Data_Document
 
 PATCH /squareItemVariations/{id}/relationships/artworks
@@ -1196,15 +1196,15 @@ PATCH /squareItemVariations/{id}/relationships/artworks
   returns: SquareItemVariations_Artworks_Update_Multi_Relationship_Data_Document
 
 GET /squareItemVariations/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: SquareItemVariations_Owners_Multi_Relationship_Data_Document
 
 GET /squareItems
-  params: filter[origin]?: enum[TIDAL, OTHER], filter[owners.id]: array[string], filter[self][matchesQuery]?: string, include?: array[string], includeLinkage?: array[enum[artworks, owners, variations]], page[cursor]?: string
+  params: filter[origin]?: enum[TIDAL, OTHER], filter[owners.id]: array[string], filter[self][matchesQuery]?: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: SquareItems_Multi_Resource_Data_Document
 
 GET /squareItems/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[artworks, owners, variations]]
+  params: id: string, include?: array[string], includeLinkage?: array[string]
   returns: SquareItems_Single_Resource_Data_Document
 
 PATCH /squareItems/{id}
@@ -1216,7 +1216,7 @@ DELETE /squareItems/{id}
   returns: Mutation_Response_Document
 
 GET /squareItems/{id}/relationships/artworks
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: SquareItems_Artworks_Multi_Relationship_Data_Document
 
 PATCH /squareItems/{id}/relationships/artworks
@@ -1224,11 +1224,11 @@ PATCH /squareItems/{id}/relationships/artworks
   returns: SquareItems_Artworks_Update_Multi_Relationship_Data_Document
 
 GET /squareItems/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: SquareItems_Owners_Multi_Relationship_Data_Document
 
 GET /squareItems/{id}/relationships/variations
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: SquareItems_Variations_Multi_Relationship_Data_Document
 
 PATCH /squareItems/{id}/relationships/variations
@@ -1236,7 +1236,7 @@ PATCH /squareItems/{id}/relationships/variations
   returns: SquareItems_Variations_Update_Multi_Relationship_Data_Document
 
 GET /squareSites/{id}/relationships/items
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: SquareSites_Items_Multi_Relationship_Data_Document
 
 POST /squareSites/{id}/relationships/items
@@ -1248,7 +1248,7 @@ DELETE /squareSites/{id}/relationships/items
   returns: Mutation_Response_Document
 
 GET /stripeConnections
-  params: filter[owners.id]: array[string], include?: array[string], includeLinkage?: array[enum[owners]]
+  params: filter[owners.id]: array[string], include?: array[string], includeLinkage?: array[string]
   returns: StripeConnections_Multi_Resource_Data_Document
 
 POST /stripeConnections
@@ -1256,15 +1256,15 @@ POST /stripeConnections
   returns: StripeConnections_Create_Single_Resource_Data_Document
 
 GET /stripeConnections/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: StripeConnections_Owners_Multi_Relationship_Data_Document
 
 GET /stripeDashboardLinks
-  params: filter[owners.id]: array[string], include?: array[string], includeLinkage?: array[enum[owners]]
+  params: filter[owners.id]: array[string], include?: array[string], includeLinkage?: array[string]
   returns: StripeDashboardLinks_Multi_Resource_Data_Document
 
 GET /stripeDashboardLinks/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: StripeDashboardLinks_Owners_Multi_Relationship_Data_Document
 
 GET /studioHomeEventTiles/{id}
@@ -1272,35 +1272,35 @@ GET /studioHomeEventTiles/{id}
   returns: StudioHomeEventTiles_Single_Resource_Data_Document
 
 GET /studioHomeInsightTiles/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[items]], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: StudioHomeInsightTiles_Single_Resource_Data_Document
 
 GET /studioHomeInsightTiles/{id}/relationships/items
-  params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: StudioHomeInsightTiles_Items_Multi_Relationship_Data_Document
 
 GET /studioHomeMerchTiles/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[items, squareConnection]]
+  params: id: string, include?: array[string], includeLinkage?: array[string]
   returns: StudioHomeMerchTiles_Single_Resource_Data_Document
 
 GET /studioHomeMerchTiles/{id}/relationships/items
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: StudioHomeMerchTiles_Items_Multi_Relationship_Data_Document
 
 GET /studioHomeMerchTiles/{id}/relationships/squareConnection
-  params: id: string, include?: array[string]
+  params: id: string, include?: array[string], includeLinkage?: array[string]
   returns: StudioHomeMerchTiles_SquareConnection_Single_Relationship_Data_Document
 
 GET /studioHomeMusicTiles/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[items]], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: StudioHomeMusicTiles_Single_Resource_Data_Document
 
 GET /studioHomeMusicTiles/{id}/relationships/items
-  params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: StudioHomeMusicTiles_Items_Multi_Relationship_Data_Document
 
 GET /subscriptionPriceChangeDecisions
-  params: filter[owners.id]: array[string], include?: array[string], includeLinkage?: array[enum[priceChange]]
+  params: filter[owners.id]: array[string], include?: array[string], includeLinkage?: array[string]
   returns: SubscriptionPriceChangeDecisions_Multi_Resource_Data_Document
 
 POST /subscriptionPriceChangeDecisions
@@ -1312,7 +1312,7 @@ PATCH /subscriptionPriceChangeDecisions/{id}
   returns: SubscriptionPriceChangeDecisions_Update_Single_Resource_Data_Document
 
 GET /subscriptionPriceChangeDecisions/{id}/relationships/priceChange
-  params: id: string, include?: array[string]
+  params: id: string, include?: array[string], includeLinkage?: array[string]
   returns: SubscriptionPriceChangeDecisions_PriceChange_Single_Relationship_Data_Document
 
 POST /temporaryUserTokens
@@ -1320,11 +1320,11 @@ POST /temporaryUserTokens
   returns: TemporaryUserTokens_Create_Single_Resource_Data_Document
 
 GET /temporaryUserTokens/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[owners]]
+  params: id: string, include?: array[string], includeLinkage?: array[string]
   returns: TemporaryUserTokens_Single_Resource_Data_Document
 
 GET /temporaryUserTokens/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: TemporaryUserTokens_Owners_Multi_Relationship_Data_Document
 
 GET /terms
@@ -1348,35 +1348,35 @@ POST /trackSourceFiles
   returns: TrackSourceFiles_Create_Single_Resource_Data_Document
 
 GET /trackSourceFiles/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[commentSummary, owners, reactionSummary, track]], replaceMedia?: string, shareCode?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string, shareCode?: string
   returns: TrackSourceFiles_Single_Resource_Data_Document
 
 GET /trackSourceFiles/{id}/relationships/commentSummary
-  params: id: string, include?: array[string], replaceMedia?: string, shareCode?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string, shareCode?: string
   returns: TrackSourceFiles_CommentSummary_Single_Relationship_Data_Document
 
 GET /trackSourceFiles/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string, shareCode?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, shareCode?: string
   returns: TrackSourceFiles_Owners_Multi_Relationship_Data_Document
 
 GET /trackSourceFiles/{id}/relationships/reactionSummary
-  params: id: string, include?: array[string], replaceMedia?: string, shareCode?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string, shareCode?: string
   returns: TrackSourceFiles_ReactionSummary_Single_Relationship_Data_Document
 
 GET /trackSourceFiles/{id}/relationships/track
-  params: id: string, include?: array[string], replaceMedia?: string, shareCode?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string, shareCode?: string
   returns: TrackSourceFiles_Track_Single_Relationship_Data_Document
 
 GET /trackStatistics/{id}
-  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[enum[owners]]
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string]
   returns: TrackStatistics_Single_Resource_Data_Document
 
 GET /trackStatistics/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: TrackStatistics_Owners_Multi_Relationship_Data_Document
 
 GET /tracks
-  params: countryCode?: string, filter[id]?: array[string], filter[isrc]?: array[string], filter[owners.id]?: array[string], include?: array[string], includeLinkage?: array[enum[albums, artists, credits, download, genres, lyrics, metadataStatus, owners, priceConfig, providers, radio, replacement, shares, similarTracks, sourceFile, suggestedTracks, trackStatistics, usageRules]], page[cursor]?: string, replaceMedia?: string, shareCode?: string, sort?: array[enum[createdAt, -createdAt, title, -title]]
+  params: countryCode?: string, filter[id]?: array[string], filter[isrc]?: array[string], filter[owners.id]?: array[string], include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string, sort?: array[enum[createdAt, -createdAt, title, -title]]
   returns: Tracks_Multi_Resource_Data_Document
 
 POST /tracks
@@ -1384,7 +1384,7 @@ POST /tracks
   returns: Tracks_Create_Single_Resource_Data_Document
 
 GET /tracks/{id}
-  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[enum[albums, artists, credits, download, genres, lyrics, metadataStatus, owners, priceConfig, providers, radio, replacement, shares, similarTracks, sourceFile, suggestedTracks, trackStatistics, usageRules]], replaceMedia?: string, shareCode?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string, shareCode?: string
   returns: Tracks_Single_Resource_Data_Document
 
 PATCH /tracks/{id}
@@ -1396,7 +1396,7 @@ DELETE /tracks/{id}
   returns: Mutation_Response_Document
 
 GET /tracks/{id}/relationships/albums
-  params: countryCode?: string, id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string
   returns: Tracks_Albums_Multi_Relationship_Data_Document
 
 PATCH /tracks/{id}/relationships/albums
@@ -1404,7 +1404,7 @@ PATCH /tracks/{id}/relationships/albums
   returns: Mutation_Response_Document
 
 GET /tracks/{id}/relationships/artists
-  params: countryCode?: string, id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string
   returns: Tracks_Artists_Multi_Relationship_Data_Document
 
 PATCH /tracks/{id}/relationships/artists
@@ -1412,11 +1412,11 @@ PATCH /tracks/{id}/relationships/artists
   returns: Mutation_Response_Document
 
 GET /tracks/{id}/relationships/credits
-  params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string
   returns: Tracks_Credits_Multi_Relationship_Data_Document
 
 GET /tracks/{id}/relationships/download
-  params: id: string, include?: array[string], shareCode?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], shareCode?: string
   returns: Tracks_Download_Single_Relationship_Data_Document
 
 GET /tracks/{id}/relationships/genres
@@ -1424,7 +1424,7 @@ GET /tracks/{id}/relationships/genres
   returns: Tracks_Genres_Multi_Relationship_Data_Document
 
 GET /tracks/{id}/relationships/lyrics
-  params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string
   returns: Tracks_Lyrics_Multi_Relationship_Data_Document
 
 GET /tracks/{id}/relationships/metadataStatus
@@ -1432,7 +1432,7 @@ GET /tracks/{id}/relationships/metadataStatus
   returns: Tracks_MetadataStatus_Single_Relationship_Data_Document
 
 GET /tracks/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string, shareCode?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, shareCode?: string
   returns: Tracks_Owners_Multi_Relationship_Data_Document
 
 GET /tracks/{id}/relationships/priceConfig
@@ -1444,31 +1444,31 @@ GET /tracks/{id}/relationships/providers
   returns: Tracks_Providers_Multi_Relationship_Data_Document
 
 GET /tracks/{id}/relationships/radio
-  params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string
   returns: Tracks_Radio_Multi_Relationship_Data_Document
 
 GET /tracks/{id}/relationships/replacement
-  params: countryCode?: string, id: string, include?: array[string], replaceMedia?: string, shareCode?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string, shareCode?: string
   returns: Tracks_Replacement_Single_Relationship_Data_Document
 
 GET /tracks/{id}/relationships/shares
-  params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string
   returns: Tracks_Shares_Multi_Relationship_Data_Document
 
 GET /tracks/{id}/relationships/similarTracks
-  params: countryCode?: string, id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string
   returns: Tracks_SimilarTracks_Multi_Relationship_Data_Document
 
 GET /tracks/{id}/relationships/sourceFile
-  params: id: string, include?: array[string], replaceMedia?: string, shareCode?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string, shareCode?: string
   returns: Tracks_SourceFile_Single_Relationship_Data_Document
 
 GET /tracks/{id}/relationships/suggestedTracks
-  params: countryCode?: string, id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string, shareCode?: string
   returns: Tracks_SuggestedTracks_Multi_Relationship_Data_Document
 
 GET /tracks/{id}/relationships/trackStatistics
-  params: id: string, include?: array[string], shareCode?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], shareCode?: string
   returns: Tracks_TrackStatistics_Single_Relationship_Data_Document
 
 GET /tracks/{id}/relationships/usageRules
@@ -1488,11 +1488,11 @@ GET /usageRules/{id}
   returns: UsageRules_Single_Resource_Data_Document
 
 GET /userCollectionAlbums/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[items, owners]], locale?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], locale?: string, replaceMedia?: string
   returns: UserCollectionAlbums_Single_Resource_Data_Document
 
 GET /userCollectionAlbums/{id}/relationships/items
-  params: filter[self][matchesQuery]?: string, id: string, include?: array[string], locale?: string, page[cursor]?: string, replaceMedia?: string, sort?: array[enum[addedAt, -addedAt, artists.name, -artists.name, releaseDate, -releaseDate, title, -title]]
+  params: filter[self][matchesQuery]?: string, id: string, include?: array[string], includeLinkage?: array[string], locale?: string, page[cursor]?: string, replaceMedia?: string, sort?: array[enum[addedAt, -addedAt, artists.name, -artists.name, releaseDate, -releaseDate, title, -title]]
   returns: UserCollectionAlbums_Items_Multi_Relationship_Data_Document
 
 POST /userCollectionAlbums/{id}/relationships/items
@@ -1504,15 +1504,15 @@ DELETE /userCollectionAlbums/{id}/relationships/items
   returns: Mutation_Response_Document
 
 GET /userCollectionAlbums/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: UserCollectionAlbums_Owners_Multi_Relationship_Data_Document
 
 GET /userCollectionArtists/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[items, owners]], locale?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], locale?: string, replaceMedia?: string
   returns: UserCollectionArtists_Single_Resource_Data_Document
 
 GET /userCollectionArtists/{id}/relationships/items
-  params: filter[self][matchesQuery]?: string, id: string, include?: array[string], locale?: string, page[cursor]?: string, replaceMedia?: string, sort?: array[enum[addedAt, -addedAt, name, -name]]
+  params: filter[self][matchesQuery]?: string, id: string, include?: array[string], includeLinkage?: array[string], locale?: string, page[cursor]?: string, replaceMedia?: string, sort?: array[enum[addedAt, -addedAt, name, -name]]
   returns: UserCollectionArtists_Items_Multi_Relationship_Data_Document
 
 POST /userCollectionArtists/{id}/relationships/items
@@ -1524,11 +1524,11 @@ DELETE /userCollectionArtists/{id}/relationships/items
   returns: Mutation_Response_Document
 
 GET /userCollectionArtists/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: UserCollectionArtists_Owners_Multi_Relationship_Data_Document
 
 GET /userCollectionFolders
-  params: filter[id]: array[string], include?: array[string], includeLinkage?: array[enum[items, owners, userCollection]], replaceMedia?: string
+  params: filter[id]: array[string], include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: UserCollectionFolders_Multi_Resource_Data_Document
 
 POST /userCollectionFolders
@@ -1536,7 +1536,7 @@ POST /userCollectionFolders
   returns: UserCollectionFolders_Create_Single_Resource_Data_Document
 
 GET /userCollectionFolders/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[items, owners, userCollection]], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: UserCollectionFolders_Single_Resource_Data_Document
 
 PATCH /userCollectionFolders/{id}
@@ -1548,7 +1548,7 @@ DELETE /userCollectionFolders/{id}
   returns: Mutation_Response_Document
 
 GET /userCollectionFolders/{id}/relationships/items
-  params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string, sort?: array[enum[addedAt, -addedAt, lastModifiedAt, -lastModifiedAt, name, -name]]
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string, sort?: array[enum[addedAt, -addedAt, lastModifiedAt, -lastModifiedAt, name, -name]]
   returns: UserCollectionFolders_Items_Multi_Relationship_Data_Document
 
 POST /userCollectionFolders/{id}/relationships/items
@@ -1560,19 +1560,19 @@ DELETE /userCollectionFolders/{id}/relationships/items
   returns: Mutation_Response_Document
 
 GET /userCollectionFolders/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: UserCollectionFolders_Owners_Multi_Relationship_Data_Document
 
 GET /userCollectionFolders/{id}/relationships/userCollection
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: UserCollectionFolders_UserCollection_Single_Relationship_Data_Document
 
 GET /userCollectionPlaylists/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[items, owners]], locale?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], locale?: string, replaceMedia?: string
   returns: UserCollectionPlaylists_Single_Resource_Data_Document
 
 GET /userCollectionPlaylists/{id}/relationships/items
-  params: collectionView?: enum[FLAT, FOLDERS], filter[self][matchesQuery]?: string, id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string, sort?: array[enum[addedAt, -addedAt, lastModifiedAt, -lastModifiedAt, name, -name]]
+  params: collectionView?: enum[FLAT, FOLDERS], filter[self][matchesQuery]?: string, id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string, sort?: array[enum[addedAt, -addedAt, lastModifiedAt, -lastModifiedAt, name, -name]]
   returns: UserCollectionPlaylists_Items_Multi_Relationship_Data_Document
 
 POST /userCollectionPlaylists/{id}/relationships/items
@@ -1584,15 +1584,15 @@ DELETE /userCollectionPlaylists/{id}/relationships/items
   returns: Mutation_Response_Document
 
 GET /userCollectionPlaylists/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: UserCollectionPlaylists_Owners_Multi_Relationship_Data_Document
 
 GET /userCollectionSaveForLaters/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[items, owners]], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: UserCollectionSaveForLaters_Single_Resource_Data_Document
 
 GET /userCollectionSaveForLaters/{id}/relationships/items
-  params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: UserCollectionSaveForLaters_Items_Multi_Relationship_Data_Document
 
 POST /userCollectionSaveForLaters/{id}/relationships/items
@@ -1604,15 +1604,15 @@ DELETE /userCollectionSaveForLaters/{id}/relationships/items
   returns: Mutation_Response_Document
 
 GET /userCollectionSaveForLaters/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: UserCollectionSaveForLaters_Owners_Multi_Relationship_Data_Document
 
 GET /userCollectionTracks/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[items, owners]], locale?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], locale?: string, replaceMedia?: string
   returns: UserCollectionTracks_Single_Resource_Data_Document
 
 GET /userCollectionTracks/{id}/relationships/items
-  params: filter[self][matchesQuery]?: string, id: string, include?: array[string], locale?: string, page[cursor]?: string, replaceMedia?: string, sort?: array[enum[addedAt, -addedAt, albums.title, -albums.title, artists.name, -artists.name, duration, -duration, title, -title]]
+  params: filter[self][matchesQuery]?: string, id: string, include?: array[string], includeLinkage?: array[string], locale?: string, page[cursor]?: string, replaceMedia?: string, sort?: array[enum[addedAt, -addedAt, albums.title, -albums.title, artists.name, -artists.name, duration, -duration, title, -title]]
   returns: UserCollectionTracks_Items_Multi_Relationship_Data_Document
 
 POST /userCollectionTracks/{id}/relationships/items
@@ -1624,15 +1624,15 @@ DELETE /userCollectionTracks/{id}/relationships/items
   returns: Mutation_Response_Document
 
 GET /userCollectionTracks/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: UserCollectionTracks_Owners_Multi_Relationship_Data_Document
 
 GET /userCollectionVideos/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[items, owners]], locale?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], locale?: string, replaceMedia?: string
   returns: UserCollectionVideos_Single_Resource_Data_Document
 
 GET /userCollectionVideos/{id}/relationships/items
-  params: filter[self][matchesQuery]?: string, id: string, include?: array[string], locale?: string, page[cursor]?: string, replaceMedia?: string, sort?: array[enum[addedAt, -addedAt, artists.name, -artists.name, duration, -duration, title, -title]]
+  params: filter[self][matchesQuery]?: string, id: string, include?: array[string], includeLinkage?: array[string], locale?: string, page[cursor]?: string, replaceMedia?: string, sort?: array[enum[addedAt, -addedAt, artists.name, -artists.name, duration, -duration, title, -title]]
   returns: UserCollectionVideos_Items_Multi_Relationship_Data_Document
 
 POST /userCollectionVideos/{id}/relationships/items
@@ -1644,15 +1644,15 @@ DELETE /userCollectionVideos/{id}/relationships/items
   returns: Mutation_Response_Document
 
 GET /userCollectionVideos/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: UserCollectionVideos_Owners_Multi_Relationship_Data_Document
 
 GET /userDailyMixes/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[items]], locale?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], locale?: string, replaceMedia?: string
   returns: UserDailyMixes_Single_Resource_Data_Document
 
 GET /userDailyMixes/{id}/relationships/items
-  params: id: string, include?: array[string], locale?: string, page[cursor]?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], locale?: string, page[cursor]?: string, replaceMedia?: string
   returns: UserDailyMixes_Items_Multi_Relationship_Data_Document
 
 POST /userDataExportRequests
@@ -1660,7 +1660,7 @@ POST /userDataExportRequests
   returns: UserDataExportRequests_Create_Single_Resource_Data_Document
 
 GET /userDataExports
-  params: filter[owners.id]: array[string], include?: array[string], includeLinkage?: array[enum[owners]], page[cursor]?: string
+  params: filter[owners.id]: array[string], include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: UserDataExports_Multi_Resource_Data_Document
 
 POST /userDataExports
@@ -1668,35 +1668,35 @@ POST /userDataExports
   returns: UserDataExports_Create_Single_Resource_Data_Document
 
 GET /userDataExports/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[owners]]
+  params: id: string, include?: array[string], includeLinkage?: array[string]
   returns: UserDataExports_Single_Resource_Data_Document
 
 GET /userDataExports/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: UserDataExports_Owners_Multi_Relationship_Data_Document
 
 GET /userDiscoveryMixes/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[items]], locale?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], locale?: string, replaceMedia?: string
   returns: UserDiscoveryMixes_Single_Resource_Data_Document
 
 GET /userDiscoveryMixes/{id}/relationships/items
-  params: id: string, include?: array[string], locale?: string, page[cursor]?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], locale?: string, page[cursor]?: string, replaceMedia?: string
   returns: UserDiscoveryMixes_Items_Multi_Relationship_Data_Document
 
 GET /userFeedItems
-  params: filter[owners.id]: array[string], filter[surface]: enum[INBOX, FEED], include?: array[string], includeLinkage?: array[enum[actors, comment, subject]], page[cursor]?: string, replaceMedia?: string
+  params: filter[owners.id]: array[string], filter[surface]: enum[INBOX, FEED], include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: UserFeedItems_Multi_Resource_Data_Document
 
 GET /userFeedItems/{id}/relationships/actors
-  params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: UserFeedItems_Actors_Multi_Relationship_Data_Document
 
 GET /userFeedItems/{id}/relationships/comment
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: UserFeedItems_Comment_Single_Relationship_Data_Document
 
 GET /userFeedItems/{id}/relationships/subject
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: UserFeedItems_Subject_Single_Relationship_Data_Document
 
 GET /userFeeds/{id}
@@ -1708,23 +1708,23 @@ PATCH /userFeeds/{id}
   returns: UserFeeds_Update_Single_Resource_Data_Document
 
 GET /userNewReleaseMixes/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[items]], locale?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], locale?: string, replaceMedia?: string
   returns: UserNewReleaseMixes_Single_Resource_Data_Document
 
 GET /userNewReleaseMixes/{id}/relationships/items
-  params: id: string, include?: array[string], locale?: string, page[cursor]?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], locale?: string, page[cursor]?: string, replaceMedia?: string
   returns: UserNewReleaseMixes_Items_Multi_Relationship_Data_Document
 
 GET /userOfflineMixes/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[items]], locale?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], locale?: string, replaceMedia?: string
   returns: UserOfflineMixes_Single_Resource_Data_Document
 
 GET /userOfflineMixes/{id}/relationships/items
-  params: id: string, include?: array[string], locale?: string, page[cursor]?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], locale?: string, page[cursor]?: string, replaceMedia?: string
   returns: UserOfflineMixes_Items_Multi_Relationship_Data_Document
 
 GET /userPlaybackStates/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[activePlayer, availablePlayers, changeEventStream, playQueue]], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: UserPlaybackStates_Single_Resource_Data_Document
 
 PATCH /userPlaybackStates/{id}
@@ -1732,7 +1732,7 @@ PATCH /userPlaybackStates/{id}
   returns: UserPlaybackStates_Update_Single_Resource_Data_Document
 
 GET /userPlaybackStates/{id}/relationships/activePlayer
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: UserPlaybackStates_ActivePlayer_Single_Relationship_Data_Document
 
 PATCH /userPlaybackStates/{id}/relationships/activePlayer
@@ -1740,7 +1740,7 @@ PATCH /userPlaybackStates/{id}/relationships/activePlayer
   returns: UserPlaybackStates_ActivePlayer_Update_Single_Relationship_Data_Document
 
 GET /userPlaybackStates/{id}/relationships/availablePlayers
-  params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: UserPlaybackStates_AvailablePlayers_Multi_Relationship_Data_Document
 
 POST /userPlaybackStates/{id}/relationships/availablePlayers
@@ -1756,7 +1756,7 @@ GET /userPlaybackStates/{id}/relationships/changeEventStream
   returns: UserPlaybackStates_ChangeEventStream_Single_Relationship_Data_Document
 
 GET /userPlaybackStates/{id}/relationships/playQueue
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: UserPlaybackStates_PlayQueue_Single_Relationship_Data_Document
 
 PATCH /userPlaybackStates/{id}/relationships/playQueue
@@ -1764,11 +1764,11 @@ PATCH /userPlaybackStates/{id}/relationships/playQueue
   returns: UserPlaybackStates_PlayQueue_Update_Single_Relationship_Data_Document
 
 GET /userRecommendationBlocks/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[artists, owners, tracks, videos]], locale?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], locale?: string, replaceMedia?: string
   returns: UserRecommendationBlocks_Single_Resource_Data_Document
 
 GET /userRecommendationBlocks/{id}/relationships/artists
-  params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: UserRecommendationBlocks_Artists_Multi_Relationship_Data_Document
 
 POST /userRecommendationBlocks/{id}/relationships/artists
@@ -1780,11 +1780,11 @@ DELETE /userRecommendationBlocks/{id}/relationships/artists
   returns: Mutation_Response_Document
 
 GET /userRecommendationBlocks/{id}/relationships/owners
-  params: id: string, include?: array[string], page[cursor]?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: UserRecommendationBlocks_Owners_Multi_Relationship_Data_Document
 
 GET /userRecommendationBlocks/{id}/relationships/tracks
-  params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: UserRecommendationBlocks_Tracks_Multi_Relationship_Data_Document
 
 POST /userRecommendationBlocks/{id}/relationships/tracks
@@ -1796,7 +1796,7 @@ DELETE /userRecommendationBlocks/{id}/relationships/tracks
   returns: Mutation_Response_Document
 
 GET /userRecommendationBlocks/{id}/relationships/videos
-  params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: UserRecommendationBlocks_Videos_Multi_Relationship_Data_Document
 
 POST /userRecommendationBlocks/{id}/relationships/videos
@@ -1812,19 +1812,19 @@ POST /userReports
   returns: UserReports_Create_Single_Resource_Data_Document
 
 GET /userSubscriptionPriceChanges
-  params: filter[owners.id]: array[string], include?: array[string], includeLinkage?: array[enum[decision]]
+  params: filter[owners.id]: array[string], include?: array[string], includeLinkage?: array[string]
   returns: UserSubscriptionPriceChanges_Multi_Resource_Data_Document
 
 GET /userSubscriptionPriceChanges/{id}/relationships/decision
-  params: id: string, include?: array[string]
+  params: id: string, include?: array[string], includeLinkage?: array[string]
   returns: UserSubscriptionPriceChanges_Decision_Single_Relationship_Data_Document
 
 GET /users/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[artist]], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: Users_Single_Resource_Data_Document
 
 GET /users/{id}/relationships/artist
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: Users_Artist_Single_Relationship_Data_Document
 
 GET /videoManifests/{id}
@@ -1832,23 +1832,23 @@ GET /videoManifests/{id}
   returns: VideoManifests_Single_Resource_Data_Document
 
 GET /videos
-  params: countryCode?: string, filter[id]?: array[string], filter[isrc]?: array[string], include?: array[string], includeLinkage?: array[enum[albums, artists, credits, providers, replacement, similarVideos, suggestedVideos, thumbnailArt, usageRules]], replaceMedia?: string
+  params: countryCode?: string, filter[id]?: array[string], filter[isrc]?: array[string], include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: Videos_Multi_Resource_Data_Document
 
 GET /videos/{id}
-  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[enum[albums, artists, credits, providers, replacement, similarVideos, suggestedVideos, thumbnailArt, usageRules]], replaceMedia?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: Videos_Single_Resource_Data_Document
 
 GET /videos/{id}/relationships/albums
-  params: countryCode?: string, id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: Videos_Albums_Multi_Relationship_Data_Document
 
 GET /videos/{id}/relationships/artists
-  params: countryCode?: string, id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: Videos_Artists_Multi_Relationship_Data_Document
 
 GET /videos/{id}/relationships/credits
-  params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: Videos_Credits_Multi_Relationship_Data_Document
 
 GET /videos/{id}/relationships/providers
@@ -1856,19 +1856,19 @@ GET /videos/{id}/relationships/providers
   returns: Videos_Providers_Multi_Relationship_Data_Document
 
 GET /videos/{id}/relationships/replacement
-  params: countryCode?: string, id: string, include?: array[string], replaceMedia?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: Videos_Replacement_Single_Relationship_Data_Document
 
 GET /videos/{id}/relationships/similarVideos
-  params: countryCode?: string, id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: Videos_SimilarVideos_Multi_Relationship_Data_Document
 
 GET /videos/{id}/relationships/suggestedVideos
-  params: countryCode?: string, id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: Videos_SuggestedVideos_Multi_Relationship_Data_Document
 
 GET /videos/{id}/relationships/thumbnailArt
-  params: countryCode?: string, id: string, include?: array[string], page[cursor]?: string
+  params: countryCode?: string, id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string
   returns: Videos_ThumbnailArt_Multi_Relationship_Data_Document
 
 GET /videos/{id}/relationships/usageRules
@@ -1876,27 +1876,27 @@ GET /videos/{id}/relationships/usageRules
   returns: Videos_UsageRules_Single_Relationship_Data_Document
 
 GET /viewerContexts
-  params: filter[subject]: array[string], include?: array[string], includeLinkage?: array[enum[comments, reactions, subject, viewer]], replaceMedia?: string
+  params: filter[subject]: array[string], include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: ViewerContexts_Multi_Resource_Data_Document
 
 GET /viewerContexts/{id}
-  params: id: string, include?: array[string], includeLinkage?: array[enum[comments, reactions, subject, viewer]], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: ViewerContexts_Single_Resource_Data_Document
 
 GET /viewerContexts/{id}/relationships/comments
-  params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: ViewerContexts_Comments_Multi_Relationship_Data_Document
 
 GET /viewerContexts/{id}/relationships/reactions
-  params: id: string, include?: array[string], page[cursor]?: string, replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], page[cursor]?: string, replaceMedia?: string
   returns: ViewerContexts_Reactions_Multi_Relationship_Data_Document
 
 GET /viewerContexts/{id}/relationships/subject
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: ViewerContexts_Subject_Single_Relationship_Data_Document
 
 GET /viewerContexts/{id}/relationships/viewer
-  params: id: string, include?: array[string], replaceMedia?: string
+  params: id: string, include?: array[string], includeLinkage?: array[string], replaceMedia?: string
   returns: ViewerContexts_Viewer_Single_Relationship_Data_Document
 
 ## Models
@@ -1991,10 +1991,7 @@ AlbumsArtistsRelationshipUpdateOperation_Payload_Data
   id: string (required)
   type: enum[artists] (required)
 
-AlbumsArtistsUpdateMultiDataRelationship400ResponseBody
-  errors: array[object] (required)
-
-AlbumsArtistsUpdateMultiDataRelationship403ResponseBody
+AlbumsArtistsUpdateMultiDataRelationship409ResponseBody
   errors: array[object] (required)
 
 AlbumsCoverArtRelationshipUpdateOperation_Payload
@@ -2005,10 +2002,7 @@ AlbumsCoverArtRelationshipUpdateOperation_Payload_Data
   id: string (required)
   type: enum[artworks] (required)
 
-AlbumsCoverArtUpdateMultiDataRelationship400ResponseBody
-  errors: array[object] (required)
-
-AlbumsCoverArtUpdateMultiDataRelationship403ResponseBody
+AlbumsCoverArtUpdateMultiDataRelationship409ResponseBody
   errors: array[object] (required)
 
 AlbumsCreateOperation_Payload
@@ -2054,16 +2048,10 @@ AlbumsCreateOperation_Payload_Data_Relationships_Location_Data
   id: string (required)
   type: enum[folders] (required)
 
-AlbumsCreateResource400ResponseBody
+AlbumsCreateResource409ResponseBody
   errors: array[object] (required)
 
-AlbumsCreateResource403ResponseBody
-  errors: array[object] (required)
-
-AlbumsDeleteResource400ResponseBody
-  errors: array[object] (required)
-
-AlbumsDeleteResource403ResponseBody
+AlbumsDeleteResource409ResponseBody
   errors: array[object] (required)
 
 AlbumsItemsRelationshipUpdateOperation_Payload
@@ -2077,10 +2065,7 @@ AlbumsItemsRelationshipUpdateOperation_Payload_Data
 AlbumsItemsRelationshipUpdateOperation_Payload_Meta
   positionIndex: integer(int32) (required)
 
-AlbumsItemsUpdateMultiDataRelationship400ResponseBody
-  errors: array[object] (required)
-
-AlbumsItemsUpdateMultiDataRelationship403ResponseBody
+AlbumsItemsUpdateMultiDataRelationship409ResponseBody
   errors: array[object] (required)
 
 AlbumsUpdateOperation_Payload
@@ -2114,13 +2099,7 @@ AlbumsUpdateOperation_Payload_Data_Relationships_Genres_Data
   id: string (required)
   type: enum[genres] (required)
 
-AlbumsUpdateResource400ResponseBody
-  errors: array[object] (required)
-
-AlbumsUpdateResource403ResponseBody
-  errors: array[object] (required)
-
-AlbumsUpdateResource503ResponseBody
+AlbumsUpdateResource409ResponseBody
   errors: array[object] (required)
 
 Albums_AlbumStatistics_Single_Relationship_Data_Document
@@ -2143,6 +2122,8 @@ Albums_Attributes
   explicit: boolean (required)
   mediaTags: array[string] (required)
   numberOfItems: integer(int32) (required)
+  numberOfTrackItems: integer(int32) (required)
+  numberOfVideoItems: integer(int32) (required)
   numberOfVolumes: integer(int32) (required)
   popularity: number(double) (required)
   title: string (required)
@@ -2409,6 +2390,9 @@ ArtistClaimsAcceptedArtistsRelationshipUpdateOperation_Payload_Data
   id: string (required)
   type: enum[artists] (required)
 
+ArtistClaimsAcceptedArtistsUpdateMultiDataRelationship409ResponseBody
+  errors: array[object] (required)
+
 ArtistClaimsCreateOperation_Payload
   data: ArtistClaimsCreateOperation_Payload_Data (required)
   meta: ArtistClaimsCreateOperation_Payload_Meta (required)
@@ -2439,6 +2423,9 @@ ArtistClaimsUpdateOperation_Payload_Data_Attributes
 ArtistClaimsUpdateOperation_Payload_Meta
   authorizationCode: string (required)
   redirectUri: string (required)
+
+ArtistClaimsUpdateResource409ResponseBody
+  errors: array[object] (required)
 
 ArtistClaims_AcceptedArtists_Multi_Relationship_Data_Document
   allOf: ArtistClaims_AcceptedArtists_Multi_Relationship_Object, Top_Level_Included
@@ -2778,9 +2765,6 @@ ArtistsUpdateOperation_Payload_Data_Attributes
 ArtistsUpdateOperation_Payload_Meta
   dryRun: boolean (optional)
 
-ArtistsUpdateResource400ResponseBody
-  errors: array[object] (required)
-
 ArtistsUpdateResource409ResponseBody
   errors: array[object] (required)
 
@@ -3087,6 +3071,9 @@ ArtworksCreateOperation_Payload_Data_Attributes_SourceFile
   md5Hash: string (required)
   size: integer(int64) (required)
 
+ArtworksCreateResource409ResponseBody
+  errors: array[object] (required)
+
 Artworks_Attributes
   files: array[Artwork_File] (required)
   mediaType: enum[IMAGE, VIDEO] (required)
@@ -3132,28 +3119,13 @@ AtomicOperations403ResponseBody
 AtomicOperations404ResponseBody
   errors: array[object] (required)
 
-AtomicOperations405ResponseBody
-  errors: array[object] (required)
-
-AtomicOperations406ResponseBody
-  errors: array[object] (required)
-
 AtomicOperations409ResponseBody
-  errors: array[object] (required)
-
-AtomicOperations415ResponseBody
-  errors: array[object] (required)
-
-AtomicOperations422ResponseBody
   errors: array[object] (required)
 
 AtomicOperations429ResponseBody
   errors: array[object] (required)
 
 AtomicOperations500ResponseBody
-  errors: array[object] (required)
-
-AtomicOperations503ResponseBody
   errors: array[object] (required)
 
 Atomic_Operations_Request
@@ -3172,12 +3144,6 @@ Audio
 AudioNormalizationData
   peakAmplitude: number(float) (optional)
   replayGain: number(float) (optional)
-
-CatalogSubscriptionProductsPriceConfigurationsReadMultiDataRelationship400ResponseBody
-  errors: array[object] (required)
-
-CatalogSubscriptionProductsReadByFilter400ResponseBody
-  errors: array[object] (required)
 
 CatalogSubscriptionProducts_Attributes
   subscriptionPlan: enum[STANDARD, FAMILY, STUDENT] (required)
@@ -3289,6 +3255,9 @@ ClientsCreateOperation_Payload_Data_Attributes
 ClientsCreateResource403ResponseBody
   errors: array[object] (required)
 
+ClientsCreateResource409ResponseBody
+  errors: array[object] (required)
+
 ClientsDeleteResource403ResponseBody
   errors: array[object] (required)
 
@@ -3314,6 +3283,9 @@ ClientsUpdateOperation_Payload_Data_Attributes
   scopes: array[string] (optional)
 
 ClientsUpdateResource403ResponseBody
+  errors: array[object] (required)
+
+ClientsUpdateResource409ResponseBody
   errors: array[object] (required)
 
 Clients_Attributes
@@ -3385,7 +3357,7 @@ CollaborationInviteRedemptionsCreateOperation_Payload_Data_Relationships_Invite_
   id: string (required)
   type: enum[collaborationInvites] (required)
 
-CollaborationInviteRedemptionsCreateResource503ResponseBody
+CollaborationInviteRedemptionsCreateResource409ResponseBody
   errors: array[object] (required)
 
 CollaborationInviteRedemptions_Attributes
@@ -3417,16 +3389,7 @@ CollaborationInvitesCreateOperation_Payload_Data_Relationships_Subject_Data
   id: string (required)
   type: enum[playlists] (required)
 
-CollaborationInvitesCreateResource400ResponseBody
-  errors: array[object] (required)
-
-CollaborationInvitesCreateResource403ResponseBody
-  errors: array[object] (required)
-
-CollaborationInvitesCreateResource503ResponseBody
-  errors: array[object] (required)
-
-CollaborationInvitesDeleteResource503ResponseBody
+CollaborationInvitesCreateResource409ResponseBody
   errors: array[object] (required)
 
 CollaborationInvites_Attributes
@@ -3748,22 +3711,10 @@ Default403ResponseBody
 Default404ResponseBody
   errors: array[object] (required)
 
-Default405ResponseBody
-  errors: array[object] (required)
-
-Default406ResponseBody
-  errors: array[object] (required)
-
-Default415ResponseBody
-  errors: array[object] (required)
-
 Default429ResponseBody
   errors: array[object] (required)
 
 Default500ResponseBody
-  errors: array[object] (required)
-
-Default503ResponseBody
   errors: array[object] (required)
 
 Download_Link
@@ -4049,22 +4000,7 @@ FolderItemsCreateOperation_Payload_Data_Relationships_Subject_Data
   id: string (required)
   type: enum[folders, albums] (required)
 
-FolderItemsCreateResource400ResponseBody
-  errors: array[object] (required)
-
-FolderItemsCreateResource403ResponseBody
-  errors: array[object] (required)
-
 FolderItemsCreateResource409ResponseBody
-  errors: array[object] (required)
-
-FolderItemsCreateResource503ResponseBody
-  errors: array[object] (required)
-
-FolderItemsDeleteResource403ResponseBody
-  errors: array[object] (required)
-
-FolderItemsDeleteResource503ResponseBody
   errors: array[object] (required)
 
 FolderItemsParentRelationshipUpdateOperation_Payload
@@ -4074,13 +4010,7 @@ FolderItemsParentRelationshipUpdateOperation_Payload_Data
   id: string (required)
   type: enum[folders] (required)
 
-FolderItemsParentUpdateSingleDataRelationship400ResponseBody
-  errors: array[object] (required)
-
-FolderItemsParentUpdateSingleDataRelationship403ResponseBody
-  errors: array[object] (required)
-
-FolderItemsParentUpdateSingleDataRelationship503ResponseBody
+FolderItemsParentUpdateSingleDataRelationship409ResponseBody
   errors: array[object] (required)
 
 FolderItems_Attributes
@@ -4186,25 +4116,10 @@ FoldersCreateOperation_Payload_Data_Relationships_Location
 FoldersCreateOperation_Payload_Data_Relationships_Parent
   data: FoldersParentIdentifier (required)
 
-FoldersCreateResource400ResponseBody
-  errors: array[object] (required)
-
-FoldersCreateResource403ResponseBody
-  errors: array[object] (required)
-
-FoldersCreateResource503ResponseBody
-  errors: array[object] (required)
-
-FoldersDeleteResource400ResponseBody
-  errors: array[object] (required)
-
-FoldersDeleteResource403ResponseBody
+FoldersCreateResource409ResponseBody
   errors: array[object] (required)
 
 FoldersDeleteResource409ResponseBody
-  errors: array[object] (required)
-
-FoldersDeleteResource503ResponseBody
   errors: array[object] (required)
 
 FoldersLocationIdentifier
@@ -4225,15 +4140,6 @@ FoldersUpdateOperation_Payload_Data
 
 FoldersUpdateOperation_Payload_Data_Attributes
   name: string (required)
-
-FoldersUpdateResource400ResponseBody
-  errors: array[object] (required)
-
-FoldersUpdateResource403ResponseBody
-  errors: array[object] (required)
-
-FoldersUpdateResource503ResponseBody
-  errors: array[object] (required)
 
 Folders_Attributes
   isRoot: boolean (required)
@@ -4347,9 +4253,6 @@ Groups_Single_Resource_Data_Document
   included: Included (optional)
 
 Idempotency409ResponseBody
-  errors: array[object] (required)
-
-Idempotency422ResponseBody
   errors: array[object] (required)
 
 InCollection
@@ -4751,7 +4654,7 @@ PlayQueuesFutureRelationshipSource
 
 PlayQueuesFutureRelationshipUpdateOperation_Payload
   data: array[PlayQueuesFutureRelationshipUpdateOperation_Payload_Data] (required)
-  meta: object (required)
+  meta: object | object (optional)
 
 PlayQueuesFutureRelationshipUpdateOperation_Payload_Data
   id: string (required)
@@ -4998,9 +4901,6 @@ PlaylistGenerationSchedulesCreateOperation_Payload_Data_Relationships_Playlist
 PlaylistGenerationSchedulesCreateOperation_Payload_Data_Relationships_Playlist_Data
   id: string (required)
   type: enum[playlists] (required)
-
-PlaylistGenerationSchedulesCreateResource403ResponseBody
-  errors: array[object] (required)
 
 PlaylistGenerationSchedulesCreateResource409ResponseBody
   errors: array[object] (required)
@@ -5488,16 +5388,7 @@ PriceConfigurationsCreateOperation_Payload_Subjects
   id: string (required)
   type: enum[tracks, albums] (required)
 
-PriceConfigurationsCreateResource400ResponseBody
-  errors: array[object] (required)
-
-PriceConfigurationsCreateResource403ResponseBody
-  errors: array[object] (required)
-
-PriceConfigurationsReadByFilter400ResponseBody
-  errors: array[object] (required)
-
-PriceConfigurationsReadById400ResponseBody
+PriceConfigurationsCreateResource409ResponseBody
   errors: array[object] (required)
 
 PriceConfigurations_Attributes
@@ -5790,16 +5681,7 @@ ResourceGrantInvitationsCreateOperation_Payload_Data_Relationships_Subject_Data
   id: string (required)
   type: enum[albums, tracks, folders, playlists] (required)
 
-ResourceGrantInvitationsCreateResource400ResponseBody
-  errors: array[object] (required)
-
-ResourceGrantInvitationsCreateResource403ResponseBody
-  errors: array[object] (required)
-
-ResourceGrantInvitationsCreateResource503ResponseBody
-  errors: array[object] (required)
-
-ResourceGrantInvitationsDeleteResource503ResponseBody
+ResourceGrantInvitationsCreateResource409ResponseBody
   errors: array[object] (required)
 
 ResourceGrantInvitations_Attributes
@@ -5888,9 +5770,6 @@ ResourceGrantsCreateOperation_Payload_Data_Relationships
 ResourceGrantsCreateOperation_Payload_Meta
   password: string(password) (optional)
 
-ResourceGrantsCreateResource400ResponseBody
-  errors: array[object] (required)
-
 ResourceGrantsCreateResource403ResponseBody
   errors: array[object] (required)
 
@@ -5898,12 +5777,6 @@ ResourceGrantsCreateResource409ResponseBody
   errors: array[object] (required)
 
 ResourceGrantsCreateResource429ResponseBody
-  errors: array[object] (required)
-
-ResourceGrantsCreateResource503ResponseBody
-  errors: array[object] (required)
-
-ResourceGrantsDeleteResource503ResponseBody
   errors: array[object] (required)
 
 ResourceGrantsGrantee
@@ -5937,12 +5810,6 @@ ResourceGrantsUpdateOperation_Payload_Data
 
 ResourceGrantsUpdateOperation_Payload_Data_Attributes
   role: enum[VIEWER, COLLABORATOR] (required)
-
-ResourceGrantsUpdateResource400ResponseBody
-  errors: array[object] (required)
-
-ResourceGrantsUpdateResource503ResponseBody
-  errors: array[object] (required)
 
 ResourceGrants_Attributes
   role: enum[VIEWER, COLLABORATOR, OWNER] (required)
@@ -6043,10 +5910,10 @@ SavedSharesCreateOperation_Payload_Meta
 SavedSharesCreateResource403ResponseBody
   errors: array[object] (required)
 
-SavedSharesCreateResource429ResponseBody
+SavedSharesCreateResource409ResponseBody
   errors: array[object] (required)
 
-SavedSharesCreateResource503ResponseBody
+SavedSharesCreateResource429ResponseBody
   errors: array[object] (required)
 
 SavedShares_Attributes
@@ -6257,16 +6124,7 @@ SharesCreateOperation_Payload_Data_Relationships_SharedResources_Data
   id: string (required)
   type: enum[tracks, albums, playlists] (required)
 
-SharesCreateResource400ResponseBody
-  errors: array[object] (required)
-
-SharesCreateResource403ResponseBody
-  errors: array[object] (required)
-
-SharesCreateResource503ResponseBody
-  errors: array[object] (required)
-
-SharesDeleteResource503ResponseBody
+SharesCreateResource409ResponseBody
   errors: array[object] (required)
 
 SharesUpdateOperation_Payload
@@ -6279,9 +6137,6 @@ SharesUpdateOperation_Payload_Data
 
 SharesUpdateOperation_Payload_Data_Attributes
   password: string(password) | enum[None] (optional)
-
-SharesUpdateResource503ResponseBody
-  errors: array[object] (required)
 
 Shares_Attributes
   accessModes: array[enum[BEARER, VOUCHER]] (required)
@@ -6530,9 +6385,6 @@ SquareItemVariationsArtworksUpdateMultiDataRelationship403ResponseBody
 SquareItemVariationsArtworksUpdateMultiDataRelationship409ResponseBody
   errors: array[object] (required)
 
-SquareItemVariationsArtworksUpdateMultiDataRelationship413ResponseBody
-  errors: array[object] (required)
-
 SquareItemVariationsCreateOperation_Payload
   data: SquareItemVariationsCreateOperation_Payload_Data (required)
   meta: SquareItemVariations_ExpectedItemRevision (required)
@@ -6696,9 +6548,6 @@ SquareItemsArtworksUpdateMultiDataRelationship403ResponseBody
   errors: array[object] (required)
 
 SquareItemsArtworksUpdateMultiDataRelationship409ResponseBody
-  errors: array[object] (required)
-
-SquareItemsArtworksUpdateMultiDataRelationship413ResponseBody
   errors: array[object] (required)
 
 SquareItemsCreateOperation_Payload
@@ -7312,10 +7161,7 @@ TrackSourceFilesCreateOperation_Payload_Data_Relationships_Track_Data
   id: string (required)
   type: enum[tracks] (required)
 
-TrackSourceFilesCreateResource400ResponseBody
-  errors: array[object] (required)
-
-TrackSourceFilesCreateResource403ResponseBody
+TrackSourceFilesCreateResource409ResponseBody
   errors: array[object] (required)
 
 TrackSourceFiles_Attributes
@@ -7416,10 +7262,7 @@ TracksAlbumsRelationshipUpdateOperation_Payload_Data
   id: string (required)
   type: enum[albums] (required)
 
-TracksAlbumsUpdateMultiDataRelationship400ResponseBody
-  errors: array[object] (required)
-
-TracksAlbumsUpdateMultiDataRelationship403ResponseBody
+TracksAlbumsUpdateMultiDataRelationship409ResponseBody
   errors: array[object] (required)
 
 TracksArtistsRelationshipUpdateOperation_Payload
@@ -7430,10 +7273,7 @@ TracksArtistsRelationshipUpdateOperation_Payload_Data
   id: string (required)
   type: enum[artists] (required)
 
-TracksArtistsUpdateMultiDataRelationship400ResponseBody
-  errors: array[object] (required)
-
-TracksArtistsUpdateMultiDataRelationship403ResponseBody
+TracksArtistsUpdateMultiDataRelationship409ResponseBody
   errors: array[object] (required)
 
 TracksCreateOperation_Payload
@@ -7475,16 +7315,10 @@ TracksCreateOperation_Payload_Data_Relationships_Genres_Data
   id: string (required)
   type: enum[genres] (required)
 
-TracksCreateResource400ResponseBody
+TracksCreateResource409ResponseBody
   errors: array[object] (required)
 
-TracksCreateResource403ResponseBody
-  errors: array[object] (required)
-
-TracksDeleteResource400ResponseBody
-  errors: array[object] (required)
-
-TracksDeleteResource403ResponseBody
+TracksDeleteResource409ResponseBody
   errors: array[object] (required)
 
 TracksMetadataStatus_Attributes
@@ -7529,10 +7363,7 @@ TracksUpdateOperation_Payload_Data_Relationships_Genres_Data
   id: string (required)
   type: enum[genres] (required)
 
-TracksUpdateResource400ResponseBody
-  errors: array[object] (required)
-
-TracksUpdateResource403ResponseBody
+TracksUpdateResource409ResponseBody
   errors: array[object] (required)
 
 Tracks_Albums_Multi_Relationship_Data_Document
@@ -7548,6 +7379,8 @@ Tracks_Albums_Resource_Identifier
   meta: Tracks_Albums_Resource_Identifier_Meta (optional)
 
 Tracks_Albums_Resource_Identifier_Meta
+  trackNumber: integer(int32) (required)
+  volumeNumber: integer(int32) (required)
   replacement: Replacement_Provenance (optional)
 
 Tracks_Artists_Multi_Relationship_Data_Document
@@ -7560,8 +7393,6 @@ Tracks_Artists_Multi_Relationship_Object
 Tracks_Attributes
   duration: string (required)
   explicit: boolean (required)
-  key: enum[UNKNOWN, C, CSharp, D, Eb, E, F, FSharp, G, Ab, A, Bb, B] (required)
-  keyScale: enum[UNKNOWN, MAJOR, MINOR, AEOLIAN, BLUES, DORIAN, HARMONIC_MINOR, LOCRIAN, LYDIAN, MIXOLYDIAN, PENTATONIC_MAJOR, PHRYGIAN, MELODIC_MINOR, PENTATONIC_MINOR] (required)
   mediaTags: array[string] (required)
   popularity: number(double) (required)
   title: string (required)
@@ -7573,6 +7404,8 @@ Tracks_Attributes
   createdAt: string(date-time) (optional)
   externalLinks: array[External_Link] (optional)
   isrc: string (optional)
+  key: enum[UNKNOWN, C, CSharp, D, Eb, E, F, FSharp, G, Ab, A, Bb, B] (optional)
+  keyScale: enum[UNKNOWN, MAJOR, MINOR, AEOLIAN, BLUES, DORIAN, HARMONIC_MINOR, LOCRIAN, LYDIAN, MIXOLYDIAN, PENTATONIC_MAJOR, PHRYGIAN, MELODIC_MINOR, PENTATONIC_MINOR] (optional)
   spotlighted: boolean (optional)
   toneTags: array[string] (optional)
   version: string (optional)
@@ -7779,10 +7612,10 @@ UsageRulesCreateOperation_Payload_Subject
   id: string (required)
   type: enum[tracks, albums, videos] (required)
 
-UsageRulesCreateResource400ResponseBody
+UsageRulesCreateResource403ResponseBody
   errors: array[object] (required)
 
-UsageRulesCreateResource403ResponseBody
+UsageRulesCreateResource409ResponseBody
   errors: array[object] (required)
 
 UsageRules_Attributes
@@ -8001,7 +7834,7 @@ UserCollectionFoldersCreateOperation_Payload_Data_Relationships
 UserCollectionFoldersCreateOperation_Payload_Data_Relationships_UserCollection
   data: UserCollection (required)
 
-UserCollectionFoldersDeleteResource400ResponseBody
+UserCollectionFoldersDeleteResource409ResponseBody
   errors: array[object] (required)
 
 UserCollectionFoldersItemsRelationshipAddOperation_Payload
@@ -8488,9 +8321,6 @@ UserDataExportsCreateOperation_Payload_Data_Attributes
 UserDataExportsCreateOperation_Payload_Meta
   locale: string (optional)
 
-UserDataExportsCreateResource400ResponseBody
-  errors: array[object] (required)
-
 UserDataExportsCreateResource409ResponseBody
   errors: array[object] (required)
 
@@ -8775,16 +8605,30 @@ UserPlaybackStatesPlayQueueRelationshipUpdateOperation_Payload_Data
   id: string (required)
   type: enum[playQueues] (required)
 
+UserPlaybackStatesUpdateOperation_ActivePlayer
+  data: UserPlaybackStatesUpdateOperation_Player | enum[None] (required)
+
 UserPlaybackStatesUpdateOperation_Payload
   data: UserPlaybackStatesUpdateOperation_Payload_Data (required)
 
 UserPlaybackStatesUpdateOperation_Payload_Data
-  attributes: UserPlaybackStatesUpdateOperation_Payload_Data_Attributes (required)
   id: string (required)
   type: enum[userPlaybackStates] (required)
+  attributes: UserPlaybackStatesUpdateOperation_Payload_Data_Attributes (optional)
+  relationships: UserPlaybackStatesUpdateOperation_Payload_Data_Relationships (optional)
 
 UserPlaybackStatesUpdateOperation_Payload_Data_Attributes
   playbackStatus: enum[PLAYING, PAUSED] (optional)
+
+UserPlaybackStatesUpdateOperation_Payload_Data_Relationships
+  activePlayer: UserPlaybackStatesUpdateOperation_ActivePlayer (optional)
+
+UserPlaybackStatesUpdateOperation_Player
+  id: string (required)
+  type: enum[installations] (required)
+
+UserPlaybackStatesUpdateResource409ResponseBody
+  errors: array[object] (required)
 
 UserPlaybackStates_ActivePlayer_Single_Relationship_Data_Document
   allOf: UserPlaybackStates_ActivePlayer_Single_Relationship_Object, Top_Level_Included
@@ -9032,7 +8876,7 @@ UserReportsCreateOperation_Payload_Data_Relationships_ReportedResources_Data
   id: string (required)
   type: enum[tracks, artists, playlists] (required)
 
-UserReportsCreateResource403ResponseBody
+UserReportsCreateResource409ResponseBody
   errors: array[object] (required)
 
 UserReports_Attributes

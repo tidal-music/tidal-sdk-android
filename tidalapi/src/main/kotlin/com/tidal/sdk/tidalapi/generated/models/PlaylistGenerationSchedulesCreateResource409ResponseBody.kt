@@ -26,5 +26,5 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class PlaylistGenerationSchedulesCreateResource409ResponseBody(
     @SerialName(value = "errors")
-    val errors: kotlin.collections.List<AcceptedTermsCreateResource409ResponseBodyErrorsInner>
+    val errors: kotlin.collections.List<FolderItemsCreateResource409ResponseBodyErrorsInner>
 ) {}

@@ -26,5 +26,5 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class ClientsCreateResource403ResponseBody(
     @SerialName(value = "errors")
-    val errors: kotlin.collections.List<ClientsCreateResource403ResponseBodyErrorsInner>
+    val errors: kotlin.collections.List<AtomicOperations403ResponseBodyErrorsInner>
 ) {}

@@ -27,18 +27,21 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 /**
- * @param attributes
  * @param id Also accepts `me`.
  * @param type
+ * @param attributes
+ * @param relationships
  */
 @Serializable
 data class UserPlaybackStatesUpdateOperationPayloadData(
-    @SerialName(value = "attributes")
-    val attributes: UserPlaybackStatesUpdateOperationPayloadDataAttributes,
 
     /* Also accepts `me`. */
     @SerialName(value = "id") val id: kotlin.String,
     @SerialName(value = "type") val type: UserPlaybackStatesUpdateOperationPayloadData.Type,
+    @SerialName(value = "attributes")
+    val attributes: UserPlaybackStatesUpdateOperationPayloadDataAttributes? = null,
+    @SerialName(value = "relationships")
+    val relationships: UserPlaybackStatesUpdateOperationPayloadDataRelationships? = null,
 ) {
 
     /** Values: userPlaybackStates,unknown_default_open_api */

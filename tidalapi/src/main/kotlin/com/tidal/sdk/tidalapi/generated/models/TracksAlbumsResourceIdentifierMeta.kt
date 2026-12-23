@@ -22,8 +22,18 @@ package com.tidal.sdk.tidalapi.generated.models
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-/** @param replacement */
+/**
+ * @param trackNumber Track number within its volume
+ * @param volumeNumber Volume number on the album
+ * @param replacement
+ */
 @Serializable
 data class TracksAlbumsResourceIdentifierMeta(
-    @SerialName(value = "replacement") val replacement: ReplacementProvenance? = null
+
+    /* Track number within its volume */
+    @SerialName(value = "trackNumber") val trackNumber: kotlin.Int,
+
+    /* Volume number on the album */
+    @SerialName(value = "volumeNumber") val volumeNumber: kotlin.Int,
+    @SerialName(value = "replacement") val replacement: ReplacementProvenance? = null,
 ) {}

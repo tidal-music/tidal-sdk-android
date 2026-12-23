@@ -40,13 +40,16 @@ data class SquareItemVariationPhysicalCountsCreateResource409ResponseBodyErrorsI
 ) {
 
     /**
-     * Values: CONFLICT,IDEMPOTENT_REQUEST_IN_PROGRESS,MISSING_ITEMS_SCOPE,unknown_default_open_api
+     * Values:
+     * CONFLICT,IDEMPOTENT_REQUEST_IN_PROGRESS,IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH,MISSING_ITEMS_SCOPE,unknown_default_open_api
      */
     @Serializable(with = CodeSerializer::class)
     enum class Code(val value: kotlin.String) {
         @SerialName(value = "CONFLICT") CONFLICT("CONFLICT"),
         @SerialName(value = "IDEMPOTENT_REQUEST_IN_PROGRESS")
         IDEMPOTENT_REQUEST_IN_PROGRESS("IDEMPOTENT_REQUEST_IN_PROGRESS"),
+        @SerialName(value = "IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH")
+        IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH("IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH"),
         @SerialName(value = "MISSING_ITEMS_SCOPE") MISSING_ITEMS_SCOPE("MISSING_ITEMS_SCOPE"),
         @SerialName(value = "unknown_default_open_api")
         unknown_default_open_api("unknown_default_open_api"),

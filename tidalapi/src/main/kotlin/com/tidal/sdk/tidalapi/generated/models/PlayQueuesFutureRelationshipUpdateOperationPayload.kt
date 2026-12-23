@@ -30,5 +30,6 @@ import kotlinx.serialization.Serializable
 data class PlayQueuesFutureRelationshipUpdateOperationPayload(
     @SerialName(value = "data")
     val `data`: kotlin.collections.List<PlayQueuesFutureRelationshipUpdateOperationPayloadData>,
-    @SerialName(value = "meta") val meta: PlayQueuesFutureRelationshipUpdateOperationPayloadMeta,
+    @SerialName(value = "meta")
+    val meta: PlayQueuesFutureRelationshipUpdateOperationPayloadMeta? = null,
 ) {}
