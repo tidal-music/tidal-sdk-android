@@ -40,11 +40,16 @@ data class SquareConnectionsSelectedSiteUpdateSingleDataRelationship409ResponseB
     @SerialName(value = "detail") val detail: kotlin.String? = null,
 ) {
 
-    /** Values: IDEMPOTENT_REQUEST_IN_PROGRESS,MISSING_SITES_SCOPE,unknown_default_open_api */
+    /**
+     * Values:
+     * IDEMPOTENT_REQUEST_IN_PROGRESS,IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH,MISSING_SITES_SCOPE,unknown_default_open_api
+     */
     @Serializable(with = CodeSerializer::class)
     enum class Code(val value: kotlin.String) {
         @SerialName(value = "IDEMPOTENT_REQUEST_IN_PROGRESS")
         IDEMPOTENT_REQUEST_IN_PROGRESS("IDEMPOTENT_REQUEST_IN_PROGRESS"),
+        @SerialName(value = "IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH")
+        IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH("IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH"),
         @SerialName(value = "MISSING_SITES_SCOPE") MISSING_SITES_SCOPE("MISSING_SITES_SCOPE"),
         @SerialName(value = "unknown_default_open_api")
         unknown_default_open_api("unknown_default_open_api"),

@@ -29,8 +29,6 @@ import kotlinx.serialization.encoding.Encoder
 /**
  * @param duration Duration (ISO 8601)
  * @param explicit Explicit content
- * @param key Key
- * @param keyScale The scale of the key
  * @param mediaTags
  * @param popularity Popularity (0.0 - 1.0)
  * @param title Track title
@@ -43,6 +41,8 @@ import kotlinx.serialization.encoding.Encoder
  * @param createdAt Datetime of track creation (ISO 8601)
  * @param externalLinks Track links external to TIDAL API
  * @param isrc International Standard Recording Code (ISRC)
+ * @param key Key
+ * @param keyScale The scale of the key
  * @param spotlighted Is the track spotlighted?
  * @param toneTags
  * @param version Track version, complements title
@@ -55,12 +55,6 @@ data class TracksAttributes(
 
     /* Explicit content */
     @SerialName(value = "explicit") val explicit: kotlin.Boolean,
-
-    /* Key */
-    @SerialName(value = "key") val key: TracksAttributes.Key,
-
-    /* The scale of the key */
-    @SerialName(value = "keyScale") val keyScale: TracksAttributes.KeyScale,
     @SerialName(value = "mediaTags") val mediaTags: kotlin.collections.List<kotlin.String>,
 
     /* Popularity (0.0 - 1.0) */
@@ -94,6 +88,12 @@ data class TracksAttributes(
     /* International Standard Recording Code (ISRC) */
     @SerialName(value = "isrc") val isrc: kotlin.String? = null,
 
+    /* Key */
+    @SerialName(value = "key") val key: TracksAttributes.Key? = null,
+
+    /* The scale of the key */
+    @SerialName(value = "keyScale") val keyScale: TracksAttributes.KeyScale? = null,
+
     /* Is the track spotlighted? */
     @SerialName(value = "spotlighted") val spotlighted: kotlin.Boolean? = null,
     @SerialName(value = "toneTags") val toneTags: kotlin.collections.List<kotlin.String>? = null,
@@ -101,6 +101,63 @@ data class TracksAttributes(
     /* Track version, complements title */
     @SerialName(value = "version") val version: kotlin.String? = null,
 ) {
+
+    /**
+     * Access type
+     *
+     * Values: PUBLIC,UNLISTED,PRIVATE,unknown_default_open_api
+     */
+    @Serializable(with = AccessTypeSerializer::class)
+    enum class AccessType(val value: kotlin.String) {
+        @SerialName(value = "PUBLIC") PUBLIC("PUBLIC"),
+        @SerialName(value = "UNLISTED") UNLISTED("UNLISTED"),
+        @SerialName(value = "PRIVATE") PRIVATE("PRIVATE"),
+        @SerialName(value = "unknown_default_open_api")
+        unknown_default_open_api("unknown_default_open_api"),
+    }
+
+    internal object AccessTypeSerializer : KSerializer<AccessType> {
+        override val descriptor = kotlin.String.serializer().descriptor
+
+        override fun deserialize(decoder: Decoder): AccessType {
+            val value = decoder.decodeSerializableValue(kotlin.String.serializer())
+            return AccessType.entries.firstOrNull { it.value == value }
+                ?: AccessType.unknown_default_open_api
+        }
+
+        override fun serialize(encoder: Encoder, value: AccessType) {
+            encoder.encodeSerializableValue(kotlin.String.serializer(), value.value)
+        }
+    }
+
+    /**
+     * Available usage for this track. Deprecated: use 'usageRules' instead. This field will be
+     * removed in a future version.
+     *
+     * Values: STREAM,DJ,STEM,unknown_default_open_api
+     */
+    @Serializable(with = AvailabilitySerializer::class)
+    enum class Availability(val value: kotlin.String) {
+        @SerialName(value = "STREAM") STREAM("STREAM"),
+        @SerialName(value = "DJ") DJ("DJ"),
+        @SerialName(value = "STEM") STEM("STEM"),
+        @SerialName(value = "unknown_default_open_api")
+        unknown_default_open_api("unknown_default_open_api"),
+    }
+
+    internal object AvailabilitySerializer : KSerializer<Availability> {
+        override val descriptor = kotlin.String.serializer().descriptor
+
+        override fun deserialize(decoder: Decoder): Availability {
+            val value = decoder.decodeSerializableValue(kotlin.String.serializer())
+            return Availability.entries.firstOrNull { it.value == value }
+                ?: Availability.unknown_default_open_api
+        }
+
+        override fun serialize(encoder: Encoder, value: Availability) {
+            encoder.encodeSerializableValue(kotlin.String.serializer(), value.value)
+        }
+    }
 
     /**
      * Key
@@ -175,63 +232,6 @@ data class TracksAttributes(
         }
 
         override fun serialize(encoder: Encoder, value: KeyScale) {
-            encoder.encodeSerializableValue(kotlin.String.serializer(), value.value)
-        }
-    }
-
-    /**
-     * Access type
-     *
-     * Values: PUBLIC,UNLISTED,PRIVATE,unknown_default_open_api
-     */
-    @Serializable(with = AccessTypeSerializer::class)
-    enum class AccessType(val value: kotlin.String) {
-        @SerialName(value = "PUBLIC") PUBLIC("PUBLIC"),
-        @SerialName(value = "UNLISTED") UNLISTED("UNLISTED"),
-        @SerialName(value = "PRIVATE") PRIVATE("PRIVATE"),
-        @SerialName(value = "unknown_default_open_api")
-        unknown_default_open_api("unknown_default_open_api"),
-    }
-
-    internal object AccessTypeSerializer : KSerializer<AccessType> {
-        override val descriptor = kotlin.String.serializer().descriptor
-
-        override fun deserialize(decoder: Decoder): AccessType {
-            val value = decoder.decodeSerializableValue(kotlin.String.serializer())
-            return AccessType.entries.firstOrNull { it.value == value }
-                ?: AccessType.unknown_default_open_api
-        }
-
-        override fun serialize(encoder: Encoder, value: AccessType) {
-            encoder.encodeSerializableValue(kotlin.String.serializer(), value.value)
-        }
-    }
-
-    /**
-     * Available usage for this track. Deprecated: use 'usageRules' instead. This field will be
-     * removed in a future version.
-     *
-     * Values: STREAM,DJ,STEM,unknown_default_open_api
-     */
-    @Serializable(with = AvailabilitySerializer::class)
-    enum class Availability(val value: kotlin.String) {
-        @SerialName(value = "STREAM") STREAM("STREAM"),
-        @SerialName(value = "DJ") DJ("DJ"),
-        @SerialName(value = "STEM") STEM("STEM"),
-        @SerialName(value = "unknown_default_open_api")
-        unknown_default_open_api("unknown_default_open_api"),
-    }
-
-    internal object AvailabilitySerializer : KSerializer<Availability> {
-        override val descriptor = kotlin.String.serializer().descriptor
-
-        override fun deserialize(decoder: Decoder): Availability {
-            val value = decoder.decodeSerializableValue(kotlin.String.serializer())
-            return Availability.entries.firstOrNull { it.value == value }
-                ?: Availability.unknown_default_open_api
-        }
-
-        override fun serialize(encoder: Encoder, value: Availability) {
             encoder.encodeSerializableValue(kotlin.String.serializer(), value.value)
         }
     }

@@ -38,11 +38,13 @@ data class Idempotency409ResponseBodyErrorsInner(
     @SerialName(value = "detail") val detail: kotlin.String? = null,
 ) {
 
-    /** Values: IDEMPOTENT_REQUEST_IN_PROGRESS,unknown_default_open_api */
+    /** Values: IN_PROGRESS,PAYLOAD_MISMATCH,unknown_default_open_api */
     @Serializable(with = CodeSerializer::class)
     enum class Code(val value: kotlin.String) {
         @SerialName(value = "IDEMPOTENT_REQUEST_IN_PROGRESS")
-        IDEMPOTENT_REQUEST_IN_PROGRESS("IDEMPOTENT_REQUEST_IN_PROGRESS"),
+        IN_PROGRESS("IDEMPOTENT_REQUEST_IN_PROGRESS"),
+        @SerialName(value = "IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH")
+        PAYLOAD_MISMATCH("IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH"),
         @SerialName(value = "unknown_default_open_api")
         unknown_default_open_api("unknown_default_open_api"),
     }

@@ -26,15 +26,23 @@ import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
-/** @param playbackStatus */
+/**
+ * @param playbackStatus Requested playback status for the selected play queue and active player.
+ */
 @Serializable
 data class UserPlaybackStatesUpdateOperationPayloadDataAttributes(
+
+    /* Requested playback status for the selected play queue and active player. */
     @SerialName(value = "playbackStatus")
     val playbackStatus: UserPlaybackStatesUpdateOperationPayloadDataAttributes.PlaybackStatus? =
         null
 ) {
 
-    /** Values: PLAYING,PAUSED,unknown_default_open_api */
+    /**
+     * Requested playback status for the selected play queue and active player.
+     *
+     * Values: PLAYING,PAUSED,unknown_default_open_api
+     */
     @Serializable(with = PlaybackStatusSerializer::class)
     enum class PlaybackStatus(val value: kotlin.String) {
         @SerialName(value = "PLAYING") PLAYING("PLAYING"),

@@ -33,33 +33,15 @@ interface DynamicModules {
         @SerialName(value = "WEB") WEB("WEB"),
     }
 
-    /** enum for parameter includeLinkage */
-    @Serializable
-    enum class IncludeLinkageDynamicModulesGet(val value: kotlin.String) {
-        @SerialName(value = "items") items("items"),
-        @SerialName(value = "seedItem") seedItem("seedItem"),
-    }
-
     /**
      * GET dynamicModules Get multiple dynamicModules. Retrieves multiple dynamicModules by
      * available filters, or without if applicable. Responses:
      * - 200: Successful response
-     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 400: `INVALID_REQUEST`: Invalid request
      * - 403: `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
-     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
-     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
-     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
      * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
      * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
-     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param clientVersion Client version number
      * @param deviceType The type of device making the request
@@ -67,8 +49,8 @@ interface DynamicModules {
      * @param systemType The system type of the device making the request
      * @param countryCode ISO 3166-1 alpha-2 country code (optional)
      * @param include Include related resources. Available relationships: items, seedItem (optional)
-     * @param includeLinkage Comma-separated direct relationships to return as linkage only, without
-     *   related content. (optional)
+     * @param includeLinkage Return relationship linkage without related content. Available direct
+     *   relationships: items, seedItem (optional)
      * @param locale BCP 47 locale (e.g., en-US, nb-NO, pt-BR). Defaults to en-US if not provided or
      *   unsupported. (optional, default to "en-US")
      * @param refreshSeed Stable seed used to keep dynamic page and module results consistent across
@@ -114,33 +96,15 @@ interface DynamicModules {
         @SerialName(value = "WEB") WEB("WEB"),
     }
 
-    /** enum for parameter includeLinkage */
-    @Serializable
-    enum class IncludeLinkageDynamicModulesIdGet(val value: kotlin.String) {
-        @SerialName(value = "items") items("items"),
-        @SerialName(value = "seedItem") seedItem("seedItem"),
-    }
-
     /**
      * GET dynamicModules/{id} Get single dynamicModule. Retrieves single dynamicModule by id.
      * Responses:
      * - 200: Successful response
-     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 400: `INVALID_REQUEST`: Invalid request
      * - 403: `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
-     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
-     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
-     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
      * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
      * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
-     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id DynamicModules Id
      * @param clientVersion Client version number
@@ -148,8 +112,8 @@ interface DynamicModules {
      * @param systemType The system type of the device making the request
      * @param countryCode ISO 3166-1 alpha-2 country code (optional)
      * @param include Include related resources. Available relationships: items, seedItem (optional)
-     * @param includeLinkage Comma-separated direct relationships to return as linkage only, without
-     *   related content. (optional)
+     * @param includeLinkage Return relationship linkage without related content. Available direct
+     *   relationships: items, seedItem (optional)
      * @param locale BCP 47 locale (e.g., en-US, nb-NO, pt-BR). Defaults to en-US if not provided or
      *   unsupported. (optional, default to "en-US")
      * @param refreshSeed Stable seed used to keep dynamic page and module results consistent across
@@ -202,22 +166,11 @@ interface DynamicModules {
      * sized for the module&#39;s previewLayout and device) with a continuation cursor; passing the
      * cursor returns subsequent pages. Responses:
      * - 200: Successful response
-     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 400: `INVALID_REQUEST`: Invalid request
      * - 403: `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
-     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
-     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
-     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
      * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
      * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
-     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id DynamicModules Id
      * @param clientVersion Client version number
@@ -225,6 +178,8 @@ interface DynamicModules {
      * @param systemType The system type of the device making the request
      * @param countryCode ISO 3166-1 alpha-2 country code (optional)
      * @param include Include related resources. Available relationships: items (optional)
+     * @param includeLinkage Return nested relationship linkage on included items resources without
+     *   related content. (optional)
      * @param locale BCP 47 locale (e.g., en-US, nb-NO, pt-BR). Defaults to en-US if not provided or
      *   unsupported. (optional, default to "en-US")
      * @param pageCursor Server-generated cursor value pointing a certain page of items. Optional,
@@ -245,6 +200,7 @@ interface DynamicModules {
         @Query("countryCode") countryCode: kotlin.String? = null,
         @Query("include")
         include: @JvmSuppressWildcards kotlin.collections.List<kotlin.String>? = null,
+        @Query("includeLinkage") includeLinkage: CSVParams? = null,
         @Query("locale") locale: kotlin.String? = "en-US",
         @Query("page[cursor]") pageCursor: kotlin.String? = null,
         @Query("refreshSeed") refreshSeed: kotlin.String? = null,
@@ -278,22 +234,11 @@ interface DynamicModules {
      * collection (e.g. the album a BECAUSE_YOU_* module is based on); null for modules that are not
      * seeded by an item. Responses:
      * - 200: Successful response
-     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 400: `INVALID_REQUEST`: Invalid request
      * - 403: `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
-     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
-     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
-     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
      * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
      * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
-     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id DynamicModules Id
      * @param clientVersion Client version number
@@ -301,6 +246,8 @@ interface DynamicModules {
      * @param systemType The system type of the device making the request
      * @param countryCode ISO 3166-1 alpha-2 country code (optional)
      * @param include Include related resources. Available relationships: seedItem (optional)
+     * @param includeLinkage Return nested relationship linkage on included seedItem resources
+     *   without related content. (optional)
      * @param locale BCP 47 locale (e.g., en-US, nb-NO, pt-BR). Defaults to en-US if not provided or
      *   unsupported. (optional, default to "en-US")
      * @param refreshSeed Stable seed used to keep dynamic page and module results consistent across
@@ -319,6 +266,7 @@ interface DynamicModules {
         @Query("countryCode") countryCode: kotlin.String? = null,
         @Query("include")
         include: @JvmSuppressWildcards kotlin.collections.List<kotlin.String>? = null,
+        @Query("includeLinkage") includeLinkage: CSVParams? = null,
         @Query("locale") locale: kotlin.String? = "en-US",
         @Query("refreshSeed") refreshSeed: kotlin.String? = null,
         @Query("replaceMedia") replaceMedia: kotlin.String? = null,

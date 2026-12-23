@@ -27,18 +27,18 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 /**
- * @param positionBefore
  * @param mode Relationship mutation mode. INCREMENTAL updates selected existing entries without
  *   adding or removing memberships; REPLACE_ALL replaces the complete membership and its order
  *   where applicable. Omission defaults to INCREMENTAL.
+ * @param positionBefore
  */
 @Serializable
 data class PlayQueuesFutureRelationshipUpdateOperationPayloadMeta(
-    @SerialName(value = "positionBefore") val positionBefore: kotlin.String,
 
     /* Relationship mutation mode. INCREMENTAL updates selected existing entries without adding or removing memberships; REPLACE_ALL replaces the complete membership and its order where applicable. Omission defaults to INCREMENTAL. */
     @SerialName(value = "mode")
-    val mode: PlayQueuesFutureRelationshipUpdateOperationPayloadMeta.Mode? = Mode.INCREMENTAL,
+    val mode: PlayQueuesFutureRelationshipUpdateOperationPayloadMeta.Mode = Mode.INCREMENTAL,
+    @SerialName(value = "positionBefore") val positionBefore: kotlin.String,
 ) {
 
     /**

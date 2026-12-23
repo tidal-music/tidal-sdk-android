@@ -13,8 +13,6 @@ import com.tidal.sdk.tidalapi.generated.models.SquareItemVariationsOwnersMultiRe
 import com.tidal.sdk.tidalapi.generated.models.SquareItemVariationsSingleResourceDataDocument
 import com.tidal.sdk.tidalapi.generated.models.SquareItemVariationsUpdateOperationPayload
 import com.tidal.sdk.tidalapi.generated.models.SquareItemVariationsUpdateSingleResourceDataDocument
-import kotlinx.serialization.SerialName
-import kotlinx.serialization.Serializable
 import retrofit2.Response
 import retrofit2.http.*
 
@@ -26,29 +24,18 @@ interface SquareItemVariations {
      * or server error, retry unchanged with the original Idempotency-Key. Replay is bounded by
      * downstream receipt and idempotency retention. Responses:
      * - 200: Committed results, in the order of the requested operations
-     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 400: `INVALID_REQUEST`: Invalid request
      * - 403: `REQUIRED_TERMS_NOT_ACCEPTED`: Latest terms and conditions must be accepted
      *   `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
-     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
-     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
      * - 409: `CONFLICT`: Another request is changing the Square catalog
      *   `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in progress for this idempotency key
+     *   `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
      *   `MISSING_ITEMS_SCOPE`: Square credential lacks the catalog scopes; run Square onboarding
      *   again to reconnect `SITE_NOT_SELECTED`: The site isn't the seller's selected Square Online
      *   site; select it to manage its items
-     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
-     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
      * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
      * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
-     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param idempotencyKey Retry an unchanged request with the original key after a timeout or
      *   server error. Replay is bounded by downstream receipt and idempotency retention.
@@ -69,34 +56,23 @@ interface SquareItemVariations {
      * Idempotency-Key. Replay protection is bounded by receipt availability and Square&#39;s
      * idempotency retention. Responses:
      * - 200: Successful response
-     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 400: `INVALID_REQUEST`: Invalid request
      * - 403: `REQUIRED_TERMS_NOT_ACCEPTED`: Latest terms and conditions must be accepted
      *   `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
-     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
-     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
      * - 409: `CATALOG_VERSION_MISMATCH`: Square item changed; reload it before changing its
      *   variations `CONFLICT`: Another request is changing the Square catalog
      *   `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in progress for this idempotency key
+     *   `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
      *   `LAST_VARIATION`: An item must retain at least one variation `MISSING_ITEMS_SCOPE`: Square
      *   credential lacks the catalog scopes; run Square onboarding again to reconnect
-     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
-     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
      * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
      * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
-     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Square variation id
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
      *   caller repeats a key with the same method, path, query and payload, the original response
-     *   is replayed. If the request differs, a 422 error is returned.
+     *   is replayed. If the request differs, a 409 error is returned.
      * @return [MutationResponseDocument]
      */
     @DELETE("squareItemVariations/{id}")
@@ -105,42 +81,24 @@ interface SquareItemVariations {
         @Header("Idempotency-Key") idempotencyKey: kotlin.String,
     ): Response<MutationResponseDocument>
 
-    /** enum for parameter includeLinkage */
-    @Serializable
-    enum class IncludeLinkageSquareItemVariationsIdGet(val value: kotlin.String) {
-        @SerialName(value = "artworks") artworks("artworks"),
-        @SerialName(value = "owners") owners("owners"),
-    }
-
     /**
      * GET squareItemVariations/{id} Get single squareItemVariation. Retrieves single
      * squareItemVariation by id. Responses:
      * - 200: Successful response
-     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 400: `INVALID_REQUEST`: Invalid request
      * - 403: `REQUIRED_TERMS_NOT_ACCEPTED`: Latest terms and conditions must be accepted
      *   `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
-     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
-     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
      * - 409: `MISSING_ITEMS_SCOPE`: Square credential lacks the catalog scopes; run Square
      *   onboarding again to reconnect
-     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
      * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
      * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
-     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Square variation id
      * @param include Include related resources. Available relationships: artworks, owners
      *   (optional)
-     * @param includeLinkage Comma-separated direct relationships to return as linkage only, without
-     *   related content. (optional)
+     * @param includeLinkage Return relationship linkage without related content. Available direct
+     *   relationships: artworks, owners (optional)
      * @return [SquareItemVariationsSingleResourceDataDocument]
      */
     @GET("squareItemVariations/{id}")
@@ -160,35 +118,24 @@ interface SquareItemVariations {
      * &#x60;5xx&#x60;, retry unchanged with the original Idempotency-Key. Replay protection is
      * bounded by receipt availability and Square&#39;s idempotency retention. Responses:
      * - 200: Successful response
-     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 400: `INVALID_REQUEST`: Invalid request
      * - 403: `REQUIRED_TERMS_NOT_ACCEPTED`: Latest terms and conditions must be accepted
      *   `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
-     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
-     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
      * - 409: `CATALOG_VERSION_MISMATCH`: Square variation changed; reload it before editing
      *   `CONFLICT`: Another request is changing the Square catalog
      *   `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in progress for this idempotency key
+     *   `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
      *   `MISSING_ITEMS_SCOPE`: Square credential lacks the catalog scopes; run Square onboarding
      *   again to reconnect `UNSUPPORTED_VARIATION_PRICING`: This variation's pricing cannot be
      *   edited here; edit it in Square Dashboard
-     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
-     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
      * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
      * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
-     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Square variation id
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
      *   caller repeats a key with the same method, path, query and payload, the original response
-     *   is replayed. If the request differs, a 422 error is returned.
+     *   is replayed. If the request differs, a 409 error is returned.
      * @param squareItemVariationsUpdateOperationPayload (optional)
      * @return [SquareItemVariationsUpdateSingleResourceDataDocument]
      */
@@ -207,28 +154,19 @@ interface SquareItemVariations {
      * Square&#39;s display order. An image Square has no URL for stays in the list and its artwork
      * has no files. Returns the variation revision the list was read at. Responses:
      * - 200: Successful response
-     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 400: `INVALID_REQUEST`: Invalid request
      * - 403: `REQUIRED_TERMS_NOT_ACCEPTED`: Latest terms and conditions must be accepted
      *   `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
-     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
-     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
      * - 409: `CONFLICT`: Another request is changing the Square catalog `MISSING_ITEMS_SCOPE`:
      *   Square credential lacks the catalog scopes; run Square onboarding again to reconnect
-     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
      * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
      * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
-     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Square variation id
      * @param include Include related resources. Available relationships: artworks (optional)
+     * @param includeLinkage Return nested relationship linkage on included artworks resources
+     *   without related content. (optional)
      * @param pageCursor Server-generated cursor value pointing a certain page of items. Optional,
      *   targets first page if not specified (optional)
      * @return [SquareItemVariationsArtworksMultiRelationshipDataDocument]
@@ -238,6 +176,7 @@ interface SquareItemVariations {
         @Path("id") id: kotlin.String,
         @Query("include")
         include: @JvmSuppressWildcards kotlin.collections.List<kotlin.String>? = null,
+        @Query("includeLinkage") includeLinkage: CSVParams? = null,
         @Query("page[cursor]") pageCursor: kotlin.String? = null,
     ): Response<SquareItemVariationsArtworksMultiRelationshipDataDocument>
 
@@ -256,35 +195,23 @@ interface SquareItemVariations {
      * unavailable or ineligible. Read the variation again to reconcile its current state.
      * Responses:
      * - 200: Successful response
-     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 400: `INVALID_REQUEST`: Invalid request
      * - 403: `REQUIRED_TERMS_NOT_ACCEPTED`: Latest terms and conditions must be accepted
      *   `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
-     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
-     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
      * - 409: `CATALOG_VERSION_MISMATCH`: Square variation changed; reload it before editing its
      *   artworks `CONFLICT`: Another request is changing the Square catalog
      *   `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in progress for this idempotency key
+     *   `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
      *   `MISSING_ITEMS_SCOPE`: Square credential lacks the catalog scopes; run Square onboarding
      *   again to reconnect
-     * - 413: `ARTWORK_IMAGE_TOO_LARGE`: Square images must be at most 15 MB (15,000,000 bytes)
-     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
-     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
      * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
      * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
-     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Square variation id
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
      *   caller repeats a key with the same method, path, query and payload, the original response
-     *   is replayed. If the request differs, a 422 error is returned.
+     *   is replayed. If the request differs, a 409 error is returned.
      * @param squareItemVariationsArtworksRelationshipUpdateOperationPayload (optional)
      * @return [SquareItemVariationsArtworksUpdateMultiRelationshipDataDocument]
      */
@@ -302,25 +229,16 @@ interface SquareItemVariations {
      * GET squareItemVariations/{id}/relationships/owners Get owners relationship
      * (\&quot;to-many\&quot;). Retrieves owners relationship. Responses:
      * - 200: Successful response
-     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 400: `INVALID_REQUEST`: Invalid request
      * - 403: `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
-     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
-     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
-     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
      * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
      * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
-     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param id Square variation id
      * @param include Include related resources. Available relationships: owners (optional)
+     * @param includeLinkage Return nested relationship linkage on included owners resources without
+     *   related content. (optional)
      * @param pageCursor Server-generated cursor value pointing a certain page of items. Optional,
      *   targets first page if not specified (optional)
      * @return [SquareItemVariationsOwnersMultiRelationshipDataDocument]
@@ -330,6 +248,7 @@ interface SquareItemVariations {
         @Path("id") id: kotlin.String,
         @Query("include")
         include: @JvmSuppressWildcards kotlin.collections.List<kotlin.String>? = null,
+        @Query("includeLinkage") includeLinkage: CSVParams? = null,
         @Query("page[cursor]") pageCursor: kotlin.String? = null,
     ): Response<SquareItemVariationsOwnersMultiRelationshipDataDocument>
 
@@ -340,33 +259,22 @@ interface SquareItemVariations {
      * Replay protection is bounded by receipt availability and Square&#39;s idempotency retention.
      * Responses:
      * - 201: Successful response
-     * - 400: `GENERIC_REQUEST_ERROR`: Invalid request `INVALID_ARRAY_LENGTH`: Invalid array length
-     *   `INVALID_CURSOR`: Invalid cursor `INVALID_ENUM_VALUE`: Invalid enum value
-     *   `INVALID_OBJECT_SIZE`: Invalid object size `INVALID_REQUEST_BODY`: Invalid request body
-     *   `INVALID_RESOURCE_ID`: Invalid resource ID `INVALID_STRING_LENGTH`: Invalid string length
-     *   `INVALID_VALUE_TYPE`: Invalid value type `MISSING_REQUIRED_PARAMETER`: Missing required
-     *   parameter `VALUE_EMPTY`: Value is empty `VALUE_IS_ABSENT`: Value is absent
-     *   `VALUE_REGEX_MISMATCH`: Value does not match the required format `VALUE_TOO_HIGH`: Value
-     *   too high `VALUE_TOO_LOW`: Value too low
+     * - 400: `INVALID_REQUEST`: Invalid request
      * - 403: `REQUIRED_TERMS_NOT_ACCEPTED`: Latest terms and conditions must be accepted
      *   `UNAUTHORIZED`: Access forbidden
      * - 404: `NOT_FOUND`: Resource not found
-     * - 405: `METHOD_NOT_ALLOWED`: HTTP method not allowed
-     * - 406: `NOT_ACCEPTABLE`: No acceptable response media type
      * - 409: `CATALOG_VERSION_MISMATCH`: Square item changed; reload it before changing its
      *   variations `CONFLICT`: Another request is changing the Square catalog
      *   `IDEMPOTENT_REQUEST_IN_PROGRESS`: Request already in progress for this idempotency key
+     *   `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
      *   `MISSING_ITEMS_SCOPE`: Square credential lacks the catalog scopes; run Square onboarding
      *   again to reconnect
-     * - 415: `UNSUPPORTED_MEDIA_TYPE`: Unsupported request media type or encoding
-     * - 422: `IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH`: Idempotency key reused for a different request
      * - 429: `TOO_MANY_REQUESTS`: Rate limit exceeded
      * - 500: `INTERNAL_SERVER_ERROR`: Internal server error
-     * - 503: `SERVICE_UNAVAILABLE`: Service temporarily unavailable
      *
      * @param idempotencyKey Unique idempotency key for safe retry of mutation requests. If the same
      *   caller repeats a key with the same method, path, query and payload, the original response
-     *   is replayed. If the request differs, a 422 error is returned.
+     *   is replayed. If the request differs, a 409 error is returned.
      * @param squareItemVariationsCreateOperationPayload (optional)
      * @return [SquareItemVariationsCreateSingleResourceDataDocument]
      */
